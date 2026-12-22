@@ -7,3 +7,5 @@ authors:
 date-released: 2026-12-22
 url: "https://github.com/Shree-git/lean-verified-open-questions"
 license: Apache-2.0
+doi: 10.5281/zenodo.25519300
+version: "1.0"

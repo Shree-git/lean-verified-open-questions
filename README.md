@@ -49,4 +49,4 @@ Written proofs that are not (or not fully) in Lean:
 
 ## How to cite
 
-Shreedhar Pandey, "Lean-verified answers to open questions: Gauss sums and tournament cuts", 2026, https://github.com/Shree-git/lean-verified-open-questions. See `CITATION.cff`.
+Shreedhar Pandey, "Lean-verified answers to open questions: Gauss sums and tournament cuts", version 1.0, Zenodo, 2026, https://doi.org/10.5281/zenodo.25519301 (all versions: https://doi.org/10.5281/zenodo.25519300). Repository: https://github.com/Shree-git/lean-verified-open-questions. See `CITATION.cff`.
