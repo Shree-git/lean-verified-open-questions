@@ -1,0 +1,4 @@
+'TournamentPartition.E_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentPartition.E_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentPartition.P_fourth_order_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentPartition.P_fourth_order_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

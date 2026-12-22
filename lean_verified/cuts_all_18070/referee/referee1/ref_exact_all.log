@@ -1,0 +1,26 @@
+=== (3a) Exact C(n), D, facts (2), and k <= 4D for all odd n in [23, 1000001] ===
+Checked 499990 odd orders in [23, 1000001]: facts (2) & parity hold for ALL.
+Residual orders (k <= 4D) [7 total]: 23 29 31 33 39 41 71
+
+=== (3b) Independent residual exhaustion ===
+  n=23 C=6 D=3 tuples=324 excluded=324
+  n=29 C=7 D=4 tuples=1225 excluded=1225
+  n=31 C=8 D=5 tuples=3721 excluded=3721
+  n=33 C=7 D=4 tuples=1225 excluded=1225
+  n=39 C=8 D=5 tuples=3721 excluded=3721
+  n=41 C=9 D=6 tuples=9604 excluded=9604
+  n=71 C=12 D=9 tuples=87025 excluded=87025
+Total summaries=106845, strict exclusions=106845
+
+=== (3c) Independent Landau score-sequence enumeration for odd n = 3..19 ===
+  n=3 total=2 seen=1 mu=0 B=1 formula=1 MATCH
+  n=5 total=9 seen=1 mu=0 B=3 formula=3 MATCH
+  n=7 total=59 seen=1 mu=0 B=6 formula=6 MATCH
+  n=9 total=490 seen=2 mu=1 B=9 formula=9 MATCH
+  n=11 total=4639 seen=2 mu=1 B=14 formula=14 MATCH
+  n=13 total=48107 seen=2 mu=1 B=20 formula=20 MATCH
+  n=15 total=531469 seen=3 mu=2 B=26 formula=26 MATCH
+  n=17 total=6157068 seen=3 mu=2 B=34 formula=34 MATCH
+  n=19 total=73996100 seen=3 mu=2 B=43 formula=43 MATCH
+
+ALL C++ INDEPENDENT CHECKS (3a, 3b, 3c) PASSED.

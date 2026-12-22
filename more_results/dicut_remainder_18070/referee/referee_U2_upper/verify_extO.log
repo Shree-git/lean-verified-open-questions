@@ -1,0 +1,6 @@
+SYMBOLIC IDENTITIES: ALL 4 VERIFIED EXACT (0 residual)
+EXACT_E CROSS-CHECK (k <= 1000): OK
+TESTED 102 k values, 435 (k, q) pairs:
+  min R(k)          = -0.2492004267 (lower bound -0.5)
+  max R(k)/k^(1/4)  = 1.235129153
+  min (RHS - R(k))  = 4202.761351 (all >= 0, 0 failures)

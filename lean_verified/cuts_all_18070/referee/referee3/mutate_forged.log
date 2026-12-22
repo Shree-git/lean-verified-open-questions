@@ -1,0 +1,13 @@
+residual_nonstrict: exit=1 last_stderr=''
+order71_row: exit=1 last_stderr=''
+scores_overprune: exit=24 last_stderr='crossing bound failure'
+replay_formula: exit=46 last_stderr='FAIL: small-order formula mismatch'
+# detail (rerun with full stdout): every mutated copy printed "INTEGRITY PASS: 26 manifested files; 10 mathematical input pins." (forgery succeeded), then:
+# residual_nonstrict: cmp failure "order-23.txt ... normal-residual/order-23.txt differ: char 114, line 9" (regenerated exclusion list differs)
+# order71_row: cmp failure "order-71.txt ... differ: char 1553330, line 87026" (last row z 11 -> 10)
+# scores_overprune: exit 24 "crossing bound failure"; replay_formula: exit 46 "small-order formula mismatch"
+# rerun with argument interface: python mutate_forged.py <packet> <work>  (exit 0 = all mutations rejected)
+residual_nonstrict: exit=1 rejected=True last_stdout='order-23.txt <work>/normal-residual/order-23.txt differ: char 114, line 9' last_stderr=''
+order71_row: exit=1 rejected=True last_stdout='order-71.txt <work>/normal-residual/order-71.txt differ: char 1553330, line 87026' last_stderr=''
+scores_overprune: exit=24 rejected=True last_stdout='INTEGRITY PASS: 26 manifested files; 10 mathematical input pins.' last_stderr='crossing bound failure'
+replay_formula: exit=46 rejected=True last_stdout='INTEGRITY PASS: 26 manifested files; 10 mathematical input pins.' last_stderr='FAIL: small-order formula mismatch'

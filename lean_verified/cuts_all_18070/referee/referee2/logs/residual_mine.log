@@ -1,0 +1,9 @@
+balancing bound brute-force mismatches (r<=5, sums -7..11, entries -6..8): 0
+n=23 C=6 D=3 tuples=324 excluded=324
+n=29 C=7 D=4 tuples=1225 excluded=1225
+n=31 C=8 D=5 tuples=3721 excluded=3721
+n=33 C=7 D=4 tuples=1225 excluded=1225
+n=39 C=8 D=5 tuples=3721 excluded=3721
+n=41 C=9 D=6 tuples=9604 excluded=9604
+n=71 C=12 D=9 tuples=87025 excluded=87025
+total 106845

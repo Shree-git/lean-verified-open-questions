@@ -1,0 +1,2 @@
+all-minimizer builds 89 sigma=-1 20 exhaustive arc-level n<=19 agree
+k<=200000 without admissible minimizer: 0

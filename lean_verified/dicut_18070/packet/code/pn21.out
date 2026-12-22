@@ -1,0 +1,11 @@
+1 count=1 leaves=1 2P=0 P=0 wit: 0
+3 count=2 leaves=1 2P=2 P=1 wit: 0 1 2
+5 count=9 leaves=1 2P=6 P=3 wit: 0 1 2 3 4
+7 count=59 leaves=1 2P=12 P=6 wit: 0 1 2 3 4 5 6
+9 count=490 leaves=2 2P=18 P=9 wit: 0 3 3 3 3 6 6 6 6
+11 count=4639 leaves=2 2P=28 P=14 wit: 0 3 4 4 4 4 4 8 8 8 8
+13 count=48107 leaves=2 2P=40 P=20 wit: 0 3 3 3 3 8 8 8 8 8 8 8 10
+15 count=531469 leaves=3 2P=52 P=26 wit: 1 1 1 6 6 6 6 6 6 11 11 11 11 11 11
+17 count=6157068 leaves=3 2P=68 P=34 wit: 0 1 7 7 7 7 7 7 7 7 7 7 13 13 13 13 13
+19 count=73996100 leaves=3 2P=86 P=43 wit: 0 1 7 8 8 8 8 8 8 8 8 8 8 8 15 15 15 15 15
+21 count=915695102 leaves=4 2P=104 P=52 wit: 2 2 2 2 2 9 9 9 9 9 9 9 9 16 16 16 16 16 16 16 16

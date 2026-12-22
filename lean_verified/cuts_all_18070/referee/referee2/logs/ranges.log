@@ -1,0 +1,9 @@
+C(n) fast==brute for odd n<=3001: yes
+residual n=23 k=11 C=6 D=3
+residual n=29 k=14 C=7 D=4
+residual n=31 k=15 C=8 D=5
+residual n=33 k=16 C=7 D=4
+residual n=39 k=19 C=8 D=5
+residual n=41 k=20 C=9 D=6
+residual n=71 k=35 C=12 D=9
+odd n in [23,1000001]: residual count=7, min(k-4D) for n>=121 = 16, failures=0

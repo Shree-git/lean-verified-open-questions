@@ -1,0 +1,14 @@
+C cross-check n<=4001 mismatches: []
+facts (2) failures for 23<=n<121: []
+odd n in [23,121) with k<=4D: [23, 29, 31, 33, 39, 41, 71]
+n=23 k=11 C=6 D=3: tuples=324 excluded=324 first_unexcluded=None
+n=29 k=14 C=7 D=4: tuples=1225 excluded=1225 first_unexcluded=None
+n=31 k=15 C=8 D=5: tuples=3721 excluded=3721 first_unexcluded=None
+n=33 k=16 C=7 D=4: tuples=1225 excluded=1225 first_unexcluded=None
+n=39 k=19 C=8 D=5: tuples=3721 excluded=3721 first_unexcluded=None
+n=41 k=20 C=9 D=6: tuples=9604 excluded=9604 first_unexcluded=None
+n=71 k=35 C=12 D=9: tuples=87025 excluded=87025 first_unexcluded=None
+
+real	8m10.300s
+user	1m31.980s
+sys	0m0.018s

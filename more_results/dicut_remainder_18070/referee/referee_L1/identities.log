@@ -1,0 +1,43 @@
+Sun Dec 20 07:05:40 AM UTC 2026
+residual OK
+L2 OK
+L3c OK
+T2i OK
+retained smooth OK
+B cost OK
+B N-1 OK
+B cube OK
+shifted B cube [351, 5670, 38106, 136153, 272205, 287901, 125361]
+B cost expand OK
+B cost collect OK
+cubic division OK
+residue left OK
+residue right OK
+right gap OK
+left gap OK
+left cubic margin 17 >0
+left linear margin 17 >0
+far negative OK
+far derivative OK
+far positive OK
+cubic loss 181/16740 >0
+far kappa 1/32 >0
+increment M minus 2 [93, 213, 132]
+coarse OK
+coarse margin 119190064599 >0
+limit >.70926 (9th powers) 339427696469610714856716655591164927027458937/1733405626953125000000000000000000000000000000000000 >0
+limit <.70927 (9th powers) 4941628425577100839479321298118232096832117191247/887503681000000000000000000000000000000000000000000000 >0
+A competitor OK
+A z!=0 [89/16, 33/4, 61/4, 4]
+A left diff OK
+A right diff OK
+A jump OK
+A exact OK
+A far positive OK
+A cubic loss 59/10800 >0
+A least odd upper [108, 158, 73]
+A least odd lower factor (J - 1)*(113*J**2 + 161*J + 68)
+A least odd correction 5931/4884100 >0
+PASS
+exit=0
+Sun Dec 20 07:05:40 AM UTC 2026

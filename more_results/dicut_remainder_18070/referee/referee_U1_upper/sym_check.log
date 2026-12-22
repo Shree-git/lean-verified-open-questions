@@ -1,0 +1,7 @@
+F identity: True
+f = n/(2d) - 1/2: True
+second difference: True
+g identity: True
+h' = 4*y**2*(3*c + 4*y)/(c + 2*y)**2 ; 12y^2/c - h' numerator: 16*y**3*(2*c + 3*y)/(c*(c + 2*y)**2)
+c-2kappa identity: (c-2k)(c^2+2ck+4k^2) - (c^3-8k^3) = 0
+phi'(v) = 216 - 96/v**3 ; zero at v^3 = 4/9

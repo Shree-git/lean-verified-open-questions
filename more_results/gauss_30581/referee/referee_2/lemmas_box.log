@@ -1,0 +1,8 @@
+T1 box lemma (7): p=3 e=1 N=3 hypotheses_met=12 second_alternative=0 failures=0
+T1 box lemma (7): p=5 e=1 N=5 hypotheses_met=40 second_alternative=0 failures=0
+T1 box lemma (7): p=7 e=1 N=7 hypotheses_met=84 second_alternative=0 failures=0
+T1 box lemma (7): p=3 e=2 N=9 hypotheses_met=52 second_alternative=16 failures=0
+T1 box lemma (7): p=5 e=2 N=25 hypotheses_met=264 second_alternative=64 failures=0
+T1 box lemma (7): p=3 e=3 N=27 hypotheses_met=172 second_alternative=64 failures=0
+T1 box lemma (7): p=7 e=2 N=49 hypotheses_met=732 second_alternative=144 failures=0
+TOTAL failures 0

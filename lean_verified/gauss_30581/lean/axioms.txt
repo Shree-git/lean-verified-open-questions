@@ -1,0 +1,4 @@
+'GaussVanishing.conjecture_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussVanishing.conjecture_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussVanishing.assertion_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussVanishing.assertion_B' depends on axioms: [propext, Classical.choice, Quot.sound]

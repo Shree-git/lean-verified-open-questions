@@ -1,0 +1,67 @@
+INTEGRITY PASS: 26 manifested files; 10 mathematical input pins.
+INTEGRITY PASS: 26 manifested files; 10 mathematical input pins.
+INTEGRITY PASS: 26 manifested files; 10 mathematical input pins.
+ALGEBRA PASS: constructions 10+10; large range 3; connector 6; inverse 16.
+Combinatorial hypotheses, integrality, sorted-list arguments and case splits: NOTE.md.
+RANGE PASS: 49 odd orders 23..119; 42 regular and 7 residual.
+n=23 C=6 D=3 summaries=324 excluded=324 B=63
+n=29 C=7 D=4 summaries=1225 excluded=1225 B=101
+n=31 C=8 D=5 summaries=3721 excluded=3721 B=116
+n=33 C=7 D=4 summaries=1225 excluded=1225 B=131
+n=39 C=8 D=5 summaries=3721 excluded=3721 B=184
+n=41 C=9 D=6 summaries=9604 excluded=9604 B=204
+n=71 C=12 D=9 summaries=87025 excluded=87025 B=618
+RESIDUAL PASS: 106845 complete exclusions; no surviving summaries.
+n=1 sequences=1 mu=0 B=0
+n=3 sequences=2 mu=0 B=1
+n=5 sequences=9 mu=0 B=3
+n=7 sequences=59 mu=0 B=6
+n=9 sequences=490 mu=1 B=9
+n=11 sequences=4639 mu=1 B=14
+n=13 sequences=48107 mu=1 B=20
+n=15 sequences=531469 mu=2 B=26
+n=17 sequences=6157068 mu=2 B=34
+n=19 sequences=73996100 mu=2 B=43
+n=21 sequences=915695102 mu=3 B=52
+n=23 sequences=11605141649 mu=3 B=63
+SCORES PASS: counts, witnesses and formula through 23; C++ checks optimality.
+OVERLAP PASS: eight arithmetic samples at n>=4901; general identity checked in check.py.
+REJECTED rc=11: off-by-one in contradiction
+REJECTED rc=13: duplicate JSON key
+REJECTED rc=14: missing overshoot construction
+REJECTED rc=15: wrong sign of exceptional correction
+REJECTED rc=16: weakened capacity
+REJECTED rc=17: missing integral branch
+REJECTED rc=18: negative operation in cone
+REJECTED rc=19: extra step
+REJECTED rc=20: wrong side of absolute value
+REJECTED rc=21: bad connector
+REJECTED rc=22: wrong large-range endpoint
+REJECTED rc=41: wrong B(23)
+REJECTED rc=48: wrong residual threshold
+REJECTED rc=49: duplicated exclusions
+REJECTED rc=50: omitted exclusion
+REJECTED rc=51: impossible profile
+REJECTED rc=52: false profile score
+REJECTED rc=53: equality does not exclude
+REJECTED rc=54: outside summary domain
+REJECTED rc=61: symlink
+REJECTED rc=62: missing input
+REJECTED rc=63: extra input
+REJECTED rc=64: bad syntax
+REJECTED rc=65: duplicate manifest member
+REJECTED rc=66: omitted manifest member
+REJECTED rc=67: changed transcript
+REJECTED rc=70: rehash of problem.json
+REJECTED rc=71: rehash of cone.json
+REJECTED rc=72: rehash of scores.txt
+REJECTED rc=73: rehash of order-23.txt
+REJECTED rc=74: rehash of order-29.txt
+REJECTED rc=75: rehash of order-31.txt
+REJECTED rc=76: rehash of order-33.txt
+REJECTED rc=77: rehash of order-39.txt
+REJECTED rc=78: rehash of order-41.txt
+REJECTED rc=79: rehash of order-71.txt
+TAMPER PASS: 36 distinct controlled rejection codes.
+CUTS EXACT ALL FINAL PASS: all exact replays match the shipped transcripts in both modes.
+CHECK_SH_RC=0

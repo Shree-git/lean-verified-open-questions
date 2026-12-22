@@ -1,0 +1,14 @@
+A: exact B(n) equals the formula for 11 odd orders (coord_bn.log)
+B: facts (2) and parity for all odd n in [23, 200001]; orders with k <= 4D: [23, 29, 31, 33, 39, 41, 71]
+C: n=23 C=6 D=3 summaries=324 all excluded; B(n)=63
+C: n=29 C=7 D=4 summaries=1225 all excluded; B(n)=101
+C: n=31 C=8 D=5 summaries=3721 all excluded; B(n)=116
+C: n=33 C=7 D=4 summaries=1225 all excluded; B(n)=131
+C: n=39 C=8 D=5 summaries=3721 all excluded; B(n)=184
+C: n=41 C=9 D=6 summaries=9604 all excluded; B(n)=204
+C: n=71 C=12 D=9 summaries=87025 all excluded; B(n)=618
+C: total summaries 106845
+D: balancing lemma on 10724 (list, t) cases; balanced lists attain f
+E: 1018 score-like lists (k <= 4), 34 with mu >= 1: one or two breaks, sign determined by block counts
+COORD EXACT ALL: PASS
+rc=0

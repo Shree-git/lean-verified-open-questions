@@ -1,0 +1,4 @@
+n=21 prefixes=9887 sequences=915695102 maxmu=3 B=52 formula=52 C=5 witness: 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 16 16 16  MATCH
+  time 59s
+n=23 prefixes=15209 sequences=11605141649 maxmu=3 B=63 formula=63 C=6 witness: 9 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 18 18 18  MATCH
+  time 769s

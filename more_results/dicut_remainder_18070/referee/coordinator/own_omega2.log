@@ -1,0 +1,7 @@
+family A exact E rows 160 mismatch 0
+family B exact E mismatches (m<=3001): 0
+B m 101 kappa*(R+1/3) = 0.2403114797  13/54 = 0.2407407407
+B m 10001 kappa*(R+1/3) = 0.24073642  13/54 = 0.2407407407
+B m 1000001 kappa*(R+1/3) = 0.2407406975  13/54 = 0.2407407407
+min kappa(R+1/3) for 1000<k<=300000: 0.23729287 at k 1007 ; R > -1/3 for all k <= 300000
+rc=0

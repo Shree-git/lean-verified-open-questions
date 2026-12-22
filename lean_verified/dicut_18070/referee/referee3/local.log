@@ -1,0 +1,28 @@
+Sun Dec 20 02:29:14 AM UTC 2026
+small 3 all 2 hist [1, 0, 1, 0, 0] best 2
+small 5 all 9 hist [1, 0, 7, 0, 1] best 6
+small 7 all 59 hist [1, 0, 21, 14, 22] best 12
+small 9 all 490 hist [1, 2, 46, 96, 204] best 18
+small 11 all 4639 hist [1, 0, 93, 352, 1200] best 28
+structured [18, 258, 153074, 26935322, 3366198986] sum4 27088672 sum5 3393287658
+n 27 visited 7751 runs>5 7672 min>5 178 target 174 ties>5 0
+n 29 visited 7488 runs>5 7427 min>5 204 target 202 ties>5 0
+n 31 visited 7619 runs>5 7564 min>5 234 target 232 ties>5 0
+n 33 visited 7945 runs>5 7861 min>5 266 target 262 ties>5 0
+n 35 visited 7846 runs>5 7758 min>5 300 target 296 ties>5 0
+n 37 visited 7645 runs>5 7602 min>5 334 target 332 ties>5 0
+n 39 visited 7808 runs>5 7720 min>5 372 target 368 ties>5 0
+n 41 visited 7885 runs>5 7822 min>5 410 target 408 ties>5 0
+n 43 visited 7987 runs>5 7934 min>5 452 target 450 ties>5 0
+n 45 visited 7616 runs>5 7519 min>5 496 target 492 ties>5 0
+n 47 visited 8204 runs>5 8158 min>5 540 target 538 ties>5 0
+n 49 visited 7929 runs>5 7889 min>5 588 target 586 ties>5 0
+n 51 visited 7911 runs>5 7817 min>5 638 target 634 ties>5 0
+n 53 visited 7886 runs>5 7838 min>5 688 target 686 ties>5 0
+n 55 visited 7828 runs>5 7738 min>5 742 target 738 ties>5 0
+n 57 visited 7779 runs>5 7748 min>5 796 target 794 ties>5 0
+n 59 visited 7895 runs>5 7848 min>5 854 target 852 ties>5 0
+n 61 visited 8052 runs>5 8011 min>5 914 target 912 ties>5 0
+local total, beyond five, ties beyond five: 141074 139926 0
+exit=0
+Sun Dec 20 02:29:47 AM UTC 2026

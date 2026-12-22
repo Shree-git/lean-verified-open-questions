@@ -1,0 +1,21 @@
+Sun Dec 20 02:19:04 AM UTC 2026
+n=27 goal=174 best=174 counts=1,14,1657,67300 ties=16 witness: 3x1 12x22 21x4
+n=29 goal=202 best=202 counts=1,0,1937,97426 ties=44 witness: 2x1 3x1 13x22 23x5
+n=31 goal=232 best=232 counts=1,0,2373,139478 ties=148 witness: 1x1 3x1 14x24 25x5
+n=33 goal=262 best=262 counts=1,20,3126,200974 ties=20 witness: 4x1 15x28 26x4
+n=35 goal=296 best=296 counts=1,24,3603,266966 ties=64 witness: 1x1 15x28 29x6
+n=37 goal=332 best=332 counts=1,0,4085,359594 ties=204 witness: 0x1 1x1 16x28 31x7
+n=39 goal=368 best=368 counts=1,24,5271,489980 ties=24 witness: 5x1 18x34 31x4
+n=41 goal=408 best=408 counts=1,0,5584,618988 ties=68 witness: 4x1 5x1 19x34 33x5
+n=43 goal=450 best=450 counts=1,0,6447,794834 ties=254 witness: 2x1 3x1 19x34 36x7
+n=45 goal=492 best=492 counts=1,50,8863,1052586 ties=40 witness: 2x1 20x38 38x6
+n=47 goal=538 best=538 counts=1,0,8427,1266130 ties=112 witness: 1x1 2x1 21x38 40x7
+n=49 goal=586 best=586 counts=1,18,9912,1579562 ties=324 witness: 0x1 2x1 22x40 42x7
+n=51 goal=634 best=634 counts=1,32,12213,2023672 ties=32 witness: 7x1 24x46 41x4
+n=53 goal=686 best=686 counts=1,0,12159,2375018 ties=138 witness: 3x1 4x1 24x44 45x7
+n=55 goal=738 best=738 counts=1,40,14731,2903362 ties=16 witness: 3x1 25x48 47x6
+n=57 goal=794 best=794 counts=1,36,17256,3623366 ties=80 witness: 2x1 3x1 26x48 49x7
+n=59 goal=852 best=852 counts=1,0,16807,4144000 ties=196 witness: 1x1 3x1 27x50 51x7
+n=61 goal=912 best=912 counts=1,0,18623,4932086 ties=560 witness: 0x1 3x1 28x52 53x7
+exit=0
+Sun Dec 20 02:19:08 AM UTC 2026

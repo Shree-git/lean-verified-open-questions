@@ -1,0 +1,12 @@
+T5 Fourier max: B*=30 min(g(1)-max_other)=0.502754 failures=0
+T5 Fourier max: B*=42 min(g(1)-max_other)=0.13266 failures=0
+T5 Fourier max: B*=70 min(g(1)-max_other)=0.0160866 failures=0
+T5 Fourier max: B*=66 min(g(1)-max_other)=0.0541115 failures=0
+T5 Fourier max: B*=78 min(g(1)-max_other)=0.0387967 failures=0
+T5 Fourier max: B*=110 min(g(1)-max_other)=0.00652092 failures=0
+T5 Fourier max: B*=154 min(g(1)-max_other)=0.00332811 failures=0
+T5 Fourier max: B*=102 min(g(1)-max_other)=0.0227205 failures=0
+T5 Fourier max: B*=130 min(g(1)-max_other)=0.00466973 failures=0
+T5 Fourier max: B*=182 min(g(1)-max_other)=0.00238308 failures=0
+T5 Fourier max: B*=286 min(g(1)-max_other)=0.000965193 failures=0
+TOTAL failures 0

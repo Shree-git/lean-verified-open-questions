@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "TournamentBisection.T_upper",
+    "TournamentBisection.T_lower_large",
+    "TournamentBisection.T_residual",
+    "TournamentBisection.T_small",
+    "TournamentBisection.T_lower",
+    "TournamentBisection.T_exact",
+    "TournamentBisection.T_exact_literal"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

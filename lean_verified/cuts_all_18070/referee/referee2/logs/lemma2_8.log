@@ -1,0 +1,1 @@
+seed=208 orders=2 checked(k>2d)=77 not-applicable=4914 one-break=77 two-break=0 chain(k>4d)=0 FAILS=0 excess_hist(d-(C-1))={0: 2, 2: 16, 4: 22, 6: 37}

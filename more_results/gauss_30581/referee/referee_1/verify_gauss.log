@@ -1,0 +1,10 @@
+2026-12-21 03:56:48Z
+Assertion A (base/small, 32 tuples, all starts -W..W-1, all L=0..P*T(W)): mismatches=0
+Assertion A (W=225=3^2*5^2, P=4, 275 starts x 900 lengths, exact Phi_900): mismatches=0
+Assertion B (17 moduli up to W=450=2*3^2*5^2 and W=900=4*3^2*5^2, all starts mod W, exact Phi_W): mismatches=0
+Intermediate Lemma (one-prime box lemma (7), N in {9,25,27,49}, exhaustive): mismatches=0
+
+real	0m0.616s
+user	0m0.606s
+sys	0m0.010s
+2026-12-21 03:56:48Z

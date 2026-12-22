@@ -1,0 +1,46 @@
+Mon Dec 21 04:23:50 AM UTC 2026
+Fidelity.lean:48:8: warning: declaration uses `sorry`
+Fidelity.lean:64:8: warning: declaration uses `sorry`
+Fidelity.lean:85:8: warning: declaration uses `sorry`
+Fidelity.lean:95:8: warning: declaration uses `sorry`
+def GaussVanishing.e : Real → Complex :=
+fun x => exp (HMul.hMul (HMul.hMul (HMul.hMul 2 ↑Real.pi) I) ↑x)
+def GaussVanishing.interval : Int → Nat → Finset Int :=
+fun k0 L => Ico k0 (HAdd.hAdd k0 ↑L)
+def GaussVanishing.dcentre : Int → Nat → Int :=
+fun k0 L => HSub.hSub (HAdd.hAdd (HMul.hMul 2 k0) ↑L) 1
+def GaussVanishing.S : Nat → Nat → Int → Nat → Int → Nat → Complex :=
+fun a q u v k0 L =>
+  (interval k0 L).sum fun k =>
+    e (HDiv.hDiv (HAdd.hAdd (HMul.hMul (↑a) (HPow.hPow (↑k) 2)) (HMul.hMul (HDiv.hDiv ↑u ↑v) ↑k)) ↑q)
+def GaussVanishing.T2sum : Int → Nat → Int → Nat → Complex :=
+fun a w k0 L =>
+  (interval k0 L).sum fun k => HMul.hMul (e (HDiv.hDiv (HMul.hMul (↑a) (HPow.hPow (↑k) 2)) ↑w)) (HPow.hPow (-1) k)
+def GaussVanishing.period : Nat → Nat → Int → Nat :=
+fun s W b => ite (Or (And (Eq s 1) (Odd b)) (And (LE.le 2 s) (Even b))) (HDiv.hDiv W 2) W
+def GaussVanishing.twistedSum : Complex → Int → Int → Nat → Int → Nat → Complex :=
+fun θ u b W k0 L =>
+  (interval k0 L).sum fun k =>
+    HMul.hMul (HPow.hPow θ k) (e (HDiv.hDiv (HAdd.hAdd (HMul.hMul (↑u) (HPow.hPow (↑k) 2)) (HMul.hMul ↑b ↑k)) ↑W))
+GaussVanishing.conjecture_9_1 (a q : Nat) (ha : LT.lt 0 a) (hq : LT.lt 0 q) (haq : a.Coprime q) (u : Int) (v : Nat)
+  (hv : LE.le 2 v) (huv : Eq (u.gcd ↑v) 1) (w : Nat) (hwq : Dvd.dvd w q) (hwv : w.Coprime v)
+  (hrest : ∀ (p : Nat), Nat.Prime p → Dvd.dvd p (HDiv.hDiv q w) → Dvd.dvd p v) (hwodd : Odd w)
+  (hnot : Not (And (Eq v 2) (Odd q))) (k0 : Int) (L : Nat) : Iff (Eq (S a q u v k0 L) 0) (Dvd.dvd (HMul.hMul v q) L)
+GaussVanishing.conjecture_9_2 (w : Nat) (hw : Odd w) (a : Int) (ha : Eq (a.gcd ↑w) 1) (k0 : Int) (L : Nat) :
+  Iff (Eq (T2sum a w k0 L) 0) (And (Even L) (Or (Dvd.dvd ↑w ↑L) (Dvd.dvd (↑w) (dcentre k0 L))))
+GaussVanishing.assertion_A (s n W : Nat) (hn : Odd n) (hW : Eq W (HMul.hMul (HPow.hPow 2 s) n)) (u b : Int)
+  (hu : Eq (u.gcd ↑W) 1) (θ : Complex) (P : Nat) (hθ : Eq (orderOf θ) P) (hP : LE.le 3 P) (hPW : P.Coprime W) (k0 : Int)
+  (L : Nat) : Iff (Eq (twistedSum θ u b W k0 L) 0) (Dvd.dvd (HMul.hMul P (period s W b)) L)
+GaussVanishing.assertion_B (s n W : Nat) (hn : Odd n) (hW : Eq W (HMul.hMul (HPow.hPow 2 s) n)) (u b : Int)
+  (hyp :
+    Or (And (LE.le 2 s) (And (Eq (u.gcd ↑W) 1) (Odd b))) (And (Eq s 1) (And (Eq (u.gcd ↑n) 1) (And (Even u) (Odd b)))))
+  (d : Int) (hd : Odd d) (hdW : Dvd.dvd (↑W) (HSub.hSub (HAdd.hAdd (HMul.hMul u d) b) ↑(HDiv.hDiv W 2))) (k0 : Int)
+  (L : Nat) : Iff (Eq (twistedSum 1 u b W k0 L) 0) (Or (Dvd.dvd ↑W ↑L) (Dvd.dvd (↑W) (HSub.hSub (dcentre k0 L) d)))
+def orderOf.{u_1} : {G : Type u_1} → [Monoid G] → G → Nat :=
+fun {G} [Monoid G] x => Function.minimalPeriod (fun x_1 => HMul.hMul x x_1) 1
+pow_orderOf_eq_one.{u_1} {G : Type u_1} [Monoid G] (x : G) : Eq (HPow.hPow x (orderOf x)) 1
+orderOf_eq_zero_iff.{u_1} {G : Type u_1} [Monoid G] {x : G} : Iff (Eq (orderOf x) 0) (Not (IsOfFinOrder x))
+orderOf_dvd_iff_pow_eq_one.{u_1} {G : Type u_1} [Monoid G] {x : G} {n : Nat} :
+  Iff (Dvd.dvd (orderOf x) n) (Eq (HPow.hPow x n) 1)
+exit=0
+Mon Dec 21 04:24:26 AM UTC 2026

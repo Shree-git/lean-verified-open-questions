@@ -1,0 +1,26 @@
+def TournamentPartition.E : ℕ → ℕ :=
+fun k => sInf {e | ∃ s t, e = s ^ 2 + t + ((↑k : ℤ) - 2 * (↑s : ℤ) * (↑t : ℤ) - (↑s : ℤ) - (↑t : ℤ)).natAbs}
+def TournamentPartition.arcsFrom : {n : ℕ} → Tournament n → Finset (Fin n) → Finset (Fin n) → ℕ :=
+fun {n} T X Y => {p | p.1 ∈ X ∧ p.2 ∈ Y ∧ T.arc p.1 p.2}.ncard
+def TournamentPartition.cutValue : {n : ℕ} → Tournament n → Finset (Fin n) → ℕ :=
+fun {n} T X => min (arcsFrom T X Xᶜ) (arcsFrom T Xᶜ X)
+def TournamentPartition.partitionNumber : {n : ℕ} → Tournament n → ℕ :=
+fun {n} T => Finset.univ.powerset.sup (cutValue T)
+def TournamentPartition.minPartition : ℕ → ℕ :=
+fun n => sInf (Set.range partitionNumber)
+structure TournamentPartition.Tournament (n : ℕ) : Type
+number of parameters: 1
+fields:
+  TournamentPartition.Tournament.arc : Fin n → Fin n → Prop
+  TournamentPartition.Tournament.irrefl : ∀ (v : Fin n), ¬self.arc v v
+  TournamentPartition.Tournament.asymm : ∀ (u v : Fin n), self.arc u v → ¬self.arc v u
+  TournamentPartition.Tournament.total : ∀ (u v : Fin n), u ≠ v → self.arc u v ∨ self.arc v u
+constructor:
+  TournamentPartition.Tournament.mk {n : ℕ} (arc : Fin n → Fin n → Prop) (irrefl : ∀ (v : Fin n), ¬arc v v)
+    (asymm : ∀ (u v : Fin n), arc u v → ¬arc v u) (total : ∀ (u v : Fin n), u ≠ v → arc u v ∨ arc v u) : Tournament n
+P_upper : ∀ (k : ℕ), 1 ≤ k → ∃ T, 2 * partitionNumber T ≤ k ^ 2 + E k
+P_lower : ∀ (k : ℕ), 1 ≤ k → ∀ (T : Tournament (2 * k + 1)), k ^ 2 + E k ≤ 2 * partitionNumber T
+P_exact : ∀ (k : ℕ), 1 ≤ k → 2 * minPartition (2 * k + 1) = k ^ 2 + E k
+P_exact_literal : ∀ (k : ℕ), 1 ≤ k → minPartition (2 * k + 1) = (k ^ 2 + E k) / 2
+'TournamentPartition.P_exact' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+rc=0

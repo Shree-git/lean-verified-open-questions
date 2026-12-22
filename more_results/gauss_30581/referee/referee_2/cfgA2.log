@@ -1,0 +1,27 @@
+Mon Dec 21 04:00:51 AM UTC 2026
+A W=2 P=3 tested=144 zeros=36 mismatches=0
+A W=4 P=3 tested=1152 zeros=144 mismatches=0
+A W=8 P=3 tested=9216 zeros=576 mismatches=0
+A W=16 P=3 tested=73728 zeros=2304 mismatches=0
+A W=32 P=3 tested=589824 zeros=9216 mismatches=0
+A W=64 P=5 tested=7864320 zeros=36864 mismatches=0
+A W=18 P=5 tested=174960 zeros=2916 mismatches=0
+A W=36 P=5 tested=1399680 zeros=11664 mismatches=0
+A W=36 P=7 tested=1959552 zeros=11664 mismatches=0
+A W=72 P=5 tested=11197440 zeros=46656 mismatches=0
+A W=144 P=5 tested=5598720 zeros=11232 mismatches=0
+A W=288 P=5 tested=12441600 zeros=12096 mismatches=0
+A W=50 P=3 tested=2250000 zeros=22500 mismatches=0
+A W=100 P=3 tested=18000000 zeros=90000 mismatches=0
+A W=200 P=3 tested=6480000 zeros=15600 mismatches=0
+A W=108 P=5 tested=3149280 zeros=8424 mismatches=0
+A W=216 P=5 tested=6998400 zeros=9072 mismatches=0
+A W=90 P=7 tested=30618000 zeros=72900 mismatches=0
+A W=180 P=7 tested=12247200 zeros=14040 mismatches=0
+A W=360 P=7 tested=27216000 zeros=15120 mismatches=0
+A W=450 P=7 tested=42525000 zeros=21600 mismatches=0
+A W=900 P=7 tested=102060000 zeros=21600 mismatches=0
+A W=98 P=3 tested=16941456 zeros=86436 mismatches=0
+A W=196 P=5 tested=10372320 zeros=15288 mismatches=0
+rc=0
+Mon Dec 21 04:03:06 AM UTC 2026

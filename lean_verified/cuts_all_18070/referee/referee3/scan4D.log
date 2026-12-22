@@ -1,0 +1,3 @@
+C cross-check n<=3001 mismatches=0
+odd orders 23..10^6 scanned=499989 facts(2) failures=0
+k<=4D orders: 23 29 31 33 39 41 71

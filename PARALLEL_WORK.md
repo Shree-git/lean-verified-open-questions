@@ -1,0 +1,13 @@
+# Parallel public work on the same source paper (arXiv 2612.18070)
+
+The public repository `FlareZ123/sniper` has a problem folder `problems/tournament-bisection-excess` on the bisection number B(n) of the same source paper. Its first commit is of 14 December 2026, 22:19:36 UTC (state read on 14 December: commit `b76110d9f`, 23:13:53 UTC). The two efforts are independent and neither cites the other. The commits in the column "Here" were made in a private working repository, so those times are not public timestamps. No priority claim is made here.
+
+| Item | Here (private commit, UTC, 14 December 2026) | There (public commits, UTC, 14 December 2026) | Relation |
+|---|---|---|---|
+| 186 (not in this repository) | 20:48:27 | [22:19:36](https://github.com/FlareZ123/sniper/commit/529b362fa), [22:33:38](https://github.com/FlareZ123/sniper/commit/c6ae32006) | Same answer to the Problem of Section 1.3 (the limsup of the excess is infinite). The statement there is quantitative: order n^(1/6) for a positive proportion of odd orders in each large dyadic interval, and the typical exponent 1/6 on a set of density one. |
+| 190 (not in this repository) | 22:22:00 | [22:36:42](https://github.com/FlareZ123/sniper/commit/2b09f1108), [22:38:56](https://github.com/FlareZ123/sniper/commit/eabc7005d), [22:43:22](https://github.com/FlareZ123/sniper/commit/b3ed3e90f) | Same exact formula for large odd n (F(n) there is C(n) − 1 here): there for all sufficiently large odd n, then for every odd n ≥ 20,001; here for every odd n ≥ 4,901. Both reduce the growth question to almost squares. |
+| 191 (`lean_verified/cuts_all_18070`) | 22:22:00 (note); 23:07 (Lean gate) | the same commits; [22:56:20](https://github.com/FlareZ123/sniper/commit/37c374025) (Lean files for the upper direction) | Here: the formula for every odd n ≥ 3 and a complete Lean 4 proof of the locked statement. There: the formula for odd n ≥ 20,001, with Lean files for the integer core and for the upper-bound construction; the page there said that the general lower direction "is still partly prose". |
+
+The state of that repository after 14 December 2026 was checked only for new folders on the same source paper (last check: 22 December 2026, 08:14 UTC; none found). Its later contents were not compared in detail.
+
+For the partition max-cut number P(n) (`lean_verified/dicut_18070`, `lean_verified/dicut_fourth_18070`, `more_results/dicut_remainder_18070`) and for the Gauss-sum results (`lean_verified/gauss_30581`, `more_results/gauss_30581`), the bounded search of 22 December 2026 found no public statement by others. This is not a priority claim.

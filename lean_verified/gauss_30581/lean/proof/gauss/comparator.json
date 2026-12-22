@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "GaussVanishing.conjecture_9_1",
+    "GaussVanishing.conjecture_9_2",
+    "GaussVanishing.assertion_A",
+    "GaussVanishing.assertion_B"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

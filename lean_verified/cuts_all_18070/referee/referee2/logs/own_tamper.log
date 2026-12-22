@@ -1,0 +1,13 @@
+[order-71 last row z changed] replay.py rc=52 :: FAIL: wrong balanced score
+[order-41 row q -> b+1] replay.py rc=51 :: FAIL: invalid profile
+[order-31 row deleted] replay.py rc=50 :: FAIL: missing summary
+[order-29 header C changed] replay.py rc=48 :: FAIL: order header
+[residual list loses 71] replay.py rc=56 :: FAIL: wrong residual set
+[scores.txt mu 23 -> 4] replay.py rc=41 :: FAIL: bad small witness
+[scores.txt count 21 changed] replay.py rc=45 :: FAIL: Landau count
+[cone: drop square in bottom] check.py rc=10 :: FAIL: wrong polynomial for bottom
+[cone: ranges size constant] check.py rc=10 :: FAIL: wrong polynomial for size
+[problem.json residual list] check.py rc=11 :: FAIL: wrong problem
+rc=0 differs: order-23.txt differs: order-29.txt differs: order-31.txt differs: order-33.txt differs: order-39.txt differs: order-41.txt differs: order-71.txt  <- [residual.cpp <= instead of <]
+crossing bound failure
+rc=24 differs  <- [scores.cpp over-pruning target(best+1)]

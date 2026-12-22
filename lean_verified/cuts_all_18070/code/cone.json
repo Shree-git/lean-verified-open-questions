@@ -1,0 +1,57 @@
+{
+  "below": {
+    "cross": "0",
+    "order": "0",
+    "size": "0",
+    "room": "(2*sn+1)*tn",
+    "slope": "bound+sn+en",
+    "sum": "0",
+    "low": "gaplo*slope+jn",
+    "high": "gaphi*slope+sn+ej",
+    "cost": "0",
+    "transfer": "0"
+  },
+  "above": {
+    "cross": "0",
+    "order": "0",
+    "size": "0",
+    "room": "bound+tn",
+    "slope": "bound+sn+en",
+    "sum": "0",
+    "low": "gaplo*slope+ej",
+    "high": "gaphi*slope+sn+jn",
+    "cost": "0",
+    "transfer": "0"
+  },
+  "inverse": {
+    "lower":"ls+bn/2",
+    "room":"large+3*sn+4*ls",
+    "positive":"room+4*dn+2*bn",
+    "spreadcap":"least+most",
+    "bottom":"4*least+size+square(D+1-2*s)+4*sn*dn+sn",
+    "top":"4*most+4*(sn+1)*lower+gap+1+sn",
+    "Y":"room+4*dn+1",
+    "tooHigh":"4*spreadcap+branch+Y*(right+4*ord)+room",
+    "tooLow":"4*spreadcap+branch+Y*(left+4*ord)+room",
+    "product":"0",
+    "posBound":"lo+(positive+1)*us",
+    "negBound":"hi+(positive+1)*vs",
+    "dplus":"2*negBound",
+    "dminus":"2*posBound",
+    "exact":"0",
+    "overlap":"0"
+  },
+  "ranges":{
+    "trial":"(9*u**2+88*u+4)/100",
+    "large":"u**2/2+58*u/10+18/10+4*cap",
+    "size":"(81*u**2+1262*u+3731)/100+cap*(13*(u+11)/10+dn+4)"
+  },
+  "connector":{
+    "upper":"left+hn",
+    "lower":"right+ln",
+    "move":"0",
+    "opposite":"0",
+    "odd":"0",
+    "even":"0"
+  }
+}

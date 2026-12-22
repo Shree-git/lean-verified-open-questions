@@ -1,0 +1,4 @@
+'TournamentPartition.P_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentPartition.P_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentPartition.P_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentPartition.P_exact_literal' depends on axioms: [propext, Classical.choice, Quot.sound]

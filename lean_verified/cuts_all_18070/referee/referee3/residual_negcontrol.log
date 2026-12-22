@@ -1,0 +1,6 @@
+n=23 D'=3 (C-3 real test): tuples=324 unexcluded=0 e.g. []
+n=23 D'=5 (C-1 control): tuples=3721 unexcluded=24 e.g. [(3, 0, 12, 0), (3, 0, 13, 0), (4, 1, 16, 1)]
+n=29 D'=4 (C-3 real test): tuples=1225 unexcluded=0 e.g. []
+n=29 D'=6 (C-1 control): tuples=9604 unexcluded=30 e.g. [(3, 0, 15, 0), (3, 0, 16, 0), (4, 1, 20, 2)]
+n=31 D'=5 (C-3 real test): tuples=3721 unexcluded=0 e.g. []
+n=31 D'=7 (C-1 control): tuples=21904 unexcluded=110 e.g. [(3, 0, 15, 0), (3, 0, 16, 0), (3, 0, 17, 0)]

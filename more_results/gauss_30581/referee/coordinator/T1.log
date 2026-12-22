@@ -1,0 +1,4 @@
+Mon Dec 21 03:49:29 AM UTC 2026
+T1 ok: qmax=200 vmax=9 nonsqfree_only=True: 53146 parameter sets, 49953475784 interval sums nonzero
+T1 ok: qmax=60 vmax=12 nonsqfree_only=False: 55366 parameter sets, 7875350608 interval sums nonzero
+Mon Dec 21 03:49:50 AM UTC 2026

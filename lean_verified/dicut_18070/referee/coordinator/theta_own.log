@@ -1,0 +1,9 @@
+k~1e5 kappa~29 samples 400 theta min -0.0099 mean 0.2686 max 0.9286
+k~1e7 kappa~136 samples 400 theta min 0.0053 mean 0.1868 max 0.6147
+k~1e9 kappa~630 samples 400 theta min 0.0078 mean 0.1087 max 0.4290
+k~1e11 kappa~2924 samples 400 theta min 0.0022 mean 0.0651 max 0.2555
+k~1e13 kappa~13572 samples 400 theta min 0.0009 mean 0.0372 max 0.1796
+k~1e15 kappa~62996 samples 400 theta min 0.0004 mean 0.0249 max 0.0828
+k~1e17 kappa~292402 samples 100 theta min 0.0002 mean 0.0118 max 0.0397
+k~1e19 kappa~1357209 samples 100 theta min 0.0005 mean 0.0082 max 0.0250
+k~1e21 kappa~6299605 samples 100 theta min 0.0001 mean 0.0056 max 0.0156

@@ -1,0 +1,7 @@
+'TournamentBisection.T_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentBisection.T_lower_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentBisection.T_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentBisection.T_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentBisection.T_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentBisection.T_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TournamentBisection.T_exact_literal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+{'ok': 16718, 'na': 189868, 'one': 14431, 'two': 2287, 'chain': 1006, 'fails': 0}
+batch2 histogram of d-(C-1) over checked states: {0: 27, 2: 471, 4: 831, 6: 708, 8: 437, 10: 280}

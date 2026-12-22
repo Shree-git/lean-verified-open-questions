@@ -1,0 +1,13 @@
+table q=45 a=2 u/v=24/7 L=13..14 checked=180 zero=0
+table q=325 a=1 u/v=533/3 L=1..2 checked=1300 zero=0
+table q=35 a=1 u/v=29/3 L=3..4 checked=140 zero=0
+table q=15 a=1 u/v=17/16 L=14..15 checked=60 zero=0
+table q=28 a=1 u/v=61/15 L=6..7 checked=112 zero=0
+table q=8 a=1 u/v=17/15 L=7..8 checked=32 zero=0
+table q=77 a=1 u/v=29/4 L=10..11 checked=308 zero=0
+T1 squarefree=0 cases=255 tested=48068028 full_coordinate_checks=30934 zeros=30933 mismatches=0
+T1 squarefree=1 cases=1645 tested=273114606 full_coordinate_checks=176893 zeros=176863 mismatches=0
+T2 squarefree=0 cases=28 tested=1738056 full_coordinate_checks=8604 zeros=8564 mismatches=0
+T2 squarefree=1 cases=122 tested=7261844 full_coordinate_checks=36622 zeros=36286 mismatches=0
+A cases=2377 tested=523716767 full_coordinate_checks=445020 zeros=444949 mismatches=0
+B cases=606 tested=329356480 full_coordinate_checks=754180 zeros=749292 mismatches=0

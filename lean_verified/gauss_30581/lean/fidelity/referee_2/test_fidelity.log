@@ -1,0 +1,16 @@
+2026-12-21 04:24:46Z
+Test case                                  | Exact zero? | Lean RHS | Status
+----------------------------------------------------------------------------
+conjecture_9_1 (w=9, L=0 empty)            | True        | True     | MATCH
+conjecture_9_1 (w=9, L=1 singleton)        | False       | False    | MATCH
+conjecture_9_1 (w=9, L=36=vq vanish)       | True        | True     | MATCH
+conjecture_9_1 (q=18, v=2, w=9, L=18)      | False       | False    | MATCH
+conjecture_9_2 (w=9, D=9 vanish)           | True        | True     | MATCH
+conjecture_9_2 (w=9, L=6, D=11 nonvan)     | False       | False    | MATCH
+assertion_A (W=9, P=4, L=36 vanish)        | True        | True     | MATCH
+assertion_A (W=9, P=4, L=12 nonvan)        | False       | False    | MATCH
+assertion_A (W=1, P=3, L=3 vanish)         | True        | True     | MATCH
+assertion_B (W=18, s=1, D=d vanish)        | True        | True     | MATCH
+assertion_B (W=36, s=2, D=d=17 vanish)     | True        | True     | MATCH
+assertion_B (W=36, s=2, L=10 nonvan)       | False       | False    | MATCH
+2026-12-21 04:24:47Z

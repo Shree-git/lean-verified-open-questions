@@ -1,0 +1,12 @@
+CHECK       RESULT   DETAIL
+-----       ------   ------
+lock        PASS     Challenge.lean 12c1e43b4a93… and config match lock
+scan        PASS     no forbidden tokens outside comments/strings
+build       PASS     lake build ok
+axioms      PASS     axioms ⊆ standard: [Classical.choice, Quot.sound, propext]
+statement   PASS     pp.all types and universe parameter names identical (weak check)
+relock      PASS     Challenge.lean 12c1e43b4a93… and config match lock
+comparator  PASS     lake comparator (paranoid) accepted: nanoda kernel accepts the solution Lean paranoid kernel accepts the solution lean4lean kernel accepts the solution nanoda kernel accepts the solution con-leche: accepted 10063 declarations (--verified (see logs/comparator-paranoid-20261214T230224Z.log)
+GATE: PASS (paranoid)
+gate exit 0
+judge rc=0

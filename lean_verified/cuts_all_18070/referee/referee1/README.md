@@ -1,0 +1,5 @@
+# Referee 1 (Gemini family): programs and logs
+
+- `ref_exact_all.cpp` (C++17; `g++ -O2 -std=c++17 -o ref ref_exact_all.cpp && ./ref`; some seconds): (3a) exact C(n), D, the parity and the parameter facts for all 499,990 odd orders in [23, 1000001], and the list of orders with k <= 4D (exactly 23, 29, 31, 33, 39, 41, 71); (3b) an independent exhaustion of the residual summaries (324 / 1,225 / 3,721 / 1,225 / 3,721 / 9,604 / 87,025; all excluded); (3c) an independent enumeration of all score sequences for odd n = 3..19 against the formula. Output: `ref_exact_all.log`.
+- `ref_random_blocks.py` (Python 3 standard library; about 40 seconds): brute-force test of the dummy-zero, gap and sign lemmas over all (k+1)-subsets for k = 3..6 (168 qualifying score lists). Output: `ref_random_blocks.log`. The program uses `assert`; the coordinator ran it in the default mode (exit code 0, same output) and with `-O` (same output).
+- `check_sh.log`: the referee's run of the packet's `CHECK.sh` (exit code 0).

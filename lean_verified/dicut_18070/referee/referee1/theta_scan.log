@@ -1,0 +1,7 @@
+k in [100000,1100000): theta min -0.0111 max 0.9563  kappa 29.2
+k in [1000000,2000000): theta min -0.0052 max 0.9156  kappa 63.0
+k in [10000000,11000000): theta min -0.0024 max 0.8107  kappa 135.7
+k in [100000000,101000000): theta min -0.0011 max 0.6707  kappa 292.4
+k in [1000000000,1001000000): theta min -0.0004 max 0.6008  kappa 630.0
+k in [10000000000,10001000000): theta min -0.0002 max 0.3278  kappa 1357.2
+k in [100000000000,100001000000): theta min -0.0000 max 0.1739  kappa 2924.0

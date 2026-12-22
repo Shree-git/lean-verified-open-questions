@@ -1,0 +1,4 @@
+=== (3d) Brute-force random & edge-case tests of dummy-zero/gap/sign lemmas (k=3..6) ===
+Verified 168 distinct qualifying score lists (0 failures):
+  1-break=61, 2-breaks=107, s=0=107, b=0=61, ties-at-zero=3
+ALL STRUCTURAL LEMMA TESTS PASSED.

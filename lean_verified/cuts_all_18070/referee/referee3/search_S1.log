@@ -1,0 +1,22 @@
+n=23 k=11 C=6 predicted max mu=3 best found=2 attained_count=0 evals=749 below
+n=25 k=12 C=5 predicted max mu=4 best found=1 attained_count=0 evals=153 below
+n=27 k=13 C=6 predicted max mu=4 best found=2 attained_count=0 evals=749 below
+n=29 k=14 C=7 predicted max mu=4 best found=4 attained_count=2 evals=2760 attained
+n=31 k=15 C=8 predicted max mu=4 best found=4 attained_count=56 evals=8228 attained
+n=33 k=16 C=7 predicted max mu=5 best found=4 attained_count=0 evals=2760 below
+n=35 k=17 C=6 predicted max mu=6 best found=2 attained_count=0 evals=749 below
+n=37 k=18 C=7 predicted max mu=6 best found=4 attained_count=0 evals=2760 below
+n=39 k=19 C=8 predicted max mu=6 best found=6 attained_count=7 evals=8228 attained
+n=41 k=20 C=9 predicted max mu=6 best found=6 attained_count=62 evals=20943 attained
+range 23..41 mode 1: total evaluations=48079 counterexamples=0
+n=43 k=21 C=8 predicted max mu=7 best found=6 attained_count=0 evals=8228 below
+n=45 k=22 C=7 predicted max mu=8 best found=4 attained_count=0 evals=2760 below
+n=47 k=23 C=8 predicted max mu=8 best found=6 attained_count=0 evals=8228 below
+n=49 k=24 C=7 predicted max mu=9 best found=4 attained_count=0 evals=2760 below
+n=51 k=25 C=8 predicted max mu=9 best found=6 attained_count=0 evals=8228 below
+n=53 k=26 C=9 predicted max mu=9 best found=9 attained_count=2 evals=20943 attained
+n=55 k=27 C=8 predicted max mu=10 best found=6 attained_count=0 evals=8228 below
+n=57 k=28 C=9 predicted max mu=10 best found=9 attained_count=0 evals=20943 below
+n=59 k=29 C=10 predicted max mu=10 best found=10 attained_count=49 evals=47259 attained
+n=61 k=30 C=9 predicted max mu=11 best found=9 attained_count=0 evals=20943 below
+range 43..61 mode 1: total evaluations=148520 counterexamples=0

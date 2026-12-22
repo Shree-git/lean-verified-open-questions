@@ -1,0 +1,4 @@
+family A rows 120 fails 0
+family B rows 2002 fails 0
+global lower bound violations for k<=200000: 0
+rc=0

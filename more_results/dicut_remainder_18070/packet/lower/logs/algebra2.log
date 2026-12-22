@@ -1,0 +1,31 @@
+T2 strict difference True
+T3 identity True
+T3 cubic expansion True
+T3 min of A u^2 - u/6 is -1/(432(kappa-1)) True
+729 m^3 (y1^3 - (m-1)(m^2+1)) = 378*m**3 + 162*m**2 - 36*m + 8 ; after m -> m+3: [378, 3564, 11142, 11564]
+y1 upper bound True
+family B bound limit 13/54 True
+family B bound expanded: 13/54 + 1/(27*m) - 1/(81*m**2) + 2/(729*m**3)
+w < 1/6 True
+F - C (non-abs part) True
+N - d e True
+diff j<=J-1 True
+diff j>=J+1 True
+jump J -> J+1 True
+g(J) = 9J^2 + 2J + 1 True
+q(J) = (m-J)^2 + 3J^2 True
+z != 0 slack M - 1 - r/2 - 4B^3 - H = 89*J**3/16 + 33*J**2/4 + 17*J + 5
+z != 0 slack positive coefficients True
+3B^2 - 1/4 > H - 1/4 True
+3U0^2 - U0 - 1/4 True
+2 (31/12)^3 / (31/2) < 2.23 True
+   value: 2.2245370
+147/16 J^2 + 7J + 1 - 2.23 - (H - 1/4) > 0 at J>=1 (coeffs after J->J+1) True
+R formula True
+M even (M - (J^3+J) has even coefficients, J^3+J even) True
+31 h - 8 (M+1) < 0 True
+49 h - 9 (M+1) = (J-1)(113J^2+161J+68) True
+A lower > 0.09 True
+   A lower bound value: 0.091214349
+asymptotic constant 9*2^(2/9)/31^(2/3) = 1.0638905
+ALL True

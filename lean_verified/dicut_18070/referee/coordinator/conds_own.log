@@ -1,0 +1,7 @@
+FAIL k=85 E=23 N3 s=7 b=-1
+range 80 12000 ks=11921 fails=1 max_sstar=24 evals=247455060
+2026-12-20T02:17:27Z
+range 12001 24000 ks=12000 fails=0 max_sstar=31 evals=744460434
+2026-12-20T02:17:35Z
+range 24001 34000 ks=10000 fails=0 max_sstar=35 evals=1000268244
+2026-12-20T02:17:40Z

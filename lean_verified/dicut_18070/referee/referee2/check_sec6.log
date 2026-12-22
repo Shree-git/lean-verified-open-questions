@@ -1,0 +1,5 @@
+Checked 101 <= k <= 33000 in 2.98s
+  N1-N6 fails: 0 []
+  k where N2 found NO h (fell back to s*=D): 0 []
+  k where k < 4D - 2s for some s in [1..s*] (circularity risk): 0 []
+  k needing trapezoid fallback (rectangle corner failed): 241 [(101, 2), (102, 3), (103, 3), (104, 3), (105, 3), (106, 3), (107, 3), (108, 2), (109, 3), (110, 3), (111, 3), (112, 3), (113, 3), (114, 3), (115, 2), (116, 3), (117, 3), (118, 3), (119, 3), (120, 3)]

@@ -1,0 +1,14 @@
+T2 one-prime core: W=6 (M=1, N=3^1) relation(3)_holds=2 nontrivial=0
+T2 one-prime core: W=18 (M=1, N=3^2) relation(3)_holds=2 nontrivial=0
+T2 one-prime core: W=50 (M=1, N=5^2) relation(3)_holds=4 nontrivial=0
+T2 one-prime core: W=36 (M=2, N=3^2) relation(3)_holds=2 nontrivial=0
+T2 one-prime core: W=100 (M=2, N=5^2) relation(3)_holds=4 nontrivial=0
+T2 one-prime core: W=72 (M=4, N=3^2) relation(3)_holds=2 nontrivial=0
+T2 one-prime core: W=216 (M=4, N=3^3) relation(3)_holds=2 nontrivial=0
+T2 one-prime core: W=144 (M=8, N=3^2) relation(3)_holds=2 nontrivial=0
+T2 one-prime core: W=196 (M=2, N=7^2) relation(3)_holds=6 nontrivial=0
+T2 one-prime core: W=14 (M=1, N=7^1) relation(3)_holds=6 nontrivial=0
+T2 one-prime core: W=40 (M=4, N=5^1) relation(3)_holds=4 nontrivial=0
+T2 one-prime core: W=108 (M=2, N=3^3) relation(3)_holds=2 nontrivial=0
+T2 one-prime core: W=288 (M=16, N=3^2) relation(3)_holds=2 nontrivial=0
+TOTAL failures 0

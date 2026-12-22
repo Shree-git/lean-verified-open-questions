@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "TournamentPartition.E_gt",
+    "TournamentPartition.E_le",
+    "TournamentPartition.P_fourth_order_lower",
+    "TournamentPartition.P_fourth_order_upper"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

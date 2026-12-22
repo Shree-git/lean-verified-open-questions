@@ -1,0 +1,8 @@
+Sun Dec 20 02:29:14 AM UTC 2026
+n=3 goal=2 best=2 counts=1,0,1,0,0 ties=2 witness: 1x3
+n=5 goal=6 best=6 counts=1,0,7,0,1 ties=9 witness: 2x5
+n=7 goal=12 best=12 counts=1,0,21,14,22 ties=58 witness: 3x7
+n=9 goal=18 best=18 counts=1,2,46,96,204 ties=4 witness: 0x1 3x4 6x4
+n=11 goal=28 best=28 counts=1,0,93,352,1200 ties=10 witness: 0x1 3x1 4x5 8x4
+exit=0
+Sun Dec 20 02:29:14 AM UTC 2026
