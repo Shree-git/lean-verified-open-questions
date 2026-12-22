@@ -3,7 +3,7 @@
   "upload_type": "software",
   "description": "<p>Lean 4 (Mathlib) proofs and written proofs for open questions stated in two December 2026 arXiv preprints. (1) Conjectures 9.1 and 9.2 of A. Pulido Iniesta, arXiv:2612.30581, on the vanishing of incomplete quadratic Gauss sums with a rational linear term, for every modulus. (2) The exact partition max-cut number P(n) of tournaments for every odd n and its fourth-order term, and the exact bisection number B(n) for every odd n, for K. Kawarabayashi, L. Picasarri-Arrieta, C. Zu, arXiv:2612.18070.</p><p>Not peer reviewed. A multi-agent AI system wrote the proofs and the Lean code. The checks are AI reviews and the Lean 4 kernel. No human specialist has read the proofs. No priority claim is made; see PARALLEL_WORK.md for independent public work on B(n).</p>",
   "creators": [{"name": "Pandey, Shreedhar"}],
-  "license": "Apache-2.0",
+  "license": "apache-2.0",
   "keywords": ["Lean 4", "Mathlib", "formal verification", "Gauss sums", "tournaments", "maximum cut", "AI-generated proof"],
   "related_identifiers": [
     {"identifier": "arXiv:2612.30581", "relation": "references", "scheme": "arxiv"},
