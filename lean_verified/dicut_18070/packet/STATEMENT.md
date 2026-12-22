@@ -13,11 +13,11 @@ AI checks only. The author (an AI system), 20 Dec 2026 (times are from date -u).
 ## What the source proves (odd n = 2k+1)
 
 - Theorem 1 (line 597): P(T) ≥ B(T) ≥ n²/8 − n/4 − 1/8.
-- Theorem 4 (line 632, proof in Section 7, lines 1839-2135): P(T) ≥ n²/8 − n/4 + (3/8)n^{2/3} − O(n^{1/3}). The constant is not explicit. The key Lemma 21 needs n ≥ n_0, also not explicit.
+- Theorem 4 (line 632, proof in Section 7, lines 1839-2135): P(T) ≥ n²/8 − n/4 + (3/8)n^{2/3} − O(n^{1/3}). The constant is not explicit. The key Lemma 24 needs n ≥ n_0, also not explicit.
 - Theorem 5 (line 640, proof at lines 1054-1081): there is T with P(T) ≤ n²/8 − n/4 + (3/8)n^{2/3} + O(n^{1/3}).
-  - It uses the tournament 𝒯(s,t,ℓ) of Lemma 15 (line 835).
+  - It uses the tournament 𝒯(s,t,ℓ) of Lemma 14 (line 835).
   - Its order is n = 4st + 2s + 2t + 2ℓ + 1.
-  - The bound comes from Lemma 16(ii) (line 949): P(𝒯(s,t,ℓ)) ≤ n²/8 − n/4 + (s² + t + ℓ)/2 + 1/8.
+  - The bound comes from Lemma 15(ii) (line 949): P(𝒯(s,t,ℓ)) ≤ n²/8 − n/4 + (s² + t + ℓ)/2 + 1/8.
 - So P(n) = n²/8 − n/4 + (3/8)n^{2/3} + O(n^{1/3}), as in Table 1 (line 656).
 - Open sentence (line 674): "It would also be interesting to tighten the fourth-order term for P(n)."
 
@@ -50,7 +50,7 @@ Compare the bisection formula (public folder cuts_all_18070): B(n) = (k² + C(n)
 
 Upper bound P(n) ≤ (k² + E(n))/2: proved, modulo writing it up.
 
-- Case ℓ = k − 2st − s − t ≥ 0: this is the source's Lemma 16(ii).
+- Case ℓ = k − 2st − s − t ≥ 0: this is the source's Lemma 15(ii).
 - Case ℓ = −e < 0: take the variant used for the bisection formula (cuts_all_18070), where e vertices of Y_R are sent to the other half and have out-degree k + s − 1.
   - Same computation: μ_h ≥ st − sh − e for all h ≥ 0, hence min_h [h(h+1)/2 + μ_h] ≥ st − e − s(s−1)/2.
   - This gives P ≤ (k² + s² + t + e)/2.
