@@ -1,0 +1,622 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage[margin=1.1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pn}{\mathcal{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\nint}[1]{\lVert #1\rVert}
+\newcommand{\nf}{{\normalfont\textsc{not formalized}}}
+
+\title[The partition max-cut number of tournaments of odd order]{The partition max-cut number of tournaments\\ of odd order: an exact formula\\ and the fourth-order term}
+\author{Shreedhar Pandey}
+\date{}
+
+
+\begin{document}
+
+\begin{abstract}
+For a tournament $T$ let $\Pn(T)$ be the largest $c$ such that some partition $(X,Y)$ of the vertex set has at least $c$ arcs from $X$ to $Y$ and at least $c$ arcs from $Y$ to $X$, and let $\Pn(n)$ be the minimum of $\Pn(T)$ over tournaments of order $n$. Kawarabayashi, Picasarri-Arrieta and Zu proved $\Pn(n)=n^2/8-n/4+\tfrac38 n^{2/3}+O(n^{1/3})$ for odd $n$ and asked for the fourth-order term. We show that for every odd $n=2k+1$,
+\[
+2\Pn(n)=k^2+E(k),\qquad E(k)=\min_{s,t\in\ZZ_{\ge0}}\bigl(s^2+t+|k-2st-s-t|\bigr).
+\]
+From this formula we derive, with $\kappa=(k/4)^{1/3}$, the two-sided bound
+$-\tfrac16<\Pn(n)-\bigl[\tfrac{n^2}{8}-\tfrac n4+\tfrac18+\tfrac38(n-1)^{2/3}-\tfrac14(n-1)^{1/3}\bigr]\le 134\,n^{1/4}$,
+the upper bound for $n\ge 64^3$. So the coefficient of $n^{1/3}$ is $-1/4$. For $n\ge3$ the exact formula and the two-sided bound are proved in Lean~4 with Mathlib (the case $n=1$ is trivial). We also give results on the remainder that are not formalized: the lower constant $-1/6$ is sharp, the remainder exceeds a constant times $k^{2/9}$ infinitely often, and its typical size is $k^{2/9}$. The worst-case exponent of the remainder lies in $[2/9,1/4]$ and is left open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{tournament} is an orientation of a complete graph. For a tournament $T$ on a vertex set $V$ and $X\subseteq V$, write $e_T(X,Y)$ for the number of arcs from $X$ to $Y$ and
+\[
+\cC_T(X)=\min\bigl(e_T(X,V\setminus X),\,e_T(V\setminus X,X)\bigr).
+\]
+Following~\cite{KPZ}, put
+\[
+\Pn(T)=\max_{X\subseteq V}\cC_T(X),\qquad \Pn(n)=\min\{\Pn(T): T\text{ a tournament of order } n\}.
+\]
+There is no restriction on $|X|$. The bisection version, with $|X|=\lfloor n/2\rfloor$, is denoted $\mathcal B(T)$ and $\mathcal B(n)$ in~\cite{KPZ}; it is \emph{not} treated in this paper.
+
+For even $n$, Kawarabayashi, Picasarri-Arrieta and Zu~\cite{KPZ} prove $\Pn(n)=n^2/8-n/4$. For odd $n$ they prove (their Theorems~4 and~5)
+\[
+\Pn(n)=\tfrac18 n^2-\tfrac14 n+\tfrac38 n^{2/3}+O(n^{1/3}),
+\]
+with constants that are not explicit, and they write: ``It would also be interesting to tighten the fourth-order term for $\Pn(n)$.''
+
+Throughout, $n=2k+1$ is odd, and
+\[
+E(k)=\min_{s,t\in\ZZ_{\ge0}}\bigl(s^2+t+|k-2st-s-t|\bigr),\qquad
+\kappa=(k/4)^{1/3},\qquad R(k)=E(k)-3\kappa^2+\kappa .
+\]
+Since $s^2+t+|k-2st-s-t|\equiv s+t+k-s-t\equiv k\pmod 2$, we have $E(k)\equiv k\pmod 2$. Writing $k-s=(2s+1)q_s+r_s$ with $0\le r_s\le 2s$, one has $E(k)=\min_{0\le s\le k}\bigl(s^2+q_s+\min(r_s,2s+2-r_s)\bigr)$: for fixed $s$ the best $t$ is $q_s$ or $q_s+1$, and $s>k$ costs more than $s^2>k$, the value at $s=t=0$.
+
+\begin{theorem}[exact formula; formalized]\label{thm:exact}
+For every odd $n=2k+1$,
+\[
+2\,\Pn(n)=k^2+E(k),\qquad\text{equivalently}\qquad \Pn(n)=\frac{n^2}{8}-\frac n4+\frac18+\frac{E(k)}2 .
+\]
+\end{theorem}
+
+The case $n=1$ is trivial ($\Pn(1)=0=E(0)$); the Lean statements cover every $k\ge1$ (Section~\ref{sec:lean}).
+
+\begin{theorem}[fourth-order term; formalized]\label{thm:fourth}
+Let $n=2k+1$ and
+\[
+\Phi(n)=\frac{n^2}{8}-\frac n4+\frac18+\frac38(n-1)^{2/3}-\frac14(n-1)^{1/3}.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item $3\kappa^2-\kappa-\tfrac13<E(k)$ for every $k\ge1$.
+\item $E(k)\le 3\kappa^2-\kappa+268\,n^{1/4}$ whenever $n\ge 64^3$.
+\item $\Phi(n)-\tfrac16<\Pn(n)$ for every odd $n\ge3$.
+\item $\Pn(n)\le\Phi(n)+134\,n^{1/4}$ for every odd $n\ge64^3$.
+\end{enumerate}
+In particular $\Pn(n)=\tfrac18n^2-\tfrac14n+\tfrac38n^{2/3}-\tfrac14n^{1/3}+O(n^{1/4})$ for odd $n$; the coefficient of $n^{1/3}$ is $-1/4$.
+\end{theorem}
+
+Parts (iii) and (iv) follow from (i), (ii) and Theorem~\ref{thm:exact}, because $k^2/2=n^2/8-n/4+1/8$, $\tfrac32\kappa^2=\tfrac38(2k)^{2/3}$ and $\tfrac12\kappa=\tfrac14(2k)^{1/3}$, so that
+\begin{equation}\label{eq:PR}
+\Pn(n)=\Phi(n)+\tfrac12 R(k).
+\end{equation}
+
+The remainder $R(k)$ is a function of the integer $k$ alone, and Section~\ref{sec:remainder} collects results on it that are proved in writing only.
+
+\begin{theorem}[remainder; \nf]\label{thm:remainder}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item (Sharp lower constant.) $\inf_{k\ge1}R(k)=\liminf_{k\to\infty}R(k)=-1/3$, and the infimum is not attained. Moreover $\liminf_{k\to\infty}\kappa\,(R(k)+1/3)=13/54$. For odd $m\ge3$ and $n=m(m^2-m+1)$ one has $E(k)=(3m^2-4m+1)/4$.
+\item (Large values.) Let $J\ge1$ and $M(J)=31J^3+60J^2+43J+12$. For every odd $m\ge M(J)$ and $k=(m^3+(2J+1)^3)/2$,
+\[
+E(k)=\frac{3m^2-2m+3}{4}+9J^2+2J,\qquad 9J^2+2J+\tfrac14<R(k)<9J^2+2J+\tfrac34 .
+\]
+With $m_J=M(J)+1$ and $k_J=(m_J^3+(2J+1)^3)/2$ one has $R(k_J)>\tfrac38 k_J^{2/9}$ and $R(k_J)/k_J^{2/9}\to 9\cdot2^{2/9}/31^{2/3}=1.0638\ldots$.
+\item (Typical size.) For $k$ uniform in the shell $m^3\le 2k+1<(m+1)^3$ and fixed $z>0$, with $\lambda=8z^{3/2}/(3\sqrt3)$,
+\[
+\frac{\lambda}{1+\lambda}\le\liminf_{m\to\infty}\Pr\bigl(R(k)\le z\,m^{2/3}\bigr)\le\limsup_{m\to\infty}\Pr\bigl(R(k)\le z\,m^{2/3}\bigr)\le\min(1,\lambda),
+\]
+and $\Pr(R(k)>z\,m^{2/3})=O(z^{-3/2})$ uniformly for $z\ge1$. For every $\epsilon>0$ the set of $k$ with $k^{2/9-\epsilon}\le R(k)\le k^{2/9+\epsilon}$ has natural density one.
+\end{enumerate}
+\end{theorem}
+
+By~\eqref{eq:PR}, part~(a) says that the constant $-1/6$ in Theorem~\ref{thm:fourth}(iii) is sharp, part~(b) gives $\Pn(n)-\Phi(n)>\tfrac3{16}k^{2/9}$ for infinitely many $n$, and part~(c) says that $\Pn(n)-\Phi(n)$ is typically of order $n^{2/9}$. No limit law is claimed in~(c).
+
+\begin{question}\label{q:exp}
+Let $\gamma^*$ be the infimum of the exponents $\gamma$ with $R(k)=O(k^\gamma)$. By Theorems~\ref{thm:fourth} and~\ref{thm:remainder}(b), $2/9\le\gamma^*\le1/4$. What is $\gamma^*$?
+\end{question}
+
+\subsection*{Methods}
+The proof of Theorem~\ref{thm:exact} starts from the observation that $\cC_T(X)$ depends only on the out-degrees (Lemma~\ref{lem:reduction}). The upper bound is the construction of~\cite[Lemmas~14 and~15]{KPZ}, together with a variant for the case $k-2st-s-t<0$. The lower bound shows that a tournament below the formula has a rigid block structure of its out-degrees (Lemma~\ref{lem:A}). The sign of the centred sums then persists across a range of set sizes (Lemma~\ref{lem:B}). Order-statistic inequalities and an integrality step finally produce a pair $(s,t)$ of cost at most $E(k)-2$, a contradiction. The lemmas have numeric hypotheses; these are verified analytically for large $k$ and by computation for small $k$ (Section~\ref{sec:numeric}). Theorem~\ref{thm:fourth} is a statement about the function $E$. Its lower bound is an exact identity, and its upper bound uses a rational approximation of a slope and a residue class chosen after a level.
+
+\subsection*{Related work}
+The source~\cite{KPZ} also studies the bisection number $\mathcal B(n)$ and poses a problem on its excess over $n^2/8-n/4+\sqrt n/2$. Results on $\mathcal B(n)$ are not results of this paper. Independent public work on $\mathcal B(n)$ exists in the repository~\cite{sniper} (problem folder \path{problems/tournament-bisection-excess}). The quantity $E(k)$ measures how close $n$ comes to a product $(2s+1)(2t+1)$ of two odd numbers, weighted by $s^2$. This is related to the study of almost squares by Chan~\cite{Chan}, whose results we do not use.
+
+\section{The reduction to out-degrees}
+
+Let $T$ be a tournament on $V$, $|V|=n=2k+1$. Put $z(v)=d^+(v)-k$ and $S(X)=\sum_{v\in X}z(v)$.
+
+\begin{lemma}\label{lem:reduction}
+For $X\subseteq V$ and $Y=V\setminus X$,
+\[
+2\,\cC_T(X)=|X|(n-|X|)-2|S(X)|,\qquad S(Y)=-S(X).
+\]
+If $|X|\in\{k-h,\,k+1+h\}$ with $h\ge0$, then $|X|(n-|X|)=k(k+1)-h(h+1)$.
+\end{lemma}
+
+\begin{proof}
+Summing $d^+(v)-d^-(v)=2z(v)$ over $v\in X$ cancels the arcs inside $X$, so $e(X,Y)-e(Y,X)=2S(X)$. Also $e(X,Y)+e(Y,X)=|X||Y|$. The last identity is direct.
+\end{proof}
+
+So $\Pn(T)$ depends only on the score list of $T$, and every $2\cC_T(X)$ is even.
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+For every $k\ge1$ there is a tournament $T$ of order $2k+1$ with $2\Pn(T)\le k^2+E(k)$.
+\end{proposition}
+
+\begin{proof}
+Fix a minimizing pair $(s,t)$, put $\ell=k-2st-s-t$, $\sigma=+1$ if $\ell\ge0$ and $\sigma=-1$ otherwise, and $e=|\ell|$. So $E(k)=s^2+t+e$ and $\lambda:=k-s=(2s+1)t+\sigma e$. Note $s\le k$, since $s^2\le E(k)\le k$.
+
+\emph{Normalization.} We may assume $e\le s$ and $t\ge1$ when $\sigma=-1$. Indeed, let $\ell=-e<0$ with $e\ge s+1$. Then $t\ge1$, since $t=0$ forces $\ell=k-s\ge0$. The pair $(s,t-1)$ has $\ell'=\ell+2s+1=2s+1-e$, and its cost changes by $-1+|2s+1-e|-e<0$, because both $2s+1-e\le s<e+1$ and $e-2s-1<e+1$. This contradicts minimality. So in that case $2e\le 2s\le(2s+1)t$.
+
+\emph{Construction.} For $\sigma=+1$ this is the tournament $\mathcal T(s,t,\ell)$ of~\cite[Lemma~14]{KPZ}. Let $W$ be a regular tournament on $2s+1$ vertices ($i\to i+1,\dots,i+s$ modulo $2s+1$). Let $R$ be a regular tournament on $2\lambda+1$ vertices with one vertex $v$ deleted. The out-neighbours $X_R$ of $v$ keep internal out-degree $\lambda$, the in-neighbours $Y_R$ have internal out-degree $\lambda-1$, and $|X_R|=|Y_R|=\lambda$.
+
+Select $(2s+1)t$ vertices of $R$. For $\sigma=+1$ take all but $e$ of $X_R$. For $\sigma=-1$ take all of $X_R$ and $e$ vertices of $Y_R$; this is possible since $(2s+1)t=\lambda+e$ and $2e\le(2s+1)t$ give $e\le\lambda$. Split the selected vertices into $2s+1$ groups of $t$. Each vertex of $W$ beats exactly its group, and every other arc between $W$ and $R$ points into $W$. The order is $2s+1+2\lambda=2k+1$.
+
+The out-degrees are: $s+t$ on $W$; $k+s$ on $R$, except for $e$ vertices of out-degree $k+s+\sigma$. In centred form, $z=s+t-k$ on $W$, and $z=s$ on $R$ except for $e$ entries $s+\sigma$.
+
+\emph{Bound.} Let $|X|=k-h$ with $0\le h\le k$, $i=|X\cap W|$, and $j$ the number of exceptional vertices in $X$ ($0\le j\le e$). Then
+\[
+S(X)=(k-h)s-i(k-t)+\sigma j,
+\]
+which is nonincreasing in $i$ because $k-t=2st+s+\sigma e\ge0$.
+\begin{itemize}
+\item If $i\le s$, then $S(X)\ge st-hs-[\sigma=-1]\,e$.
+\item If $i\ge s+1$, then $S(X)\le -st-s-hs+\sigma(j-e)\le-(st+s+hs-[\sigma=-1]\,e)\le0$, using $e\le s$ when $\sigma=-1$.
+\end{itemize}
+By Lemma~\ref{lem:reduction}, $2\cC_T(X)\le k^2+E(k)$ is equivalent to $2|S(X)|\ge k-s^2-t-e-h^2-h$. Substitute $k=2st+s+t+\sigma e$; the $e$-terms cancel in both cases. In the first case the condition becomes $(s-h)^2-(s-h)\ge0$, and in the second $s^2+s+h^2+h+2hs\ge0$. Both hold for integers. Complements cover $|X|\ge k+1$. Hence $2\Pn(T)\le k^2+E(k)$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+For every $k\ge1$, every tournament $T$ of order $2k+1$ satisfies $2\Pn(T)\ge k^2+E(k)$.
+\end{proposition}
+
+The proof occupies this section and Section~\ref{sec:numeric}; the case $k=1$ ($n=3$) is a direct check. Suppose $2\Pn(T)<k^2+E(k)$ and put $D=E(k)-2$. Every $2\cC_T(X)$ is even and $k^2+E(k)$ is even, so $2\Pn(T)\le k^2+D$. By Lemma~\ref{lem:reduction},
+\begin{equation}\tag{H}
+|S(X)|\ge\nu_h:=\frac{k-D_h}{2}\quad\text{for every $X$ with } |X|\in\{k-h,\,k+1+h\},\qquad D_h:=D+h^2+h .
+\end{equation}
+We show that no tournament satisfies~(H). Note that $\nu_h$ is decreasing in $h$.
+
+\subsection{Level zero: block structure}
+
+\begin{lemma}[Lemma A]\label{lem:A}
+Assume $D\ge0$, $k\ge2D+1$ and~(H) for $h=0$. After possibly reversing all arcs (which negates every $S$ and preserves~(H) and $\Pn(T)$), $V=L\sqcup M\sqcup J$ with $a=|L|$, $b=|J|$, $m=|M|$, and:
+\begin{enumerate}[label=(A\arabic*)]
+\item every $v\in L$ has $d^+(v)\le D$ and every $v\in J$ has $d^-(v)\le D$; hence $a(a-1)/2\le\sum_L d^+\le aD$, $b(b-1)/2\le\sum_J d^-\le bD$, and $a,b\le 2D+1$;
+\item $a=b+2s+1$ for an integer $s\ge0$, so $2s+b\le2D$ and $m=2(k-s-b)$;
+\item every $v\in M$ has $z(v)\ge-D$, and, if $b>0$, also $z(v)\le D$;
+\item with $\operatorname{index}(X)=|X\cap L|-|X\cap J|$: every $X$ with $|X|\in\{k,k+1\}$ has $S(X)\ge\nu_0$ if $\operatorname{index}(X)=s$, and $S(X)\le-\nu_0$ if $\operatorname{index}(X)=s+1$.
+\end{enumerate}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:A}. We call the vertices of $L$, $M$, $J$ \emph{low}, \emph{middle} and \emph{high}.
+
+\subsection{Higher levels}
+
+\begin{lemma}[Lemma B]\label{lem:B}
+In the situation of Lemma~\ref{lem:A}, let $h\ge1$ with
+\begin{enumerate}[label=(B\arabic*)]
+\item $k>D+D_h$, and
+\item if $b=0$: $(k-s)(k-D_h)>(s+1)k$; if $b>0$: $k\ge s+2b$,
+\end{enumerate}
+and assume~(H). Then every $X$ with $k-h\le|X|\le k+1+h$ satisfies $S(X)\ge\nu_h$ if $\operatorname{index}(X)=s$, and $S(X)\le-\nu_h$ if $\operatorname{index}(X)=s+1$.
+\end{lemma}
+
+\begin{proof}
+The statement for index $s+1$ follows from the one for index $s$ by complementation: $\operatorname{index}(V\setminus X)=a-b-\operatorname{index}(X)$, and the range of sizes is closed under complements.
+
+Call a middle vertex \emph{good} if $z<2\nu_h$. By (A3) and (B1), every good middle has $|z|<2\nu_h$, since $D<k-D_h=2\nu_h$. If $b>0$, all middles are good. If $b=0$, fewer than $k-s$ middles are bad. Otherwise $s+1$ lows (each $z\ge-k$) and $k-s$ bad middles form a $(k+1)$-set of index $s+1$ with $S\ge-(s+1)k+(k-s)(k-D_h)>0$, against (A4).
+
+Let $|X|=k-g$ with $1\le g\le h$, index $s$, and $q=|X\cap J|$. Then $X$ has $c=k-g-s-2q$ middles, so $M\setminus X$ has $k-s-2b+g+2q$ members, of which at least $g$ are good. (For $b>0$ all are good and $k\ge s+2b$; for $b=0$ at most $k-s-1$ are bad.) Suppose $S(X)<0$; then $S(X)\le-\nu_g$. Add $g$ good middles one at a time. Each intermediate set has size $k-g'$ with $g'<g$, so $|S|\ge\nu_{g'}\ge\nu_h$. Each step changes $S$ by less than $2\nu_h$, so $S$ stays $\le-\nu_h$. The final $k$-set has index $s$ and $S<0$, against (A4).
+
+For $|X|=k+1+g$, the set $X$ contains $c=k+1+g-s-2q$ middles, at least $g$ of them good. (For $b>0$ all are good and $c\ge k+1+g-s-2b\ge g+1$; for $b=0$ we have $q=0$, and at least $c-(k-s-1)=g+2$ are good.) Remove $g$ good middles one at a time and conclude in the same way at size $k+1$. Hence $S(X)\ge\nu_g\ge\nu_h$.
+\end{proof}
+
+\subsection{The main argument}
+
+Let $\lambda_1\le\dots\le\lambda_a$ be the out-degrees of the low vertices and $l$ their mean. Then $l\ge(a-1)/2=s+b/2$ by the arcs inside $L$, and $l\le D$. Sort the middle scores $z_1\le\dots\le z_m$, and put $\beta(c)=z_1+\dots+z_c$ and $\tau(c)=z_{m-c+1}+\dots+z_m$.
+
+The $s$ smallest low out-degrees sum to at most $sl$ and at most $s\lambda_{s+1}$. The $s+1$ largest sum to at least $(s+1)l$ and at least $(s+1)\lambda_{s+1}$ (as $a\ge2s+1$). Consider the sets ``$s$ smallest lows plus the bottom $c$ middles'' (size $s+c$, index $s$) and ``$s+1$ largest lows plus the top $c'$ middles'' (index $s+1$). Whenever their sizes lie in $[k-h,k+1+h]$ and $c,c'\le m$, Lemma~\ref{lem:B} (or (A4) for $h=0$) gives
+\begin{equation}\label{eq:ii}
+\text{(i)}\ \ \beta(c)\ge\nu_h+s(k-l),\qquad\text{(ii)}\ \ \tau(c')\le(s+1)(k-l)-\nu_h,
+\end{equation}
+and the same with $l$ replaced by $j:=\lambda_{s+1}$.
+
+\begin{lemma}[Lemma C]\label{lem:C}
+If Lemma~\ref{lem:B} holds at a level $h\ge1$ and $k\ge s+2b+h$, then $2hs\le D+h^2$.
+\end{lemma}
+
+\begin{proof}
+Take $c=k-s-h$ and $c'=k-s+h$. Here $c\ge1$, since (B1) and $s\le D$ give $k-s-h>2D+h^2-s\ge0$. Also $c'\ge c$, and $c'\le m=2(k-s-b)$ by $k\ge s+2b+h$. The mean of the bottom $c$ is at most the mean of the top $c'$, so by~\eqref{eq:ii}
+\[
+(k-s+h)\bigl(\nu_h+s(k-l)\bigr)\le(k-s-h)\bigl((s+1)(k-l)-\nu_h\bigr),
+\]
+that is, $(k-s)(k-D_h)\le(k-l)(k-s-h(2s+1))$. The left side is positive, so the last factor is positive and the right side is at most $k(k-s-h(2s+1))$. Rearranging gives $kh(2s+1)\le(k-s)D_h\le kD_h$.
+\end{proof}
+
+\begin{lemma}[Lemma D]\label{lem:D}
+If $s\ge1$, Lemma~\ref{lem:B} holds at level $s$, $k\ge 2s+2b$ and $k-2s^2-2s>0$, then
+\[
+l\le l^*(s):=k-\frac{(k-s)(k-D_s)}{k-2s^2-2s}=\frac{k(D-s^2)-sD_s}{k-2s^2-2s}.
+\]
+Consequently $b\le2(l^*-s)$.
+\end{lemma}
+
+\begin{proof}
+This is the displayed inequality in the proof of Lemma~\ref{lem:C} with $h=s$. The consequence follows from $l\ge s+b/2$.
+\end{proof}
+
+\begin{lemma}[Lemma E]\label{lem:E}
+Let $h=s$ (for $s=0$ use (A4) directly). Assume Lemma~\ref{lem:B} at level $s$ and $k\ge2s+2b$. Put $p=k-2s$, $U=\beta(p)/p$, $V=\tau(k)/k$, and assume
+\begin{align*}
+&\text{(U)}\quad 2s(s+1)+\frac{k-2s-2b}{k}\bigl((s+1)l+\nu_s\bigr)>D_s-l,\\
+&\text{(V)}\quad (s\ge1)\quad (k-2b)W-(k-2s-2b)(s-1)>D_s-l,\qquad W:=\frac{\nu_s+s(k-l)}{p}.
+\end{align*}
+Then $U\le s\le V$ (for $s=0$ only $U\le0$ is claimed).
+\end{lemma}
+
+\begin{proof}
+The lists are nonempty. For $s\ge1$ we have $k>D+D_s\ge s^2+s\ge2s$, so $p\ge1$; for $s=0$, $p=k$. Also $k\le m$ by $k\ge2s+2b$. From~\eqref{eq:ii}(i) with $c=p$ and (ii) with $c'=k$ (sizes $k-s$ and $k+1+s$),
+\[
+\Delta:=\tau(k)-\beta(p)\le(k-l)-2\nu_s=D_s-l .
+\]
+As $m-k=p-2b\le p$, we can write $\Delta=(z_{p+1}+\dots+z_m)-(z_1+\dots+z_{m-k})$, with $k-2b$ and $p-2b$ terms.
+
+Suppose $U>s$. Then $z_p\ge s+1$ by integrality, so the first part is at least $(k-2b)(s+1)$. The second part is at most $(p-2b)U$ (a prefix of the bottom $p$). Also $kU\le\tau(k)$ (bottom-$p$ mean at most top-$k$ mean), so by (ii) $U\le(s+1)-((s+1)l+\nu_s)/k$. The coefficient of $U$ is $-(p-2b)\le0$, so substituting gives $\Delta\ge2s(s+1)+\frac{k-2s-2b}{k}((s+1)l+\nu_s)>D_s-l$ by (U), a contradiction.
+
+Suppose $V<s$. Then $z_{m-k+1}\le s-1$, so the second part is at most $(p-2b)(s-1)$. The first part is at least $(k-2b)V$ (a suffix of the top $k$), and $V\ge U\ge W$ by (i). So $\Delta\ge(k-2b)W-(k-2s-2b)(s-1)>D_s-l$ by (V), a contradiction.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:lower}, given the hypotheses]
+Assume (H) and that the hypotheses of Lemmas~\ref{lem:A}--\ref{lem:E} hold. Use $j=\lambda_{s+1}$ in~\eqref{eq:ii} at level $s$ with $c=p$ and $c'=k$, together with $U\le s\le V$, and put $t:=j-s$.
+\begin{itemize}
+\item From $\beta(p)\le ps$: $2\nu_s\le2(sj-2s^2)=2(st-s^2)$. So $s=0$ is impossible (as $\nu_0>0$), and otherwise $t>s\ge1$.
+\item From $\tau(k)\ge ks$: $2\nu_s\le2((s+1)(k-j)-ks)=2(k-j-st-s^2)$.
+\end{itemize}
+With $2\nu_s=k-D-s^2-s$ these give $D\ge s^2+t+|k-2st-s-t|\ge E(k)=D+2$, a contradiction.
+\end{proof}
+
+\section{The numeric hypotheses and the finite cases}\label{sec:numeric}
+
+\subsection{The list of hypotheses}
+For a given $k$ with $D=E(k)-2\ge0$, the argument of Section~\ref{sec:lower} needs the following, checked in this order. The order matters. Before Lemma~\ref{lem:D} is applied, the only bound on the actual $b$ is $2s+b\le2D$ from (A2); the bound $b\le b^*$ and the exclusion of $s$ by $l^*<s$ are consequences of Lemma~\ref{lem:D}.
+\begin{enumerate}[label=(N\arabic*),start=0]
+\item $k\ge4D$. As $2s+b\le2D$, this gives $k\ge s+2b$ and $k\ge2s+2b$ for the actual $b$.
+\item $k\ge2D+1$ (Lemma~\ref{lem:A}).
+\item A value $s^*$ with $s\le s^*$ for every possible $s$:
+\[
+s^*=\min\Bigl\{\Bigl\lfloor\frac{D+h^2}{2h}\Bigr\rfloor: h\ge1,\ k>2D+h^2+h,\ k\ge4D+h,\ (k-D)(k-D_h)>(D+1)k\Bigr\},
+\]
+or $s^*=D$ if no such $h$ exists. These conditions make (B1), (B2) and $k\ge s+2b+h$ hold for every $s\le D$ and $b$ with $2s+b\le2D$ (since then $s+2b\le4D-3s$), so Lemma~\ref{lem:C} applies.
+\item For each $0\le s\le s^*$, before $l^*$ is used: $k>D+D_s$, $(k-s)(k-D_s)>(s+1)k$, and $k-2s^2-2s>0$. With (N0) this gives Lemma~\ref{lem:B} at level $s$ for the actual $b$.
+\item Only then: $l^*=D$ if $s=0$, else $l^*=\min(D,l^*(s))$ (Lemma~\ref{lem:D}); skip $s$ if $l^*<s$; put $b^*=\min(2D-2s,\lfloor2(l^*-s)\rfloor)$.
+\item[(N5),(N6)] (U) and (V) for all integers $0\le b\le b^*$ and all real $l\in[s+b/2,\,l^*]$. Both sides are linear in $l$ for fixed $b$, so it suffices to test $l$ at the two endpoints for every $b$.
+\end{enumerate}
+
+\subsection{Large $k$}\label{sec:large}
+\begin{lemma}\label{lem:large}
+The hypotheses (N0)--(N6) hold for every $k\ge32000$.
+\end{lemma}
+
+\begin{proof}
+Here $\kappa\ge20$ and $k=4\kappa^3$.
+
+\emph{Bound on $D$.} Taking $s=\lceil\kappa\rceil$ in the definition of $E$ gives $E\le s^2+(k-s)/(2s+1)+s+1<(\kappa+1)^2+\kappa+2+k/(2\kappa)=3\kappa^2+3\kappa+3$, so $D<3\kappa^2+3\kappa+1\le3.2\kappa^2$. Also $D\ge3\kappa^2-\kappa-5/2>0$ by Theorem~\ref{thm:fourth}(i).
+
+\emph{(N0), (N1).} These are clear: $4D\le12.8\kappa^2<4\kappa^3=k$.
+
+\emph{(N2).} Use $h_1=\lceil\sqrt D\rceil\le1.79\kappa+1\le1.84\kappa$. Then $D_{h_1}\le6.7\kappa^2$, and all three conditions hold; for example $(k-D)(k-D_{h_1})\ge3.84\kappa^3\cdot3.66\kappa^3>3.21\kappa^2\cdot4\kappa^3$. Moreover $(D+h_1^2)/(2h_1)=(D/h_1+h_1)/2\le\sqrt D+1/2$, so $s^*\le1.82\kappa$.
+
+\emph{(N3).} For $s\le1.82\kappa$: $s^2+s\le3.42\kappa^2$, $D_s\le6.62\kappa^2$, $k-2s^2-2s\ge4\kappa^3-6.84\kappa^2>0$, and $k/(k-2s^2-2s)\le1.094$. Then $k>D+D_s$ as $9.82\kappa^2<4\kappa^3$, and $(k-s)(k-D_s)\ge(4\kappa^3-1.82\kappa)(4\kappa^3-6.62\kappa^2)>(1.82\kappa+1)\cdot4\kappa^3$.
+
+\emph{(U).} The coefficient of $l$ is positive, so it suffices that $\frac{k-2s-2b}{k}\nu_s>D-s^2-s$. Here $(k-2s-2b)/k\ge0.79$ and $\nu_s\ge1.83\kappa^3$, so the left side is at least $1.44\kappa^3>3.2\kappa^2$.
+
+\emph{(V).} Expanding, LHS$-$RHS $=\nu_s+k-(s-1)l-D-s^2-s+(2s+2b)(s-1)+(2s-2b)W$. Here $0\le W\le s+1$ (as $2s(s+1)\le k/2$), so $(2s-2b)W\ge-2b(s+1)$ and $(2s+2b)(s-1)+(2s-2b)W\ge-4b\ge-8D$. Thus LHS$-$RHS $\ge\frac32(k-D_s)-8D-s\,l^*\ge6\kappa^3-35.6\kappa^2-s\,l^*$. Further, $s\,l^*\le s(D-s^2)\,k/(k-2s^2-2s)\le2(D/3)^{3/2}\cdot1.094\le2.42\kappa^3$, while $35.6\kappa^2\le1.78\kappa^3$. So LHS$-$RHS $\ge(6-1.78-2.42)\kappa^3=1.8\kappa^3>0$.
+\end{proof}
+
+The same argument, with the constants recomputed for $\kappa\ge\kappa_0=12$, gives the hypotheses for every $k\ge6912=4\cdot12^3$. The constants are $\alpha=469/144\le3.25695$ (in place of $3.2$), $\sigma\le1.84637$ (in place of $1.82$), $\rho\le3.56294$ (in place of $3.42$), $r\le1.17434$ (in place of $1.094$) and $g\le2.65679$ (in place of $2.42$). The final linear bound in (V) is then $(6-g)\kappa-\tfrac32(\alpha+\rho)-8\alpha$, which is positive at $\kappa=12$ and has positive slope; the second clause of (N3) follows from (N0), $k-2s^2-2s>0$ and $k\ge101$. This lower threshold is the one used in the Lean proof. At $\kappa_0=11$ this argument fails.
+
+\subsection{The finite ranges}\label{sec:finite}
+\emph{Written proof.} The lower bound of Proposition~\ref{prop:lower} is covered as follows.
+\begin{itemize}
+\item $k\ge32000$: Lemma~\ref{lem:large}.
+\item $101\le k\le33000$: an exact rational-arithmetic program evaluates (N0)--(N6) in the order above; all pass.
+\item $2\le k\le100$: here (N0) fails for some $k$, but (N1) holds for every $k$, so Lemma~\ref{lem:A} applies. A second program enumerates, for each $k$, every summary $(a,b,L_0,H_0)$ with $1\le a\le2D+1$, $0\le b<a$, $a-b$ odd, $a(a-1)/2\le L_0\le aD$ and $b(b-1)/2\le H_0\le bD$, where $L_0=\sum_Ld^+$ and $H_0=\sum_Jd^-$. Put $s=(a-b-1)/2$, $m=n-a-b$ and the middle sum $M_0=(a-b)k-L_0+H_0$. Let $H$ be the largest $h$ such that (B1) and (B2) hold for all levels up to $h$ ($H=0$ if $b>0$ and $k<s+2b$). For each $0\le h\le H$, each size $x\in\{k-h,k+1+h\}$ and each $q$ with $0\le q\le b$, $s+q\le a$ and $0\le c=x-s-2q\le m$, the least $S$ over index-$s$ sets with this profile is at most
+\[
+Z=-sk+f(a,L_0,s+q)+f(b,H_0,b-q)-H_0+f(m,M_0,c),
+\]
+with $f$ as in Lemma~\ref{lem:balance}. Lemma~\ref{lem:B} (or (A4) for $h=0$) requires $Z\ge\nu_h$, so the summary is excluded when $2Z<k-D_h$. Every summary is excluded for every $2\le k\le100$; at $k=100$ there are $14{,}577{,}124$ summaries.
+\item $k=1$: direct check ($n=3$).
+\end{itemize}
+Independently, an exhaustive computation over all score lists gives $\Pn(n)$ for $n\le25$: the values $1,3,6,9,14,20,26,34,43,52,63,75$ for $n=3,5,\dots,25$. These agree with the formula. For $n\le7$ the computation runs over all labelled tournaments at the arc level.
+
+\emph{Lean proof.} The Lean proof does not use the runs above. Its lower bound covers every $k\ge1$ with exactly one of the following.
+\begin{itemize}
+\item $k=1$: a direct argument.
+\item The $28$ values $k\in\{2,4,7,10,13,42,47,52,57,58,62,63,66,67,68,71,\dots,74,76,\dots,84\}$, and every $86\le k\le7000$: a checker of (N0)--(N6), proved sound in Lean and evaluated by the kernel.
+\item The $56$ values of $k$ in $3\le k\le85$ where this checker fails ($3,5,6,8,9,11,12,14$--$41,43,44,45,46,48,49,50,51,53,54,55,56,59,60,61,64,65,69,70,75,85$): box-tree certificates over the summary space $(a,b,L_0,H_0)$. These certificates are untrusted data, and every leaf is checked by the kernel against the balancing bound of Lemma~\ref{lem:balance} and Lemma~\ref{lem:B}.
+\item $k\ge7001$: the analytic argument for $k\ge6912$ above, with the real cube root.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Combine Propositions~\ref{prop:upper} and~\ref{prop:lower}, with Section~\ref{sec:numeric} for the hypotheses; $n=1$ is trivial.
+\end{proof}
+
+\section{The fourth-order term}\label{sec:fourth}
+
+We now study $E$ as a function of $k$. Put $N=2k+1$ ($=n$), so $8\kappa^3=N-1$. For integers $s,t\ge0$ let $d=2s+1$, $u=2t+1$ and
+\[
+F(s,t)=s^2+t+\tfrac12|N-du| ,
+\]
+so that $E(k)=\min F$. This is the same function, because $k-2st-s-t=(N-du)/2$.
+
+\begin{lemma}\label{lem:Q}
+Put $x=d/2=s+1/2$, $w=x-\kappa$, and
+\[
+Q=w^2\frac{x+2\kappa}{x}-w-\frac14 .
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item for every $t\ge0$, $F(s,t)\ge s^2+\tfrac12(N/d-1)+\tfrac sd\,\Delta_s$, where $\Delta_s=\operatorname{dist}(N,d(2\ZZ+1))$;
+\item $s^2+\tfrac12(N/d-1)-(3\kappa^2-\kappa)=Q+\frac1{4x}$;
+\item $Q\ge w^2-w-\tfrac14\ge-\tfrac12$; if $w\le0$, then $Q\ge3w^2-\tfrac14\ge-\tfrac14$; if $w\ge1$, then $Q\ge-\tfrac14$;
+\item $Q+\tfrac13+\tfrac1{4x}=3(w-\tfrac16)^2+(\tfrac14-2w^3)/x$;
+\item if $w\ge0$, then $(x+2\kappa)/x\ge3-2w/\kappa$, so $Q\ge(3-2w/\kappa)w^2-w-\tfrac14$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $e_0=N/d$. Then $|N-du|=d|e_0-u|$ and $u\ge e_0-|e_0-u|$, so
+$t+\tfrac12|N-du|=\tfrac{u-1}2+\tfrac d2|e_0-u|\ge\tfrac{e_0-1}2+s|e_0-u|$, and $|e_0-u|\ge\Delta_s/d$.
+(b) We have $s^2=x^2-x+\tfrac14$ and $\tfrac12(N/d-1)=2\kappa^3/x+1/(4x)-\tfrac12$. Also $x^2+2\kappa^3/x-3\kappa^2=(x-\kappa)^2(x+2\kappa)/x$.
+(c) $(x+2\kappa)/x\ge1$, and it is at least $3$ when $x\le\kappa$; for $w\ge1$ use $w^2-w\ge0$.
+(d) $2\kappa w^2/x=2w^2-2w^3/x$, so $Q=3w^2-2w^3/x-w-\tfrac14$.
+(e) Here $x=\kappa+w$ and $(x+2\kappa)/x=1+2\kappa/(\kappa+w)$, and $\frac{2\kappa}{\kappa+w}-\bigl(2-\frac{2w}{\kappa}\bigr)=\frac{2w^2}{\kappa(\kappa+w)}\ge0$.
+\end{proof}
+
+By (a) and (b), for all $s,t\ge0$,
+\begin{equation}\label{eq:star}
+F(s,t)-(3\kappa^2-\kappa)\ge Q_s+\frac1{4x}+\frac sd\Delta_s\ge Q_s+\frac1{4x},
+\end{equation}
+where $Q_s$ is $Q$ at $x=s+1/2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourth}(i)]
+Fix $s,t$. If $w\le0$ or $w\ge1$, then $Q_s\ge-1/4$ and~\eqref{eq:star} gives $F-(3\kappa^2-\kappa)>-1/4$. If $0<w<1$, then $x<\kappa+1$, so $(x+2\kappa)/x>(3\kappa+1)/(\kappa+1)=:\alpha$. Hence $Q_s\ge\alpha w^2-w-\tfrac14\ge-\tfrac1{4\alpha}-\tfrac14=-\tfrac13-\tfrac1{18\kappa+6}$, and $1/(4x)>1/(4\kappa+4)$. Therefore
+\[
+F(s,t)-(3\kappa^2-\kappa)>-\frac13-\frac1{18\kappa+6}+\frac1{4\kappa+4}>-\frac13,
+\]
+because $\frac1{4\kappa+4}-\frac1{18\kappa+6}=\frac{14\kappa+2}{(4\kappa+4)(18\kappa+6)}>0$. The minimum defining $E(k)$ is attained, so $E(k)>3\kappa^2-\kappa-\tfrac13$.
+\end{proof}
+
+For the upper bound let $c=N^{1/3}$, $f(s)=(k-s)/(2s+1)=N/(2d)-\tfrac12$, and $g(s)=s^2+f(s)$. Let $\nint y$ denote the distance from $y$ to the nearest integer.
+
+\begin{lemma}\label{lem:round}
+For an integer $0\le s\le k$, $\min_tF(s,t)\le g(s)+(d+1)\nint{f(s)}$. If $x=s+\tfrac12\ge\max(\kappa,1)$, then $g(s)-3\kappa^2+\kappa\le3(x-\kappa)^2$.
+\end{lemma}
+
+\begin{proof}
+For integer $t$, $F(s,t)=s^2+t+d|f(s)-t|=g(s)+(t-f(s))+d|t-f(s)|$; take $t\ge0$ nearest to $f(s)\ge0$. By Lemma~\ref{lem:Q}(b), $g-3\kappa^2+\kappa=(x-\kappa)^2(x+2\kappa)/x-(x-\kappa)-\tfrac14+\tfrac1{4x}$. When $x\ge\kappa$ and $x\ge1$, we have $(x+2\kappa)/x\le3$, $-(x-\kappa)\le0$ and $-\tfrac14+\tfrac1{4x}\le0$.
+\end{proof}
+
+\begin{proposition}\label{prop:mesh}
+Let $c\ge64$. For every integer $1\le q\le c^{1/4}$,
+\[
+R(k)\le48(c/q)^{2/3}+2c\bigl(\nint{3qc}+108(q/c)^{1/3}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+First let $p,q$ be coprime integers with $1\le q\le c^{1/4}$, and $L=(c/q)^{1/3}$. Then $1\le q\le L\le c^{1/3}$ and $6L+1\le c$. Put $s_c=(c-1)/2$, $y=s-s_c$ and $\tilde F(s)=f(s)-2s^2$, which agrees with $f(s)$ modulo $1$ at integers. Polynomial division gives
+\[
+\tilde F(s_c+y)=\tilde F(s_c)+(2-3c)y-\frac{4y^3}{c+2y}.
+\]
+Let $A(y)=\tilde F(s_c+y)-\tfrac pq(s_c+y)$. Its second difference does not depend on the linear part:
+\[
+A(2L)-2A(L)+A(0)=-\frac{(24c+32L)L^3}{(c+4L)(c+2L)} .
+\]
+Both denominator factors are at most $2c$, so its absolute value is at least $6L^3/c=6/q$. It is at most twice the range of $A$ on $[0,2L]$. So this range has length at least $3/q$, and by continuity $A(y_*)=j/q$ for some integer $j$ and some $y_*\in[0,2L]$.
+
+Take the least integer $s\ge s_c+y_*$ with $ps\equiv-j\pmod q$; it exists by coprimality, and it exceeds $s_c+y_*$ by less than $q$. So $0\le y=s-s_c\le3L$, and $1\le d=c+2y\le2c\le N$. On $[0,3L]$ the derivative of $4y^3/(c+2y)$ lies between $0$ and $12y^2/c$. Since $(j+ps)/q\in\ZZ$,
+\[
+\nint{f(s)}=\nint{\tilde F(s)}\le|A(y)-A(y_*)|\le|q(2-3c)-p|+108\,qL^2/c=|q(2-3c)-p|+108(q/c)^{1/3}.
+\]
+Next, $c^3-(2\kappa)^3=1$ gives $0\le c-2\kappa\le1$, so $0\le x-\kappa\le3L+\tfrac12\le4L$, and $x\ge1$, $d+1\le2c$. By Lemma~\ref{lem:round},
+\[
+R(k)\le48L^2+2c\bigl(|q(2-3c)-p|+108(q/c)^{1/3}\bigr).
+\]
+For a general $q$ take $p$ nearest to $q(2-3c)$, so that $|q(2-3c)-p|=\nint{3qc}$. If $\gcd(p,q)>1$, reduce to $p',q'$ and apply the bound above. The slope error does not increase. With $v=q^{1/3}\ge v'=q'^{1/3}\ge1$, the two remaining terms divided by $c^{2/3}$ are $48/v^2+216v$, which is increasing for $v\ge1$. So the bound for $q'$ implies the bound for $q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourth}(ii)]
+Let $Q_0=\lfloor c^{1/4}\rfloor$. Among the $Q_0+1$ fractional parts of $3ic$, $0\le i\le Q_0$, two lie in the same one of $Q_0$ half-open intervals of length $1/Q_0$ partitioning $[0,1)$. The difference of their indices gives $1\le q\le Q_0$ with $\nint{3qc}\le1/Q_0\le2c^{-1/4}$. Since $(q/c)^{1/3}\le c^{-1/4}$ and $(c/q)^{2/3}\le c^{2/3}$, Proposition~\ref{prop:mesh} gives
+\[
+R(k)\le48c^{2/3}+(4+216)c^{3/4}\le268\,c^{3/4}=268\,n^{1/4}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourth}(iii),(iv)]
+By~\eqref{eq:PR}, $\Pn(n)-\Phi(n)=R(k)/2$. Apply (i) and (ii).
+\end{proof}
+
+\begin{remark}
+The Lean proof of~(ii) follows a different route from the one above. It uses Mathlib's form of Dirichlet's approximation theorem for the slope, the intermediate value theorem on an interval of length $2L$ with $qL^3=c$, a residue class modulo $q$ chosen after the level, and algebraic bounds for the cubic drift in place of derivatives. An earlier written version of the upper bound, with the weaker error $O(n^{2/7})$, is superseded by Theorem~\ref{thm:fourth}.
+\end{remark}
+
+\section{The remainder after the fourth-order term}\label{sec:remainder}
+
+The results of this section are \nf{} in Lean. Only the inequality $R(k)>-1/3$ (Theorem~\ref{thm:fourth}(i)) is formalized; the sharpness statements below are not.
+
+\subsection{Sharp lower constant (\nf)}
+\begin{proposition}\label{prop:famB}
+Let $m\ge3$ be odd, $N=m(m^2-m+1)$ and $k=(N-1)/2$. Then $E(k)=(3m^2-4m+1)/4$ and $R(k)\le-\tfrac13+\tfrac{13}{18m}$.
+\end{proposition}
+
+\begin{proof}
+Take $s=(m-1)/2$ and $t=(m^2-m)/2$, so that $d=m$, $u=m^2-m+1$ and $du=N$. Then $E(k)\le s^2+t=(3m^2-4m+1)/4$. Let $y=2\kappa=((m-1)(m^2+1))^{1/3}$ and $y_0=m-\tfrac13+\tfrac2{9m}-\tfrac1{3m^2}$. One checks that
+\[
+729m^6\bigl((m-1)(m^2+1)-y_0^3\bigr)=351m^6-648m^5+441m^4-359m^3+117m^2-54m+27 .
+\]
+After the substitution $m=3+v$ this polynomial has only positive coefficients, so $y\ge y_0$. Since $3\kappa^2-\kappa=\tfrac34y^2-\tfrac y2$ is increasing for $y\ge1/3$,
+\[
+R(k)\le\tfrac{3m^2-4m+1}4-\tfrac34y_0^2+\tfrac{y_0}2=-\tfrac13+\tfrac{13}{18m}-\tfrac{40m^2-12m+9}{108m^4}\le-\tfrac13+\tfrac{13}{18m}.
+\]
+For the exact value, note $m-1<y<m$ (as $y^3=m^3-m^2+m-1$), so $\kappa>(m-1)/2\ge1$ and $w^*:=m/2-\kappa\in(0,\tfrac12)$ at $s^*=(m-1)/2$, and the pair $(s^*,t^*)$ has $F-(3\kappa^2-\kappa)<0$. For $s=s^*$, Lemma~\ref{lem:Q}(a) gives $F(s^*,t)\ge F(s^*,t^*)$. Now let $s\ne s^*$, so $w=w^*+(s-s^*)$. If $s\le s^*-1$, then $w<-\tfrac12$ and $Q_s>\tfrac12$. If $s\ge s^*+1$, then $w>1$: for $1<w\le2$, $(x+2\kappa)/x=1+2\kappa/(\kappa+w)\ge1+2\kappa/(\kappa+2)\ge5/3$ (as $\kappa\ge1$) gives $Q_s>\tfrac5{12}$, and for $w>2$, $Q_s>\tfrac74$. In each case~\eqref{eq:star} gives $F(s,t)-(3\kappa^2-\kappa)>0$.
+\end{proof}
+
+Together with Theorem~\ref{thm:fourth}(i), Proposition~\ref{prop:famB} gives $\inf R=\liminf R=-1/3$, not attained. This is the first sentence of Theorem~\ref{thm:remainder}(a).
+
+\begin{proposition}[\nf]\label{prop:1354}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item If $\kappa\ge3$, then $\kappa\bigl(R(k)+\tfrac13\bigr)\ge\tfrac{13}{54}-\tfrac1{432(\kappa-1)}-\tfrac1{4(\kappa+1)}$.
+\item On the family of Proposition~\ref{prop:famB}, $\kappa\bigl(R(k)+\tfrac13\bigr)\le\tfrac{13}{54}+\tfrac1{27m}-\tfrac1{81m^2}+\tfrac2{729m^3}$.
+\end{enumerate}
+Hence $\liminf_{k\to\infty}\kappa(R(k)+1/3)=13/54$.
+\end{proposition}
+
+\begin{proof}
+(i) Fix $s,t$. By~\eqref{eq:star}, $\kappa\bigl(F(s,t)-3\kappa^2+\kappa+\tfrac13\bigr)\ge\kappa\bigl(Q_s+\tfrac13+\tfrac1{4x}\bigr)$. If $w\le0$ or $w\ge1$, then $Q_s\ge-\tfrac14$ by Lemma~\ref{lem:Q}(c), so the right side is at least $\kappa/12\ge\tfrac14>\tfrac{13}{54}$. Let $0<w<1$, so $x=\kappa+w\in(\kappa,\kappa+1)$, and put $v=\tfrac14-2w^3\le\tfrac14$. If $v\ge0$, then $(\kappa/x)v\ge\frac{\kappa}{\kappa+1}v\ge v-\frac1{4\kappa+4}$; if $v<0$, then $(\kappa/x)v\ge v$. With $u=w-\tfrac16\in(-\tfrac16,\tfrac56)$, Lemma~\ref{lem:Q}(d) gives
+\[
+\kappa\bigl(Q_s+\tfrac13+\tfrac1{4x}\bigr)\ge3\kappa u^2+v-\tfrac1{4\kappa+4},\qquad v=\tfrac{13}{54}-\tfrac u6-u^2-2u^3 .
+\]
+Since $|u|<1$, $-u^2-2u^3\ge-3u^2$, so the right side is at least $\tfrac{13}{54}+3(\kappa-1)u^2-\tfrac u6-\tfrac1{4\kappa+4}\ge\tfrac{13}{54}-\tfrac1{432(\kappa-1)}-\tfrac1{4\kappa+4}$, using $Au^2-u/6\ge-1/(144A)$ with $A=3(\kappa-1)$. Take the minimum over $(s,t)$.
+
+(ii) Take the pair of Proposition~\ref{prop:famB}, so $x=m/2$, $w=(m-y)/2$ with $y=2\kappa$. As $du=N$, equality holds in Lemma~\ref{lem:Q}(a) with $\Delta_s=0$, so $F(s,t)-(3\kappa^2-\kappa)=Q_s+\tfrac1{4x}$, and by Lemma~\ref{lem:Q}(d)
+\[
+\kappa\bigl(R(k)+\tfrac13\bigr)\le3\kappa u^2+(\kappa/x)v,\qquad u=w-\tfrac16,\ v=\tfrac14-2w^3 .
+\]
+Besides $y\ge y_0$ (proof of Proposition~\ref{prop:famB}) we need the upper bound $y\le y_1:=m-\tfrac13+\tfrac2{9m}$. It holds because $729m^3\bigl(y_1^3-(m-1)(m^2+1)\bigr)=378m^3+162m^2-36m+8$, whose coefficients after $m=3+v'$ are $378,3564,11142,11564$, all positive. Hence $u=-(y-m+\tfrac13)/2\in[-\tfrac1{9m},-\tfrac1{9m}+\tfrac1{6m^2}]$, so $|u|\le\tfrac1{9m}$ and $\tfrac16-\tfrac1{9m}\le w<\tfrac16$. Then $v>0$ and $\kappa/x=y/m<1$, and $\kappa<m/2$, so
+\[
+\kappa\bigl(R(k)+\tfrac13\bigr)\le\frac{3m}{2}\cdot\frac1{81m^2}+\frac14-2\Bigl(\frac16-\frac1{9m}\Bigr)^3=\frac{13}{54}+\frac1{27m}-\frac1{81m^2}+\frac2{729m^3}.
+\]
+By (i) the $\liminf$ is at least $13/54$, and by (ii) along $m=3,5,7,\dots$ it is at most $13/54$.
+\end{proof}
+
+\subsection{Large values (\nf)}
+\begin{proposition}\label{prop:famA}
+Let $J\ge1$, $M(J)=31J^3+60J^2+43J+12$, $m\ge M(J)$ odd, and $k=(m^3+(2J+1)^3)/2$. Then $E(k)=\frac{3m^2-2m+3}4+9J^2+2J$ and $9J^2+2J+\tfrac14<R(k)<9J^2+2J+\tfrac34$.
+\end{proposition}
+
+\begin{proof}[Outline of the proof]
+Write $r=(2J+1)^3+1$, so $N=m^3+r$. Write $s=(m-1)/2+j$, so $d=m+2j$, and put $q_j=m^2-2mj+4j^2$ (odd). The identity $(m+2j)(m^2-2mj+4j^2)=m^3+8j^3$ gives $N=dq_j+\rho_j$ with $\rho_j=r-8j^3$. Every odd $u$ is $q_j+2z$ with $z\in\ZZ$. With $C=(3m^2-2m-1)/4$, direct expansion gives
+\[
+F(s,t)-C=3j^2-j+z+\tfrac12|\rho_j-2dz| .
+\]
+At $j=J$, $z=0$ the value is $9J^2+2J+1=:H$, which gives the upper bound. For the lower bound $F-C\ge H$ there are three cases.
+\begin{itemize}
+\item $z=0$: the function $j\mapsto3j^2-j+|\rho_j|/2$ decreases up to $j=J$ and increases after it.
+\item $z\ne0$ and $|j|\le\tfrac74J+1$: the triangle inequality and $m\ge M(J)$ give $F-C>H$.
+\item $|j|>\tfrac74J+1$: since $3\kappa^2-\kappa\ge C+\tfrac14$, by~\eqref{eq:star} it suffices to show $Q_s\ge H-\tfrac14$. For $j<-\tfrac74J-1$ this follows from Lemma~\ref{lem:Q}(c) ($w<0$). For $j>\tfrac74J+1$ and $w\le\kappa/2$ it follows from Lemma~\ref{lem:Q}(e), since $(3-2w/\kappa)w^2-w-\tfrac14$ is increasing on $[1,\kappa/2]$; for $w>\kappa/2$ it follows from $Q_s\ge w^2-w-\tfrac14>\kappa^2/8$ (Lemma~\ref{lem:Q}(c), $\kappa\ge5$) and $\kappa\ge m/2\ge\tfrac{31}2J^3$.
+\end{itemize}
+Finally, with $\epsilon=\kappa-m/2\in(0,\tfrac1{6m}]$, we get $R(k)=9J^2+2J+\tfrac34-(3m-1)\epsilon-3\epsilon^2$.
+\end{proof}
+
+For the least admissible $m_J=M(J)+1$ (note that $M(J)$ is even), one gets $0.62<R(k_J)-9J^2-2J<0.66$ and $k_J<24^{9/2}J^9$. Hence $R(k_J)>9J^2>\tfrac38k_J^{2/9}$, and $k_J^{2/9}=2^{-2/9}31^{2/3}J^2(1+O(1/J))$ gives the limit in Theorem~\ref{thm:remainder}(b). By~\eqref{eq:PR}, $\Pn(n)-\Phi(n)>\tfrac3{16}k^{2/9}$ for infinitely many odd $n$.
+
+\subsection{Typical size (\nf)}
+We only outline the proof of Theorem~\ref{thm:remainder}(c). For $s\le k$ let $b_s=\operatorname{dist}(k-s,d\ZZ)$. Then $(1-1/d)b_s\le\min_tF(s,t)-g(s)\le(1+1/d)b_s$. With $h=s-(m-1)/2$ and $1\le H\le C\sqrt m$, one gets $\min_tF(s,t)-(3\kappa^2-\kappa)=3h^2+b_s+O_C(H)$ for $|h|\le4H$.
+
+For distinct odd moduli $d,e$ within $O(H)$ of $m$, and $k$ uniform in the shell, a counting lemma shows that, for membership events $U_d,U_e$ of $k$ in residue intervals modulo $d$ and modulo $e$, $\Pr(U_d\cap U_e)=\Pr(U_d)\bigl(\Pr(U_e)+O(H/m)\bigr)$; coprimality of $d$ and $e$ is not needed. With $H=\sqrt z\,m^{1/3}$, let $X$ count the $s$ with $\min_tF(s,t)-(3\kappa^2-\kappa)\le H^2$. Its first and second factorial moments tend to $\lambda$ and $\lambda^2$, and the union bound and the Cauchy--Schwarz inequality give the two envelopes. A second-moment argument at larger $H$ gives the tail bound. Density one follows by summing over shells.
+
+\section{Open question}
+The worst-case exponent $\gamma^*$ of Question~\ref{q:exp} lies in $[2/9,1/4]$. The lower end comes from the explicit family of Proposition~\ref{prop:famA}. The upper end is the balance between the two error terms $1/Q_0$ and $(Q_0/c)^{1/3}$ in the proof of Theorem~\ref{thm:fourth}(ii); this balance explains the exponent of that proof and is not a lower bound for other methods. Exact computation of $R(k)$ (exhaustive for $k<2^{27}$, sampled up to $10^{12}$) does not decide the exponent. We do not know whether $R(k)=O(k^{2/9+\epsilon})$ for every $\epsilon>0$.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:exact} and~\ref{thm:fourth} are proved in Lean~4~\cite{Lean4} (version 4.35.0) with Mathlib~\cite{Mathlib} at commit \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}. The definitions follow~\cite{KPZ}, Section~1:
+\begin{itemize}
+\item a tournament on \texttt{Fin n} is an irreflexive, asymmetric and total arc relation;
+\item $e_T(X,Y)$ counts the ordered pairs $(u,v)$ with $u\in X$, $v\in Y$ and an arc from $u$ to $v$;
+\item $\cC_T(X)$ is the minimum of $e_T(X,X^c)$ and $e_T(X^c,X)$;
+\item $\Pn(T)$ is the supremum over all subsets of $\cC_T$, and $\Pn(n)$ is the infimum over tournaments on \texttt{Fin n};
+\item $E(k)$ is the infimum of $s^2+t+|k-2st-s-t|$ over natural numbers $s,t$, with the absolute value taken in $\ZZ$.
+\end{itemize}
+The theorems, all in the namespace \texttt{TournamentPartition}, are listed below.
+\begin{itemize}
+\item \texttt{P\_upper}: for $k\ge1$ some tournament $T$ on $2k+1$ vertices has $2\Pn(T)\le k^2+E(k)$.
+\item \texttt{P\_lower}: for $k\ge1$ every tournament $T$ on $2k+1$ vertices has $k^2+E(k)\le2\Pn(T)$.
+\item \texttt{P\_exact}: $2\Pn(2k+1)=k^2+E(k)$ for $k\ge1$.
+\item \texttt{P\_exact\_literal}: $\Pn(2k+1)=(k^2+E(k))/2$ (natural-number division) for $k\ge1$.
+\item \texttt{E\_gt}: $3\kappa^2-\kappa-1/3<E(k)$ for $k\ge1$, with $\kappa=(k/4)^{1/3}$ as a real power.
+\item \texttt{E\_le}: $E(k)\le3\kappa^2-\kappa+268(2k+1)^{1/4}$ for $64^3\le2k+1$.
+\item \texttt{P\_fourth\_order\_lower}: $\Phi(n)-1/6<\Pn(2k+1)$ for $k\ge1$.
+\item \texttt{P\_fourth\_order\_upper}: $\Pn(2k+1)\le\Phi(n)+134(2k+1)^{1/4}$ for $64^3\le2k+1$.
+\end{itemize}
+In the last two, $\Phi(n)$ is written with $(2k)^{2/3}$ and $(2k)^{1/3}$ as real powers. Each theorem depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The proof uses no \texttt{sorry} and no \texttt{native\_decide}; finite computations use \texttt{decide +kernel}. For both projects the gate logs show acceptance by the kernels used by the gate, in this order: nanoda, the Lean kernel in paranoid mode, lean4lean, nanoda (a second run), con-leche, con-ron, and the Lean kernel in default mode.
+
+The split of the lower bound is given in Section~\ref{sec:finite}.
+
+\emph{Not in Lean:} the case $n=1$; the brute-force values for $n\le25$; the programs used in the written proof for $2\le k\le33000$ (the Lean proof does its own finite computations); the sharpness of $-1/3$ and $-1/6$; Theorem~\ref{thm:remainder}; and Question~\ref{q:exp}. That the Lean statements express the intended mathematics was checked by AI reviews of the statement files, not by a human.
+
+\section{Use of AI tools}
+The proofs in this paper and the Lean code were produced by an AI system operated by the author. The checks consisted of reviews by AI systems and of the Lean kernel; no human specialist has read the proofs. Readers should treat the written-only parts (Theorem~\ref{thm:remainder} and the proof outlines in Section~\ref{sec:remainder}) accordingly. No claim of priority is made: related results can exist in work that is not public. The code and the Lean project are available at \url{https://github.com/Shree-git/lean-verified-open-questions} (folders \path{lean_verified/dicut_18070}, \path{lean_verified/dicut_fourth_18070} and \path{more_results/dicut_remainder_18070}).
+
+\appendix
+
+\section{Proof of Lemma A}\label{app:A}
+
+Assume $D\ge0$, $k\ge2D+1$ and~(H) at $h=0$, so $|S(X)|\ge\nu_0=(k-D)/2>0$ for $|X|\in\{k,k+1\}$. Put $B=k-D=2\nu_0$; then $B\ge D+1>D$.
+
+\emph{Dummy and blocks.} Append a dummy entry $0$ to the $2k+1$ centred scores $z(v)\in[-k,k]$. A choice of $k+1$ of the $2k+2$ positions is either a real $k$-set (dummy chosen) or a real $(k+1)$-set, with the same sum. So every such sum is $\ge\nu_0$ or $\le-\nu_0$, and the complementary choice (again $k+1$ positions) has the negated sum.
+
+Sort the augmented list and cut it at every adjacent difference $\ge B$; the pieces are the \emph{blocks}. Inside a block adjacent entries differ by less than $B$. So exchanging a selected position with an adjacent unselected one changes the sum by less than $2\nu_0$ and cannot change its sign. Sliding the selected positions within each block shows that the sign of a choice depends only on how many positions it selects in each block. If there were no cut, every choice would have the same counts as its complement, which has the opposite sign. So there is at least one cut.
+
+\emph{At most one cut on each side of $0$.} The dummy $0$ is an entry, so every gap lies in $[-k,0]$ or in $[0,k]$. Two cuts on one side would require $2B\le k$, which is impossible since $2B=2k-2D\ge k+1$. Reversing all arcs mirrors the list. So we may assume either a single cut below $0$, or two cuts, one on each side, with the low outer block at least as large as the high one.
+
+\emph{Groups.} Let $L$ be the real entries below the lower cut, $J$ those above the upper cut ($J=\emptyset$ with one cut), and $M$ the rest; $a=|L|$, $b=|J|$, $m=n-a-b$. The block just above the lower cut contains the dummy, so every low entry is $\le-B$, that is, $d^+\le D$. Symmetrically every high entry is $\ge B$, that is, $d^-\le D$. Arcs inside $L$ give $\sum_Ld^+\ge a(a-1)/2$, so $a\le2D+1$; likewise $b\le2D+1$. This is (A1).
+
+Every middle entry exceeds every low entry by at least $B$, and low entries are $\ge-k$, so $z\ge-D$. With two cuts also $z\le D$. More precisely, for a low out-degree $\ell$, a high in-degree $h'$ and a middle $z$, one has $\ell-D\le z\le D-h'$. This is (A3).
+
+\emph{Index.} For a choice put $\operatorname{index}=\#(\text{selected in }L)-\#(\text{selected in }J)$. The complementary choice has index $a-b-\operatorname{index}$.
+
+\emph{One cut ($b=0$).} The index is the number $j$ of selected lows, and every $0\le j\le a$ occurs: $a\le2D+1\le k$, so the remaining $k+1-j$ selections fit among the $2k+2-a\ge k+2$ non-low positions. There are two blocks, so the sign depends only on $j$. If $a$ were even, $j=a/2$ would be closed under complements, which is impossible; so $a=2s+1$, and the counts $s$ and $s+1$ have opposite signs. Take a choice with $j=s$ and replace one selected non-low (one exists, as $k+1-s\ge1$) by an unselected low (one exists, as $a-s\ge1$). Every low entry is smaller than every non-low entry, so the sum strictly decreases and the count becomes $s+1$. So if count $s$ were negative, count $s+1$ would also be negative, a contradiction. Hence index $s$ is positive and index $s+1$ is negative.
+
+\emph{Two cuts.} Write $a-b=2s+\varepsilon$ with $\varepsilon\in\{0,1\}$. Index-$s$ choices have block counts $(s+q,\ k+1-s-2q,\ q)$ in $(L,\ M\cup\{\text{dummy}\},\ J)$. The feasible $q$ are the integers with $0\le q\le b$ and $0\le k+1-s-2q\le m+1$ (the condition $s+q\le a$ holds as $s+b\le a$); they form an integer interval. It is nonempty: here $m=2k+1-2s-\varepsilon-2b$, and at $q=\lfloor b/2\rfloor$ the middle count $k+1-s-b+(b\bmod2)$ equals $(m+1)/2+(b\bmod2)$ if $\varepsilon=0$ and $m/2+1+(b\bmod2)$ if $\varepsilon=1$. Both lie in $[1,m+1]$, because $m\ge2k+1-2(2D+1)\ge1$, and $m$ is even, so $m\ge2$, when $\varepsilon=1$.
+
+If $q$ and $q+1$ are both feasible, the $q$-profile selects at least two augmented middle positions and leaves a spare low and a spare high. By sliding we may assume that the dummy and one real middle $z$ are selected. Replacing them by an unselected low (out-degree $\ell$) and an unselected high (in-degree $h'$) changes the sum by $\ell-h'-z\in[-D,D]$. As $D<B=2\nu_0$, the sign is kept, and the profile becomes $q+1$. So all index-$s$ choices have one sign.
+
+If $\varepsilon=0$, complementation maps index $s$ to index $s$ with the opposite sign, a contradiction. So $\varepsilon=1$, $a=b+2s+1$, and index $s+1$ has the opposite sign. At $q=\lfloor b/2\rfloor$ there is a selected augmented middle and a spare low; exchanging them strictly decreases the sum and gives index $s+1$. Hence index $s$ is positive.
+
+\emph{Conclusion.} In both cases $a=b+2s+1$, so $2s+b\le2D$ and $m=2(k-s-b)$. This is (A2). Every real set $X$ of size $k$ or $k+1$ is a choice (add the dummy if $|X|=k$) with the same sum and index, which gives (A4). \qed
+
+\section{The balancing lemma}
+
+\begin{lemma}\label{lem:balance}
+Let $x_1\le\dots\le x_r$ be integers ($r\ge1$) with sum $A=rv+u$, $v=\lfloor A/r\rfloor$, $0\le u<r$, and let $0\le t\le r$. Then $x_1+\dots+x_t\le f(r,A,t):=tv+\max(0,t-r+u)$. Put $f(0,0,0)=0$.
+\end{lemma}
+
+\begin{proof}
+For $t=0$ this is trivial. For $t\ge1$: if $x_t\le v$, the sum is at most $tv$. Otherwise $x_t\ge v+1$, so the last $r-t$ entries sum to at least $(r-t)(v+1)$, and the first $t$ to at most $A-(r-t)(v+1)=tv+(t-r+u)$.
+\end{proof}
+
+In Section~\ref{sec:finite}, for a fixed profile the choices within $L$, $J$ and $M$ are independent. So the least $S$ over the profile is the sum of the three group minima, each bounded by Lemma~\ref{lem:balance}. For $J$ this goes through the in-degrees: $z=k-d^-$ there, and the $q$ highs with the smallest $z$ have $d^-$-sum at least $H_0-f(b,H_0,b-q)$. This gives the bound $Z$.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chan}
+T.~H. Chan, \emph{Finding almost squares}, Acta Arith. \textbf{121} (2006), no.~3, 221--232; arXiv:math/0502199.
+
+\bibitem{KPZ}
+K.~Kawarabayashi, L.~Picasarri-Arrieta and C.~Zu, \emph{Maximum cuts of tournaments}, arXiv:2612.18070v1 (2026).
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction~-- CADE~28, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, pp.~625--635, doi:\allowbreak\mbox{\texttt{10.1007/}}\allowbreak\mbox{\texttt{978-3-030-79876-5\_37}}.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381, doi:\allowbreak\mbox{\texttt{10.1145/}}\allowbreak\mbox{\texttt{3372885.3373824}}.
+
+\bibitem{sniper}
+FlareZ123/sniper, public GitHub repository, problem folder \path{problems/tournament-bisection-excess}, \url{https://github.com/FlareZ123/sniper}.
+
+\end{thebibliography}
+
+\end{document}

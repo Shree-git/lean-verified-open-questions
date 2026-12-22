@@ -22,6 +22,17 @@ Written proofs that are not (or not fully) in Lean:
 | [`more_results/gauss_30581`](more_results/gauss_30581/INDEX.md) | Human-readable proof of the Gauss-sum statements. Also Conjecture 6.2 of Chamizo, Raboso and Santillán ([arXiv 2409.06058](https://arxiv.org/abs/2409.06058)) for every q, conditional on results of the two source papers. The conditional statement is not in Lean. |
 | [`more_results/dicut_remainder_18070`](more_results/dicut_remainder_18070/INDEX.md) | The remainder after the fourth-order term of P(n): sharp lower constant, large values of order k^(2/9), typical size. The worst-case exponent is between 2/9 and 1/4 and is not determined. Only the two-sided bounds of `dicut_fourth_18070` are in Lean. |
 
+## Papers
+
+Each paper is a human-readable account of one result, with a section on the formal verification and a section on the use of AI tools. Not peer reviewed; an AI referee from a different model family read each paper against the proof files and the Lean statement files.
+
+| Folder | Paper | Pages |
+|---|---|---|
+| [`papers/gauss_30581`](papers/gauss_30581/paper.pdf) | Vanishing of incomplete quadratic Gauss sums with a rational linear term: the non-squarefree case | 21 |
+| [`papers/dicut_18070`](papers/dicut_18070/paper.pdf) | The partition max-cut number of tournaments of odd order: an exact formula and the fourth-order term | 14 |
+
+Each folder has `paper.tex` (amsart) and `paper.pdf`.
+
 ## How to check a Lean proof
 
 - Lean 4.35.0 (`lean-toolchain` in each project) and Mathlib at commit `56a005855ea17e0b0958f73ec801ae140b0a1679` (`lakefile.toml`).
@@ -42,6 +53,11 @@ Written proofs that are not (or not fully) in Lean:
 - This repository is an extract of a larger private working repository. Item numbers and the files `ALL_RESULTS.md` and `IMPORTANCE.md` in the `INDEX.md` files refer to that working list. References to items 186 and 190 (`cuts_18070`, `cuts_add_18070`) point to notes that are not included here.
 - The source papers are not included; follow the arXiv links.
 
+## Versions
+
+- 1.0 (22 December 2026): the Lean proofs and the written proofs.
+- 1.1 (22 December 2026): the two papers in `papers/`; corrected numbers of three cited lemmas of arXiv 2612.18070 (see `lean_verified/dicut_18070/CORRECTIONS.md`).
+
 ## Licence
 
 - Lean code and programs: Apache License 2.0 (`LICENSE`).
@@ -49,4 +65,4 @@ Written proofs that are not (or not fully) in Lean:
 
 ## How to cite
 
-Shreedhar Pandey, "Lean-verified answers to open questions: Gauss sums and tournament cuts", version 1.0, Zenodo, 2026, https://doi.org/10.5281/zenodo.25519301 (all versions: https://doi.org/10.5281/zenodo.25519300). Repository: https://github.com/Shree-git/lean-verified-open-questions. See `CITATION.cff`.
+Shreedhar Pandey, "Lean-verified answers to open questions: Gauss sums and tournament cuts", Zenodo, 2026, https://doi.org/10.5281/zenodo.25519300 (this DOI resolves to the latest version; version 1.0 is https://doi.org/10.5281/zenodo.25519301). Repository: https://github.com/Shree-git/lean-verified-open-questions. See `CITATION.cff`.

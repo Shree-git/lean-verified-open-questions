@@ -1,0 +1,770 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb}
+\usepackage[margin=2.8cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cO}{\mathcal{O}}
+\DeclareMathOperator{\lcm}{lcm}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Incomplete quadratic Gauss sums: the non-squarefree case]{Vanishing of incomplete quadratic Gauss sums with a rational linear term: the non-squarefree case}
+
+\author{Shreedhar Pandey}
+
+\subjclass[2020]{Primary 11L05; Secondary 11R18, 11T23}
+\keywords{Incomplete Gauss sums, vanishing sums of roots of unity, cyclotomic fields, formal verification}
+
+\begin{abstract}
+For a finite interval $I$ of integers, a modulus $W$, integers $u,b$ and a root of unity $\theta$, we determine exactly when $\sum_{k\in I}\theta^k e((uk^2+bk)/W)$ vanishes, in two settings: $\theta$ of order $P\ge 3$ coprime to $W$ with $u$ a unit modulo $W$ (the sum vanishes if and only if an explicit period $P\,T(W)$ divides the number of terms), and $\theta=1$ with $W$ even, $b$ odd, and $u$ either a unit modulo $W$ when $4\mid W$, or even and a unit modulo $W/2$ when $W\equiv2\pmod 4$ (the sum vanishes if and only if $W$ divides the number of terms or the double centre of $I$ lies in one explicit residue class modulo $W$). No squarefree hypothesis is made. As consequences we obtain Conjectures~9.1 and~9.2 of A.~Pulido Iniesta (arXiv:2612.30581) for every modulus. In a separate, clearly marked conditional section we deduce, from cited results of that paper and of Chamizo, Raboso and Santill\'an, their Conjecture~6.2 on plateaux of probability for every $q$. The four unconditional statements have also been proved in the Lean~4 proof assistant with the Mathlib library; the proofs, the formalization and this text were produced with an AI system, and no human specialist has checked them.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Write $e(x)=\exp(2\pi i x)$ and $\zeta_M=e(1/M)$. For integers $k_0$ and $L\ge 0$ let
+\[
+I(k_0,L)=\{k_0,k_0+1,\dots,k_0+L-1\}
+\]
+(empty if $L=0$), and call $L$ its \emph{length} and $D=2k_0+L-1$ its \emph{double centre}; when $L\ge1$, $D$ is the sum of the smallest and the largest element of $I(k_0,L)$. Every finite interval of integers is of this form, and all statements below concern finite intervals of integers. Empty sums are $0$, and every integer divides $0$.
+
+\subsection{Background}
+Let $a,q$ be coprime positive integers and $\Lambda=u/v$ a rational number with $\gcd(u,v)=1$, $v\ge1$. Pulido Iniesta \cite{PI} studies when the incomplete quadratic Gauss sum
+\begin{equation}\label{eq:S}
+S=\sum_{k\in I}e\Big(\frac{ak^2\pm\Lambda k}{q}\Big)
+\end{equation}
+vanishes; the question comes from the study of plateaux of probability in the suddenly expanded quantum infinite well by Chamizo, Raboso and Santill\'an \cite{CRS}. Let $w$ be the part of $q$ coprime with $v$, that is $w=\prod_{p\nmid v}p^{v_p(q)}$. Among many other results, \cite[Theorem~5.9]{PI} shows that when $v\ge2$, $w$ is odd and squarefree, and it is not the case that $v=2$ and $q$ is odd, the sum vanishes if and only if $vq$ divides the number $L$ of integers of $I$ (for even squarefree $w$ it gives a similar criterion, with $vq/2$ in place of $vq$ when $u$ is odd). Separately, \cite[Theorem~5.7]{PI} describes completely the vanishing of an alternating sum that arises when $v=2$ and $q$ is odd, again for squarefree moduli. In \cite[Section~9]{PI} the author conjectures that the squarefree hypothesis can be dropped (Conjectures~9.1 and~9.2 there) and explains that the obstacle is formed by the odd primes $p$ with $p^2\mid w$. Throughout, numbered results of \cite{PI} refer to version~1 of that preprint.
+
+\subsection{The two general statements}
+For $\theta\in\C^\times$, integers $u,b$ and $W\ge1$ put
+\[
+Q(k)=uk^2+bk,\qquad
+\cS_\theta(u,b,W;I)=\sum_{k\in I}\theta^k\,e\Big(\frac{Q(k)}{W}\Big)
+\]
+(for $k<0$, $\theta^k$ is the inverse power). Write $W=2^s n$ with $n$ odd and define
+\[
+T(W)=T_{s,b}(W)=
+\begin{cases}
+W/2 & \text{if } s=1 \text{ and } b \text{ is odd, or } s\ge2 \text{ and } b \text{ is even},\\
+W & \text{otherwise}.
+\end{cases}
+\]
+
+\begin{maintheorem}\label{thmA}
+Let $W=2^s n$ with $n$ odd, let $u,b$ be integers with $\gcd(u,W)=1$, and let $\theta\in\C$ have multiplicative order $P\ge3$ with $\gcd(P,W)=1$. Then for every interval $I$ of length $L$,
+\[
+\cS_\theta(u,b,W;I)=0\iff P\,T(W)\mid L .
+\]
+\end{maintheorem}
+
+\begin{maintheorem}\label{thmB}
+Let $W=2^s n$ with $n$ odd and let $u,b$ be integers with $b$ odd and either
+\textup{(i)} $s\ge2$ and $\gcd(u,W)=1$, or \textup{(ii)} $s=1$, $u$ even and $\gcd(u,n)=1$.
+Let $d$ be an odd integer with $ud+b\equiv W/2\pmod W$. Then for every interval $I$ of length $L$ and double centre $D$,
+\[
+\cS_1(u,b,W;I)=0\iff W\mid L\ \text{ or }\ W\mid D-d .
+\]
+\end{maintheorem}
+
+Such a $d$ exists, and its residue modulo $W$ is unique (Lemma~\ref{lem:centre}); so the statement does not depend on the choice of $d$.
+
+\subsection{The conjectures}
+The following two theorems are Conjectures~9.1 and~9.2 of \cite{PI}. In Theorem~\ref{thmC} the sign $\pm$ of \eqref{eq:S} is absorbed in the sign of the integer $u$.
+
+\begin{maintheorem}[{\cite[Conjecture~9.1]{PI}}]\label{thmC}
+Let $a,q$ be coprime positive integers, let $u\in\Z$ and $v\ge2$ with $\gcd(u,v)=1$, and let $w$ be the part of $q$ coprime with $v$, that is, the divisor $w$ of $q$ with $\gcd(w,v)=1$ such that every prime factor of $q/w$ divides $v$. Assume that $w$ is odd and that it is not the case that $v=2$ and $q$ is odd. Then for every interval $I$ of length $L$,
+\[
+\sum_{k\in I}e\Big(\frac{ak^2+(u/v)k}{q}\Big)=0\iff vq\mid L .
+\]
+\end{maintheorem}
+
+\begin{maintheorem}[{\cite[Conjecture~9.2]{PI}}]\label{thmD}
+Let $w$ be an odd positive integer and $a$ an integer with $\gcd(a,w)=1$. Then for every interval $I$ of length $L$ and double centre $D$,
+\[
+\sum_{k\in I}e\Big(\frac{ak^2}{w}\Big)(-1)^k=0\iff L \text{ is even and } \big(w\mid L \text{ or } w\mid D\big).
+\]
+\end{maintheorem}
+
+Theorem~\ref{thmD} is \cite[Theorem~5.7]{PI} without the hypothesis that $w$ is squarefree.
+
+\subsection{A conditional consequence}
+Section~\ref{sec:crs} is conditional: it uses results of \cite{PI} and \cite{CRS} that are not proved again in this paper; they are listed there one by one. With those inputs, Theorems~\ref{thmA} and~\ref{thmB} give Conjecture~6.2 of \cite{CRS} (restated as \cite[Conjecture~8.1]{PI}) for every $q$: \emph{without fragmentation and with $\Lambda\in\Q$, there is a plateau if and only if $2N_0\Lambda$ is an odd integer, and then there is exactly one plateau} (Theorem~\ref{thmE}). In \cite[Theorem~E]{PI} this is proved for squarefree $q$.
+
+\subsection{Method}
+The proofs of Theorems~\ref{thmA} and~\ref{thmB} are by strong induction on $W$. The main step (Section~\ref{sec:descent}) removes one factor $p$ from the modulus, for an odd prime $p$ with $p^e\,\|\,W$. Grouping the sum by the exponent of the primitive $p^e$-th root of unity, the coefficients are constant on lift classes because $\Phi_{p^e}$ stays irreducible over the field generated by the other roots of unity. If $e\ge2$, the terms with $p\mid k$ form a sum of the same kind at modulus $W/p^2$, and the induction hypothesis gives a congruence for the number of multiples of $p$ in $I$ (in Theorem~\ref{thmB}, alternatively, for their double centre); this allows us to replace $I$ by an aligned interval that differs from it by fewer than $p$ terms at one end. (If $e=1$ one uses instead that the squares miss a residue class modulo $p$.) For a unit $x$ the coefficient $H(x)$ belonging to $\pm x$ then satisfies $p\,H(x)=\pm(\text{a sum of at most two roots of unity})$, so every conjugate of the algebraic integer $H(x)$ has absolute value at most $2/p<1$, and $H(x)=0$. With these coefficients known to vanish, the modulus $p^e$ can be replaced by $p^{e-1}$, which removes one factor $p$, and the induction applies at $W/p$. This removes the obstacle named in \cite[Section~9]{PI}. What remains (moduli $2^sp^e$ in Theorem~\ref{thmA}; one or two odd primes in Theorem~\ref{thmB}) is settled by combinatorial arguments on residue classes: an edge-counting argument, a signed box lemma for one prime and a comparison of Fourier coefficients for two primes.
+
+Theorems~\ref{thmA}--\ref{thmD} have also been proved in Lean~4 (Section~\ref{sec:lean}); the auxiliary results, the exposition and Theorem~\ref{thmE} are not part of that verification; the use of AI tools is described in Section~\ref{sec:ai}. We make no claim of priority; the source \cite{PI} is a recent preprint whose later versions may contain related results.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects cyclotomic facts. Section~\ref{sec:elementary} contains elementary properties of the phase and the sufficiency parts of Theorems~\ref{thmA} and~\ref{thmB}. Section~\ref{sec:descent} is the descent at an odd prime. Sections~\ref{sec:A} and~\ref{sec:B} prove Theorems~\ref{thmA} and~\ref{thmB}, and Section~\ref{sec:CD} deduces Theorems~\ref{thmC} and~\ref{thmD}. Section~\ref{sec:crs} is the conditional section. Sections~\ref{sec:lean} and~\ref{sec:ai} describe the formal verification and the use of AI tools.
+
+\section{Cyclotomic preliminaries}\label{sec:prelim}
+
+We use the following standard facts (see, e.g., \cite{DF}). For $M\ge1$ the cyclotomic polynomial $\Phi_M$ is irreducible over $\Q$, $[\Q(\zeta_M):\Q]=\varphi(M)$, and for every $c$ coprime to $M$ there is a field automorphism $\sigma_c$ of $\Q(\zeta_M)$ with $\sigma_c(\zeta)=\zeta^c$ for every $\zeta$ with $\zeta^M=1$. If $\gcd(M_1,M_2)=1$ then $\Q(\zeta_{M_1M_2})=\Q(\zeta_{M_1})(\zeta_{M_2})$, and therefore $[\Q(\zeta_{M_1M_2}):\Q(\zeta_{M_1})]=\varphi(M_1M_2)/\varphi(M_1)=\varphi(M_2)$. The ring $\Z[\zeta_M]$ consists of algebraic integers, and the norm from $\Q(\zeta_M)$ to $\Q$ of an element of $\Z[\zeta_M]$ is a rational integer.
+
+\begin{lemma}[Lift rule]\label{lem:lift}
+Let $p$ be a prime, $e\ge1$, $w=p^e$, $h=p^{e-1}$, and let $M\ge1$ with $p\nmid M$. Let $c_0,\dots,c_{w-1}\in\Q(\zeta_M)$ with $\sum_{r=0}^{w-1}c_r\zeta_w^r=0$. Then $c_r=c_{r'}$ whenever $r\equiv r'\pmod h$. In particular, if $e=1$ all $c_r$ are equal.
+\end{lemma}
+
+\begin{proof}
+Put $K=\Q(\zeta_M)$. Since $[K(\zeta_w):K]=\varphi(w)=\deg\Phi_w$, the polynomial $\Phi_w(X)=\sum_{i=0}^{p-1}X^{ih}$ is the minimal polynomial of $\zeta_w$ over $K$. The polynomial $f(X)=\sum_{r<w}c_rX^r\in K[X]$ vanishes at $\zeta_w$, so $f=\Phi_w g$ with $g\in K[X]$ of degree at most $w-1-(p-1)h=h-1$. Writing $g=\sum_{j<h}g_jX^j$ we get $f=\sum_{i<p}\sum_{j<h}g_jX^{j+ih}$, and the exponents $j+ih$ ($0\le i<p$, $0\le j<h$) are exactly $0,\dots,w-1$, each once. Hence $c_{j+ih}=g_j$.
+\end{proof}
+
+\begin{lemma}[Short sums]\label{lem:short}
+Let $M\ge1$, let $\gamma\in\Z[\zeta_M]$ and let $p\ge3$ be an integer. If $p\gamma=\varepsilon_1\omega_1+\varepsilon_2\omega_2$ with $\varepsilon_1,\varepsilon_2\in\{-1,0,1\}$ and roots of unity $\omega_1,\omega_2\in\Q(\zeta_M)$, then $\gamma=0$.
+\end{lemma}
+
+\begin{proof}
+For every field embedding $\tau:\Q(\zeta_M)\to\C$, $\tau(\omega_i)$ is a root of unity, so $|\tau(\gamma)|\le2/p<1$. The norm of $\gamma$ is the product of the $\tau(\gamma)$; it is a rational integer of absolute value less than $1$, hence $0$, and so $\gamma=0$.
+\end{proof}
+
+\begin{lemma}[Changing multipliers]\label{lem:multipliers}
+Let $M_1,\dots,M_t$ be pairwise coprime positive integers and $c_i$ integers with $\gcd(c_i,M_i)=1$. There is an automorphism $\sigma$ of $\Q(\zeta_{M_1\cdots M_t})$ such that $\sigma(\zeta)=\zeta^{c_i}$ for every $i$ and every $\zeta$ with $\zeta^{M_i}=1$. In particular, a sum of such roots of unity with integer coefficients vanishes if and only if its image under $\sigma$ vanishes.
+\end{lemma}
+
+\begin{proof}
+By the Chinese remainder theorem choose $c$ with $c\equiv c_i\pmod{M_i}$ for all $i$; then $c$ is coprime to $M_1\cdots M_t$ and $\sigma=\sigma_c$ works.
+\end{proof}
+
+\begin{lemma}[Reduction modulo $2$]\label{lem:char2}
+Let $s\ge1$ and let $M$ be odd. There are a field $\F$ of characteristic $2$ and a ring homomorphism $\pi:\Z[\zeta_{2^sM}]\to\F$ such that $\pi(\xi)=1$ for every $\xi\in\Z[\zeta_{2^sM}]$ with $\xi^{2^s}=1$, and such that $\pi$ is injective on the group of $M$-th roots of unity. In particular, if $\theta^M=1$ then $\pi(\theta)$ has the same multiplicative order as $\theta$.
+\end{lemma}
+
+\begin{proof}
+Let $\cO=\Z[\zeta_{2^sM}]$. Since $1/2$ is not an algebraic integer, $2$ is not a unit of $\cO$; let $\mathfrak p$ be a maximal ideal containing $2$ and $\F=\cO/\mathfrak p$. If $\xi^{2^s}=1$ then $(\pi(\xi)-1)^{2^s}=\pi(\xi)^{2^s}-1=0$ in characteristic $2$, so $\pi(\xi)=1$. The identity $X^M-1=\prod_{j<M}(X-\zeta_M^j)$ in $\cO[X]$ maps to $X^M-1=\prod_j(X-\pi(\zeta_M)^j)$ in $\F[X]$; as $M$ is odd, $X^M-1$ is separable over $\F$, so the $\pi(\zeta_M^j)$ are distinct.
+\end{proof}
+
+\begin{lemma}[Two roots modulo a power of two]\label{lem:tworoots}
+Let $m=2^s$ with $s\ge1$ and let $u,b,d$ be integers with $b$ and $d$ odd and $ud+b\equiv m/2\pmod m$; if $s\ge2$ assume that $u$ is odd, and if $s=1$ assume that $u$ is even. Let $\gamma$ be odd, $M$ odd, and let $c:\Z/m\to\Q(\zeta_M)$ satisfy $\sum_{y\bmod m}c(y)\,e(\gamma Q(y)/m)=0$, where $Q(y)=uy^2+by$. Then for every $y$,
+\begin{equation}\label{eq:signeddiff}
+c(y)-c(y+m/2)-c(d-y)+c(d-y+m/2)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Note that $Q(y)\bmod m$ depends only on $y\bmod m$. Let $s=1$. Then $e(\gamma Q(y)/2)=(-1)^{\gamma(uy^2+by)}=(-1)^y$, so the hypothesis says $c(0)=c(1)$. Since $d$ is odd, $d-y\equiv y+1\pmod 2$, and the left side of \eqref{eq:signeddiff} is $2(c(y)-c(y+1))=0$.
+
+Let $s\ge2$. We first show:
+\begin{enumerate}
+\item[(a)] $Q(y')\equiv Q(y)\pmod m$ if and only if $y'\equiv y$ or $y'\equiv d+m/2-y\pmod m$;
+\item[(b)] $Q(y+m/2)\equiv Q(y)+m/2\pmod m$.
+\end{enumerate}
+For (a): $Q(y')-Q(y)=(y'-y)\big(u(y'+y)+b\big)$, and since $u,b$ are odd, $u(y'+y)+b\equiv y'+y+1\pmod 2$ has the parity opposite to $y'-y$. Hence $2^s$ divides the product if and only if it divides one of the factors. The second factor is $\equiv0\pmod m$ if and only if $y'\equiv-y-u^{-1}b$, and $-u^{-1}b\equiv d+m/2$ because $u(d+m/2)+b=(ud+b)+um/2\equiv(1+u)m/2\equiv0\pmod m$. For (b): $Q(y+m/2)-Q(y)=(m/2)(2uy+um/2+b)$ and the bracket is odd because $m/2$ is even and $b$ is odd.
+
+Group the sum by exponents: $\sum_{\rho\bmod m}C_\rho\zeta_m^\rho=0$ with $C_\rho=\sum_{y:\ \gamma Q(y)\equiv\rho}c(y)$. By Lemma~\ref{lem:lift} with $p=2$, $C_\rho=C_{\rho+m/2}$. Fix $y$ and $\rho=\gamma Q(y)$. By (a) the residues $y'$ with $\gamma Q(y')\equiv\rho$ are those in $R=\{y,\,d+m/2-y\}$; since $\gamma$ is odd, $\rho+m/2\equiv\gamma(Q(y)+m/2)\equiv\gamma Q(y+m/2)$, and the corresponding set is $R'=\{y+m/2,\,d-y\}$. If $y\not\equiv d+m/2-y$, then $C_\rho=C_{\rho+m/2}$ reads $c(y)+c(d+m/2-y)=c(y+m/2)+c(d-y)$, which is \eqref{eq:signeddiff}. If $y\equiv d+m/2-y$, then also $y+m/2\equiv d-y$, the relation reads $c(y)=c(y+m/2)$, and the left side of \eqref{eq:signeddiff} equals $2(c(y)-c(y+m/2))=0$.
+\end{proof}
+
+\section{Elementary properties and sufficiency}\label{sec:elementary}
+
+\begin{lemma}[The centre]\label{lem:centre}
+Assume the hypotheses of Theorem~\ref{thmB} on $W,u,b$.
+\begin{enumerate}
+\item[(a)] There is an odd integer $d$ with $ud+b\equiv W/2\pmod W$, and any two such integers are congruent modulo $W$.
+\item[(b)] For every divisor $W'$ of $W$ with $W/W'$ odd, $ud+b\equiv W'/2\pmod{W'}$.
+\item[(c)] If $p$ is an odd prime with $p^e\,\|\,W$, then $p^e$ divides $ud+b$; and $p$ does not divide $u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $s\ge2$, $u$ is invertible modulo $W$; the unique solution modulo $W$ is $d\equiv u^{-1}(W/2-b)$, and it is odd because $u$ is odd and $W/2-b$ is odd. If $s=1$, then $W=2n$; modulo $2$ the congruence reads $0+1\equiv1$ and holds for every $d$; modulo $n$ it reads $ud\equiv-b$ and has a unique solution because $\gcd(u,n)=1$. By the Chinese remainder theorem exactly one residue class modulo $2n$ of solutions is odd.
+(b) $W/2=(W/W')\cdot W'/2$ with $W/W'$ odd, so $W/2\equiv W'/2\pmod{W'}$.
+(c) $p^e$ divides $W/2$, hence $ud+b$. In both cases of Theorem~\ref{thmB}, $\gcd(u,n)=1$.
+\end{proof}
+
+\begin{lemma}[Translation]\label{lem:translation}
+Let $t\in\Z$ and put $b_t=b+2ut$ and $Q_t(k)=uk^2+b_tk$. Then $Q(k+t)=Q_t(k)+Q(t)$, and
+\[
+\cS_\theta(u,b,W;I(k_0,L))=\theta^t e\Big(\frac{Q(t)}{W}\Big)\,\cS_\theta(u,b_t,W;I(k_0-t,L)).
+\]
+The parity of $b_t$ equals that of $b$, so $T(W)$ is unchanged. Under the hypotheses of Theorem~\ref{thmB}, $d_t=d-2t$ is an odd integer with $ud_t+b_t\equiv W/2\pmod W$, and $D(I(k_0-t,L))-d_t=D(I(k_0,L))-d$. Consequently, each of Theorems~\ref{thmA} and~\ref{thmB} holds for $(u,b,I(k_0,L))$ if and only if it holds for $(u,b_t,I(k_0-t,L))$.
+\end{lemma}
+
+\begin{proof}
+Direct computation: $u(k+t)^2+b(k+t)=uk^2+(b+2ut)k+Q(t)$, and $u(d-2t)+b+2ut=ud+b$.
+\end{proof}
+
+\begin{lemma}[Periods and symmetries]\label{lem:sym}
+Let $u,b$ be integers and $Q(k)=uk^2+bk$.
+\begin{enumerate}
+\item[(a)] For every $M'\ge1$, $Q(k+M')\equiv Q(k)\pmod{M'}$.
+\item[(b)] Let $M'=2^{s'}n'$ with $n'$ odd, and if $s'\ge1$ assume that $u$ is odd. Then $Q(k+T_{s',b}(M'))\equiv Q(k)\pmod{M'}$ for all $k$.
+\item[(c)] Let $M'$ be even, $b$ odd, and assume that $u$ is even or $4\mid M'$. Then $Q(k+jM'/2)\equiv Q(k)+M'/2\pmod{M'}$ for every odd $j$ and every $k$.
+\item[(d)] Let $M'$ be even and $d$ odd with $ud+b\equiv M'/2\pmod{M'}$. Then $Q(d-k)\equiv Q(k)+M'/2\pmod{M'}$ for every $k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $Q(k+M')-Q(k)=M'(2uk+uM'+b)$. (b) If $T=M'$ use (a). Otherwise $T=M'/2$ and $Q(k+T)-Q(k)=T(2uk+uT+b)$, so it suffices that $uT+b$ is even. If $s'=1$ and $b$ is odd, $T=n'$ and $u$ are odd. If $s'\ge2$ and $b$ is even, $T$ is even. (c) $Q(k+jM'/2)-Q(k)=(jM'/2)(2uk+ujM'/2+b)$; the bracket is odd because $b$ is odd and $ujM'/2$ is even, and $j$ is odd. (d) $Q(d-k)-Q(k)=(d-2k)(ud+b)$, and $ud+b=M'/2+M'y$ for some integer $y$; since $d-2k$ is odd, $(d-2k)(M'/2+M'y)\equiv M'/2\pmod{M'}$.
+\end{proof}
+
+\begin{lemma}[Sufficiency]\label{lem:suff}
+\begin{enumerate}
+\item[(a)] Under the hypotheses of Theorem~\ref{thmA}, if $P\,T(W)\mid L$ then $\cS_\theta(u,b,W;I)=0$.
+\item[(b)] Under the hypotheses of Theorem~\ref{thmB}, if $W\mid L$ or $W\mid D-d$ then $\cS_1(u,b,W;I)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $T=T(W)$; since $T\mid W$ and $\gcd(P,W)=1$, $\theta^T$ has order $P$. By Lemma~\ref{lem:sym}(b) (note that $u$ is odd if $W$ is even), a block of $PT$ consecutive terms starting at $k$ sums to
+\[
+\sum_{i<T}\theta^{k+i}e\Big(\frac{Q(k+i)}{W}\Big)\sum_{j<P}(\theta^T)^j=0,
+\]
+and $I$ is a disjoint union of such blocks.
+(b) If $W\mid L$, cut $I$ into blocks of $W$ consecutive integers and pair $k$ with $k+W/2$ inside each block; by Lemma~\ref{lem:sym}(c) (with $M'=W$, $j=1$) the two terms are opposite. If $W\mid D-d$ and $L\ge1$, then $D\equiv d$ is odd because $W$ is even, so $k\mapsto D-k$ is a fixed-point free involution of $I$. Since $D\equiv d\pmod W$, Lemma~\ref{lem:sym}(a) and~(d) give $Q(D-k)\equiv Q(d-k)\equiv Q(k)+W/2\pmod W$, so the paired terms are opposite.
+\end{proof}
+
+In the rest of the paper we prove the necessity parts. We use strong induction on $W$: for Theorem~\ref{thmA} (resp. Theorem~\ref{thmB}) the induction hypothesis at $W$ is that the implication ``vanishing $\Rightarrow$ divisibility'' holds at every modulus $W'<W$, for all admissible values of the other parameters and all intervals.
+
+\section{Descent at an odd prime}\label{sec:descent}
+
+\subsection{Setting}\label{subsec:setting}
+Let $W=2^sn$ with $n$ odd and assume either
+\begin{itemize}
+\item[(HA)] the hypotheses of Theorem~\ref{thmA} (with $\theta$ of order $P$), or
+\item[(HB)] the hypotheses of Theorem~\ref{thmB}, with $\theta=1$; in this case put $P=1$, and fix an odd $d$ as in Theorem~\ref{thmB}.
+\end{itemize}
+In both cases $u$ is coprime to $n$. Let $p$ be an odd prime with $p^e\,\|\,W$, $e\ge1$, and put
+\[
+w=p^e,\qquad h=p^{e-1},\qquad m=W/w .
+\]
+Choose integers $\alpha,\beta$ with $\alpha m+\beta w=1$. Then $\alpha$ is a unit modulo $w$, $\beta$ is a unit modulo $m$ (in particular $\beta$ is odd if $m$ is even), $1/W=\alpha/w+\beta/m$, and
+\begin{equation}\label{eq:crt}
+e\Big(\frac{Q(k)}{W}\Big)=e\Big(\frac{\alpha Q(k)}{w}\Big)\,e\Big(\frac{\beta Q(k)}{m}\Big).
+\end{equation}
+Put $V(k)=\theta^k e(\beta Q(k)/m)$, a root of unity in $K=\Q(\zeta_{Pm})$; note $\gcd(w,Pm)=1$. Note also that $m=2^s(n/w)$ satisfies the hypotheses imposed on $W$ in (HA), resp. (HB), with the same $u,b$: in particular $T(W)=w\,T(m)$, and under (HB) the integer $d$ satisfies $ud+b\equiv m/2\pmod m$ by Lemma~\ref{lem:centre}(b).
+
+\begin{proposition}[Descent]\label{prop:descent}
+In the setting of \S\ref{subsec:setting} let $I=I(k_0,L)$ be an interval, and assume moreover that $w\mid b$, that $\cS_\theta(u,b,W;I)=0$, and the induction hypothesis (for Theorem~\ref{thmA} under (HA), for Theorem~\ref{thmB} under (HB)). Then:
+\begin{enumerate}
+\item[(i)] for every integer $x$ with $p\nmid x$,
+\[
+H(x):=\sum_{k\in I,\ k\equiv\pm x\ (\mathrm{mod}\ w)}V(k)=0
+\]
+(the sum is over $k\equiv x$ and $k\equiv -x$; these classes are distinct);
+\item[(ii)] if $e=1$, then also $\sum_{k\in I,\ p\mid k}V(k)=0$;
+\item[(iii)] under (HA), $P\,T(W)/p\mid L$; under (HB), $W/p\mid L$ or $W/p\mid D-d$.
+\end{enumerate}
+\end{proposition}
+
+Under (HB), $w\mid b$ and Lemma~\ref{lem:centre}(c) give $w\mid ud$ and, as $p\nmid u$, $w\mid d$.
+
+\begin{proof}
+\emph{Step 1 (coefficients).} By \eqref{eq:crt}, $\cS_\theta(u,b,W;I)=\sum_{r\bmod w}C_r\zeta_w^r$ with
+\[
+C_r=\sum_{k\in I,\ \alpha Q(k)\equiv r\ (\mathrm{mod}\ w)}V(k)\in K .
+\]
+By Lemma~\ref{lem:lift}, $C_r=C_{r'}$ whenever $r\equiv r'\pmod h$. Since $w\mid b$, $\alpha Q(k)\equiv\alpha uk^2\pmod w$, and $\alpha u$ is a unit modulo $p$.
+
+\emph{Step 2 (units).} Let $p\nmid x$. If $\alpha uk^2\equiv\alpha ux^2\pmod w$ then $p^e\mid(k-x)(k+x)$, and $p$ cannot divide both factors (it would divide $2x$), so $k\equiv\pm x\pmod w$; the converse is clear. Hence $C_{\alpha ux^2}=H(x)$. If $e\ge2$, then for $i\in\Z$ we have $\alpha u(x+ih)^2\equiv\alpha ux^2+2\alpha uxi\,h\pmod w$ (as $h^2\equiv0\pmod w$), and as $i$ runs over the residues modulo $p$ these exponents run over the whole class of $\alpha ux^2$ modulo $h$. By Step~1,
+\begin{equation}\label{eq:Hlift}
+H(x+ih)=H(x)\qquad(i\in\Z,\ e\ge2).
+\end{equation}
+
+\emph{Step 3 (the case $e=1$).} If $e=1$ then $h=1$ and all $C_r$ are equal. The map $k\mapsto\alpha uk^2\bmod p$ takes only $(p+1)/2<p$ values, so some $C_r$ is an empty sum; hence all $C_r$ vanish. This gives (i), and (ii) because $\alpha uk^2\equiv0$ if and only if $p\mid k$. Summing over $r$, $\sum_{k\in I}\theta^ke(\beta Q(k)/m)=0$. Apply Lemma~\ref{lem:multipliers} with the moduli $P$ and $m$, $c_1=1$ and $c_2=\beta'$, where $\beta\beta'\equiv1\pmod m$: we obtain $\cS_\theta(u,b,m;I)=0$. Since $m=W/p<W$ and $m$ satisfies the same hypotheses (\S\ref{subsec:setting}), the induction hypothesis gives $P\,T(m)\mid L$ under (HA), that is $P\,T(W)/p\mid L$; and $m\mid L$ or $m\mid D-d$ under (HB). This is (iii) for $e=1$.
+
+From now on let $e\ge2$.
+
+\emph{Step 4 (the multiples of $p$).} The exponent classes $r$ with $p\mid r$ form a union of full classes modulo $h$ (as $p\mid h$), and $p\mid\alpha uk^2$ if and only if $p\mid k$. Therefore
+\[
+\sum_{k\in I,\ p\mid k}\theta^ke\Big(\frac{Q(k)}{W}\Big)=\sum_{r:\ p\mid r}C_r\zeta_w^r=\sum_{\substack{r_0\bmod h\\ p\mid r_0}}C_{r_0}\zeta_w^{r_0}\sum_{i=0}^{p-1}\zeta_p^{i}=0 .
+\]
+Let $l$ be the number of multiples of $p$ in $I$. If $l\ge1$, let them be $pj$ with $j\in I'=I(A',l)$, and put $B'=A'+l-1$. For $k=pj$,
+\[
+\theta^ke\Big(\frac{Q(k)}{W}\Big)=(\theta^p)^j\,e\Big(\frac{uj^2+(b/p)j}{W/p^2}\Big),
+\]
+so $\cS_{\theta^p}(u,b/p,W/p^2;I')=0$. The modulus $W'=W/p^2=2^s(n/p^2)$ satisfies the same hypotheses: under (HA), $\theta^p$ has order $P$ (as $p\nmid P$), and $T(W')=T(W)/p^2$ because $b/p$ has the parity of $b$; under (HB), $b/p$ is odd, and $d'=d/p$ is an odd integer with $ud'+b/p=(ud+b)/p\equiv W/(2p)\pmod{W/p}$, hence $ud'+b/p\equiv W'/2\pmod{W'}$ by Lemma~\ref{lem:centre}(b) applied to $W/p$. By the induction hypothesis at $W'<W$:
+\begin{itemize}
+\item under (HA), $P\,T(W)/p^2\mid l$;
+\item under (HB), $W/p^2\mid l$, or $l\ge1$ and $W/p^2\mid A'+B'-d'$.
+\end{itemize}
+(If $l=0$ the first alternative holds trivially.)
+
+\emph{Step 5 (an aligned interval).} We construct an interval $I_0$ such that $I$ and $I_0$ differ at one end by a set $E$ of fewer than $p$ consecutive integers; that is, $I=I_0\sqcup E$ or $I_0=I\sqcup E$.
+\begin{itemize}
+\item \emph{Length case} (under (HA), and under (HB) when $W/p^2\mid l$): $I_0=I(k_0,pl)$. An interval with exactly $l$ multiples of $p$ has length between $p(l-1)+1$ and $p(l+1)-1$ (between $0$ and $p-1$ if $l=0$), so $|L-pl|<p$. The length $pl$ of $I_0$ is a multiple of $P\,T(W)/p$ under (HA) and of $W/p$ under (HB).
+\item \emph{Centre case} (under (HB), when $l\ge1$ and $W/p^2\mid A'+B'-d'$): write $k_0=pA'-\lambda_1$ and $k_0+L-1=pB'+\lambda_2$ with $0\le\lambda_1,\lambda_2\le p-1$, put $\lambda=\min(\lambda_1,\lambda_2)$ and $I_0=\{pA'-\lambda,\dots,pB'+\lambda\}$. Then $I_0\subseteq I$, and $I\setminus I_0$ consists of $|\lambda_1-\lambda_2|<p$ consecutive integers at one end. The double centre of $I_0$ is $c_0:=p(A'+B')$, and $c_0\equiv pd'=d\pmod{W/p}$.
+\end{itemize}
+In the length case $h\mid pl$ (under (HA) because $P\,T(W)/p=P\,h\,T(m)$; under (HB) because $W/p=hm$), so every residue class modulo $h$ meets $I_0$ in a progression of difference $h$ with exactly $pl/h$ terms. In the centre case no such count holds in general (neither $h\mid pl$ nor $|I_0|=pl$ need be true), and none is used: Step~6 treats the centre case by reflection in $c_0$ only.
+
+\emph{Step 6 (progressions in $I_0$).} We claim that for every $x$ with $p\nmid x$,
+\begin{equation}\label{eq:I0}
+\sum_{k\in I_0,\ k\equiv\pm x\ (\mathrm{mod}\ h)}V(k)=0 .
+\end{equation}
+\emph{(HA).} Here $pl/h$ is a multiple of $P\,T(m)$. By Lemma~\ref{lem:sym}(b) at modulus $m$, translation by $T(m)$, hence by $hT(m)$, preserves $Q$ modulo $m$, so $V(k+hT(m))=\theta^{hT(m)}V(k)$, and $\theta^{hT(m)}$ has order $P$. Cutting each progression into blocks of $P\,T(m)$ consecutive terms, each block sums to $\sum_{i<T(m)}V(k+ih)\sum_{j<P}\theta^{jhT(m)}=0$.
+
+\emph{(HB), length case.} Here $pl/h$ is a multiple of $m$, which is even. Since $\gcd(h,m)=1$, any $m$ consecutive terms $k,k+h,\dots,k+(m-1)h$ of a progression run once through the residues modulo $m$, so their $V$-sum is $\sum_{y\bmod m}e(\beta Q(y)/m)$. By Lemma~\ref{lem:sym}(c) at modulus $m$ (if $s=1$, $u$ is even; if $s\ge2$, $4\mid m$) and since $\beta$ is odd, $e(\beta Q(y+m/2)/m)=-e(\beta Q(y)/m)$; so this sum is $0$.
+
+\emph{(HB), centre case.} Since $h\mid W/p$, $c_0\equiv d\pmod{W/p}$ and $h\mid d$, we have $h\mid c_0$. The reflection $k\mapsto c_0-k$ maps $I_0$ onto itself and the class of $x$ modulo $h$ onto the class of $-x$, so it preserves the set summed in \eqref{eq:I0}. It has no fixed point, because $c_0\equiv d\pmod{W/p}$ with $W/p$ even and $d$ odd, so $c_0$ is odd. Finally $c_0\equiv d\pmod m$, so by Lemma~\ref{lem:sym}(a),(d) at modulus $m$ we get $Q(c_0-k)\equiv Q(k)+m/2\pmod m$ and $V(c_0-k)=-V(k)$ ($\beta$ odd). Hence the sum vanishes.
+
+\emph{Step 7 (the coefficients $H(x)$ vanish).} Let $p\nmid x$. The integers $k\equiv\pm x\pmod h$ are those with $k\equiv\pm(x+ih)\pmod w$ for some $i$, so by \eqref{eq:Hlift}
+\[
+\sum_{k\in I,\ k\equiv\pm x\ (\mathrm{mod}\ h)}V(k)=\sum_{i=0}^{p-1}H(x+ih)=p\,H(x).
+\]
+The set $E$ consists of fewer than $p\le h$ consecutive integers, so it contains at most one integer of each residue class modulo $h$; as the classes of $x$ and $-x$ modulo $h$ are distinct, at most two terms of the left side come from $E$. By \eqref{eq:I0}, $pH(x)=\varepsilon_1\omega_1+\varepsilon_2\omega_2$ with $\varepsilon_i\in\{-1,0,1\}$ and roots of unity $\omega_i\in K$. As $H(x)\in\Z[\zeta_{Pm}]$, Lemma~\ref{lem:short} gives $H(x)=0$. This proves (i).
+
+\emph{Step 8 (passage to $W/p$).} Note $W/p=hm$ and choose $\alpha_1,\beta_1$ with $\alpha_1m+\beta_1h=1$. We claim
+\[
+\cS':=\sum_{k\in I}V(k)\,e\Big(\frac{\alpha_1Q(k)}{h}\Big)=0 .
+\]
+The function $k\mapsto e(\alpha_1Q(k)/h)$ is $h$-periodic (Lemma~\ref{lem:sym}(a)). For $p\nmid k$ we have $Q(k)\equiv uk^2\pmod w$, so $e(\alpha_1Q(k)/h)$ depends only on $k^2\bmod h$ and is constant on $\{k\equiv\pm x\pmod w\}$; grouping the integers of $I$ prime to $p$ into such pairs of classes, their contribution to $\cS'$ is $\sum e(\alpha_1ux^2/h)H(x)=0$ by (i). For the multiples $k=pj$, $j\in I'$ (nothing to do if $l=0$):
+\begin{itemize}
+\item under (HA), $l$ is a multiple of $P\,T(W)/p^2=P\,T(m)p^{e-2}$. Increasing $j$ by $p^{e-2}T(m)$ increases $k$ by $hT(m)$; this preserves $e(\alpha_1Q(k)/h)$ and multiplies $V(k)$ by $\theta^{hT(m)}$, of order $P$. Blocks of $P\,p^{e-2}T(m)$ consecutive values of $j$ therefore contribute $0$;
+\item under (HB) in the length case, $l$ is a multiple of $W/p^2=mp^{e-2}$. Increasing $j$ by $mp^{e-2}/2$ increases $k$ by $h\cdot m/2$, an odd multiple of $m/2$; this preserves $e(\alpha_1Q(k)/h)$ and changes the sign of $V(k)$ (Lemma~\ref{lem:sym}(c) at modulus $m$, $\beta$ odd). Pairing inside blocks of $mp^{e-2}$ consecutive values of $j$ gives $0$;
+\item under (HB) in the centre case, the reflection $k\mapsto c_0-k$ maps the multiples of $p$ in $I$ onto themselves ($j\mapsto A'+B'-j$), has no fixed point ($c_0$ is odd), changes the sign of $V$ (Step~6), and preserves $e(\alpha_1Q(k)/h)$, because $h\mid c_0$ gives $Q(c_0-k)\equiv Q(-k)=Q(k)-2bk\equiv Q(k)\pmod h$ (recall $w\mid b$). So the contribution is $0$.
+\end{itemize}
+Thus $\cS'=0$. On the other hand $e(Q(k)/(W/p))=e(\alpha_1Q(k)/h)\,e(\beta_1Q(k)/m)$, and $\beta_1$ is a unit modulo $m$. Apply Lemma~\ref{lem:multipliers} with the pairwise coprime moduli $P,h,m$ and multipliers $1$, $1$ and $c\equiv\beta\beta_1^{-1}\pmod m$: it maps $\cS_\theta(u,b,W/p;I)$ to $\cS'=0$. Hence $\cS_\theta(u,b,W/p;I)=0$. The modulus $W/p<W$ satisfies the same hypotheses as $W$ (under (HB) with the same $d$, by Lemma~\ref{lem:centre}(b)), and $T(W/p)=T(W)/p$. The induction hypothesis gives (iii).
+\end{proof}
+
+\begin{corollary}[Descent in original coordinates]\label{cor:descent}
+In the setting of \S\ref{subsec:setting}, without assuming $w\mid b$, suppose that $\cS_\theta(u,b,W;I)=0$ and the induction hypothesis. Then \textup{(iii)} of Proposition~\ref{prop:descent} holds. Moreover, under \textup{(HB)}: for every integer $y$ with $p\nmid 2y-d$,
+\begin{equation}\label{eq:pairvanish}
+\sum_{k\in I,\ k\bmod w\in\{y,\,d-y\}}e\Big(\frac{\beta Q(k)}{m}\Big)=0,
+\end{equation}
+and if $e=1$ then \eqref{eq:pairvanish} holds for every $y$ (when $2y\equiv d\pmod p$ the set $\{y,d-y\}$ has one element).
+\end{corollary}
+
+\begin{proof}
+Choose $t$ with $2ut+b\equiv0\pmod w$ (possible as $p\nmid 2u$) and apply Lemma~\ref{lem:translation}; Theorems~\ref{thmA} and~\ref{thmB}, and the quantities $L$ and $D-d$, are unchanged, and $w\mid b_t$. Proposition~\ref{prop:descent} applies to $(u,b_t,I-t)$ and gives (iii). Under (HB), $w\mid d_t=d-2t$, so $2t\equiv d\pmod w$. With $V_t(k')=e(\beta Q_t(k')/m)$ we have $V_t(k')=e(-\beta Q(t)/m)\,V(k'+t)$, a constant multiple. For $k=k'+t$, the condition $k'\equiv\pm x\pmod w$ means $k\equiv t\pm x$; put $y=t+x$, so that $t-x\equiv d-y\pmod w$, and $p\nmid x$ if and only if $p\nmid 2y-2t$, i.e. $p\nmid 2y-d$. Thus Proposition~\ref{prop:descent}(i) is \eqref{eq:pairvanish}. If $e=1$ and $p\mid 2y-d$, then $k'\equiv0\pmod p$ means $k\equiv t\equiv y\pmod p$, and Proposition~\ref{prop:descent}(ii) is \eqref{eq:pairvanish}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thmA}}\label{sec:A}
+
+Sufficiency is Lemma~\ref{lem:suff}(a). For necessity, assume the induction hypothesis at $W$ and $\cS_\theta(u,b,W;I)=0$ with $I=I(k_0,L)$; we show $P\,T(W)\mid L$. We may assume $L\ge1$. Note that $u$ is odd if $s\ge1$, and that $P$ is odd if $s\ge1$.
+
+\subsection{Powers of two}\label{subsec:A2}
+Let $W=2^s$.
+
+\emph{$s=0$.} Then $T(1)=1$ and $\cS=\sum_{k\in I}\theta^k=\theta^{k_0}(\theta^L-1)/(\theta-1)$, which vanishes if and only if $P\mid L$.
+
+\emph{$s=1$.} Since $k^2\equiv k\pmod 2$, $e(Q(k)/2)=(-1)^{(u+b)k}$, so $\cS=\sum_{k\in I}\theta'^k$ with $\theta'=(-1)^{u+b}\theta$. If $b$ is odd then $\theta'=\theta$ and $T(2)=1$; if $b$ is even then $\theta'=-\theta$ has order $2P$ ($P$ odd) and $T(2)=2$. In both cases $\cS=0$ if and only if $P\,T(2)\mid L$.
+
+\emph{$s\ge2$, $b$ even.} Here $T(W)=2^{s-1}$. Write $\cS=\sum_{r\bmod W}C_r\zeta_W^r$ with $C_r=\sum_{k\in I,\ Q(k)\equiv r}\theta^k\in\Q(\zeta_P)$. By Lemma~\ref{lem:lift} ($p=2$), $C_r=C_{r+2^{s-1}}$, and $r$, $r+2^{s-1}$ have the same parity. As $u$ is odd and $b$ even, $Q(k)\equiv k\pmod 2$. Hence, for $i\in\{0,1\}$,
+\[
+\sum_{k\in I,\ k\equiv i\ (2)}\theta^ke\Big(\frac{Q(k)}{W}\Big)=\sum_{\substack{0\le r<2^{s-1}\\ r\equiv i\ (2)}}C_r\big(\zeta_W^r+\zeta_W^{r+2^{s-1}}\big)=0 .
+\]
+For $k=2j+i$ we have $Q(2j+i)=4\big(uj^2+b_ij\big)+Q(i)$ with $b_i=ui+b/2$, so
+\[
+\theta^ke\Big(\frac{Q(k)}{W}\Big)=\theta^ie\Big(\frac{Q(i)}{W}\Big)(\theta^2)^je\Big(\frac{uj^2+b_ij}{2^{s-2}}\Big).
+\]
+The $j$ with $2j+i\in I$ form an interval $I_i$ with $l_i$ elements, and $\cS_{\theta^2}(u,b_i,2^{s-2};I_i)=0$, where $\theta^2$ has order $P$. By the induction hypothesis at $2^{s-2}$, $P\,T_{s-2,b_i}(2^{s-2})\mid l_i$; in particular $P\mid l_0$ and $P\mid l_1$. Since $|l_0-l_1|\le1$ and $P\ge3$, $l_0=l_1=:l$ and $L=2l$. If $s=2$ this gives $2P\mid L$, as required ($T(4)=2$). If $s\ge3$, then $b_0=b/2$ and $b_1=u+b/2$ have opposite parities. If $s-2=1$, the index $i$ with $b_i$ even has $T_{1,b_i}(2)=2$; if $s-2\ge2$, the index with $b_i$ odd has $T_{s-2,b_i}(2^{s-2})=2^{s-2}$. In both cases $P\,2^{s-2}\mid l$, so $P\,2^{s-1}=P\,T(W)\mid L$.
+
+\emph{$s\ge2$, $b$ odd.} Here $T(W)=W$. Let $d$ be odd with $ud+b\equiv W/2\pmod W$ (it exists as $u$ is invertible), and put $H_0=W/2$. For $y\in\Z/W$ let
+\[
+G(y)=\sum_{k\in I,\ k\equiv y\ (\mathrm{mod}\ W)}\theta^k,\qquad G^-(y)=G(y)-G(y+H_0).
+\]
+Then $\cS=\sum_{y\bmod W}G(y)e(Q(y)/W)=0$, and Lemma~\ref{lem:tworoots} (with $m=W$, $\gamma=1$, $c=G$) gives
+\begin{equation}\label{eq:A2refl}
+G^-(y)=G^-(d-y)\qquad(y\in\Z/W).
+\end{equation}
+Suppose that $PW\nmid L$. Removing from the end of $I$ a block of $PW$ consecutive integers does not change $G$ (each class modulo $W$ loses $\sum_{j<P}\theta^{k+jW}=0$, as $\theta^W$ has order $P$), so \eqref{eq:A2refl} still holds and we may assume $0<L<PW$. If $L>PH_0$, replace $I$ by the complementary interval $I(k_0+L,PW-L)$ in $I(k_0,PW)$; since every class modulo $W$ has $P$ elements in $I(k_0,PW)$, whose twists sum to $0$, this replaces $G$ by $-G$, and \eqref{eq:A2refl} still holds. So we may assume $1\le L\le PH_0$.
+
+For $0\le i<H_0$ the integers of $I$ congruent to $k_0+i$ modulo $H_0$ are $k_0+i+jH_0$, $0\le j<l_i$, with $l_i\le P$; they lie alternately in the classes $k_0+i$ and $k_0+i+H_0$ modulo $W$. Hence
+\[
+G^-(k_0+i)=\theta^{k_0+i}g(l_i),\qquad g(l)=\sum_{j<l}z^j,\quad z=-\theta^{H_0}.
+\]
+As $P$ is odd, $z$ has order $2P$. For $0\le l,l'\le P$, $|g(l)|=|g(l')|$ implies $l=l'$: indeed $|g(l)|=|1-z^l|/|1-z|$, and $|1-z^l|=|1-z^{l'}|$ forces $z^{l'}\in\{z^l,z^{-l}\}$, i.e. $l'\equiv\pm l\pmod{2P}$. Also $g(l)\ne0$ for $1\le l\le P$.
+
+If $L=1$, $\cS$ is a single root of unity, which is impossible; so $L\ge2$ and $l_0,l_1\ge1$. Let $c_0\in[0,H_0-1]$ be the residue of $d-2k_0$ modulo $H_0$; it is odd, because $d$ is odd and $H_0$ is even. Put $\tau=(d-2k_0-c_0)/H_0$. For $i\in\{0,1\}$ we have $d-(k_0+i)=k_0+(c_0-i)+\tau H_0$ with $0\le c_0-i<H_0$. As $G$ is $W$-periodic, $G^-(y+H_0)=-G^-(y)$, so \eqref{eq:A2refl} gives
+\[
+\theta^{k_0+i}g(l_i)=(-1)^\tau\theta^{k_0+c_0-i}g(l_{c_0-i})\qquad(i=0,1).
+\]
+Taking absolute values, $l_{c_0-i}=l_i\ge1$, so $g(l_i)\ne0$ cancels and $\theta^{2i-c_0}=(-1)^\tau$ for $i=0,1$. Dividing, $\theta^2=1$, contradicting $P\ge3$. Hence $PW\mid L$.
+
+\subsection{At least two distinct odd primes}
+If $p\ne r$ are odd primes dividing $W$, Corollary~\ref{cor:descent}(iii) gives $P\,T(W)/p\mid L$ and $P\,T(W)/r\mid L$. Both $p$ and $r$ divide $T(W)$, so the least common multiple of these two numbers is $P\,T(W)$.
+
+\subsection{Exactly one odd prime}\label{subsec:A1}
+Let $W=2^sp^e$ with $p$ odd and $e\ge1$, and put $w=p^e$, $h=p^{e-1}$, $m=2^s$. By Lemma~\ref{lem:translation} we may assume $w\mid b$. Proposition~\ref{prop:descent} gives $P\,T(W)/p\mid L$, $H(x)=0$ for $p\nmid x$, and, if $e=1$, $\sum_{k\in I,p\mid k}V(k)=0$. Assume, for a contradiction, that $P\,T(W)\nmid L$.
+
+If $s=0$ let $\F=\C$ and $\pi=\mathrm{id}$; here $V(k)=\theta^k$. If $s\ge1$ let $\pi:\Z[\zeta_{2^sP}]\to\F$ be as in Lemma~\ref{lem:char2} (with $M=P$, which is odd); then $\pi(V(k))=\pi(\theta)^k$. In both cases $\vartheta:=\pi(\theta)$ has order $P$, and with
+\[
+G(x)=\sum_{k\in I,\ k\equiv x\ (\mathrm{mod}\ w)}\vartheta^k\in\F\qquad(x\in\Z/w)
+\]
+we obtain
+\begin{equation}\label{eq:Gpair}
+G(x)+G(-x)=0\quad(p\nmid x),\qquad\text{and}\quad G(0)=0\ \text{ if } e=1 .
+\end{equation}
+Removing from $I$ a block of $Pw$ consecutive integers does not change $G$, since $\vartheta^w$ has order $P$; replacing $I$ by its complement in a block of length $Pw$ replaces $G$ by $-G$. Both operations preserve \eqref{eq:Gpair}. Now $P\,T(W)/p=Ph\tau$ with $\tau=T(W)/w=T(m)$ a power of two, so $L=iPh\tau$ with $p\nmid i$, and $L\equiv Phj'\pmod{Pw}$ where $j'\in[1,p-1]$ is the residue of $i\tau$ modulo $p$. After removing blocks and possibly complementing we obtain an interval, still called $I=I(k_0,L_*)$, of length
+\[
+L_*=jPh,\qquad 1\le j\le (p-1)/2,
+\]
+satisfying \eqref{eq:Gpair}. Each class $x$ modulo $w$ meets $I$ in $c_x$ consecutive terms of a progression of difference $w$, with $c_x\le\lceil L_*/w\rceil=\lceil jP/p\rceil<P$. Hence, writing $k_x$ for the first element of $I$ in the class $x$,
+\begin{equation}\label{eq:occupied}
+G(x)=\vartheta^{k_x}\,\frac{1-\vartheta^{wc_x}}{1-\vartheta^w}\ne0\quad\text{if } c_x\ge1 .
+\end{equation}
+We call $x$ \emph{occupied} if $c_x\ge1$. By \eqref{eq:Gpair} and \eqref{eq:occupied}, a unit $x$ is occupied if and only if $-x$ is.
+
+\emph{The case $e=1$.} Here $w=p$, $h=1$, $L_*=jP$. If $L_*\ge p$, the class $0$ is occupied and $G(0)\ne0$, contradicting \eqref{eq:Gpair}. So $L_*<p$, $I$ contains no multiple of $p$, and the residues of the elements of $I$ are the $L_*$ distinct nonzero residues $c,c+1,\dots,c+L_*-1$ modulo $p$, each occupied once. This set is stable under negation, and since $L_*<p$ an arc of length $L_*$ determines its first element; so negation maps $c+i$ to $c+L_*-1-i$. As no nonzero residue is its own negative, $L_*$ is even, and the residues $x=c+L_*/2-1$ and $x+1=-x$ are occupied by consecutive integers $k,k+1$ of $I$. Then \eqref{eq:Gpair} reads $\vartheta^k+\vartheta^{k+1}=0$, so $\vartheta=-1$ and $\vartheta^2=1$, a contradiction.
+
+\emph{The case $e\ge2$.} Let $k_1=k_0+L_*-1$. Call a pair $(x,x+1)$ of residues modulo $w$ an \emph{edge}, call $(k_0-1,k_0)$ and $(k_1,k_1+1)$ the \emph{boundary edges}, and call $(-x-1,-x)$ the \emph{reflection} of $(x,x+1)$. If $(x,x+1)$ is not a boundary edge, then $k\mapsto k+1$ maps the elements of $I$ in the class $x$ bijectively onto those in the class $x+1$, so $G(x+1)=\vartheta G(x)$. Suppose that $x$ and $x+1$ are occupied units and that neither $(x,x+1)$ nor its reflection is a boundary edge. Then $G(x+1)=\vartheta G(x)$ and $G(-x)=\vartheta G(-x-1)$, and \eqref{eq:Gpair} gives $-G(x)=\vartheta(-G(x+1))=-\vartheta^2G(x)$; as $G(x)\ne0$, $\vartheta^2=1$, a contradiction. At most four edges are a boundary edge or the reflection of one. It therefore suffices to find five edges $(x,x+1)$ with $x,x+1$ occupied units.
+\begin{itemize}
+\item $p\ge5$. Since $L_*\ge3h$, some $3h$ consecutive classes are occupied (all classes if $L_*\ge w$, as $w\ge5h$). These $3h$ classes contain exactly $3h/p$ multiples of $p$, and at most $6h/p$ of the $3h-1$ edges between them touch one. So there are at least $3h-1-6h/p\ge(9h-5)/5\ge8$ edges between occupied units.
+\item $p=3$, $e\ge3$. Then $j=1$ and $L_*=Ph\ge3h=w$, so all classes are occupied, and the $w/3\ge9$ edges $(x,x+1)$ with $x\equiv1\pmod3$ join units.
+\item $p=3$, $e=2$, so $w=9$, $h=3$, $j=1$ and $L_*=3P$. Since $\gcd(P,3)=1$ and $P\ge3$, $P\ge4$, and all classes are occupied. The units modulo $9$ are $1,2,4,5,7,8$, and the arcs between cyclically consecutive units, $1\to2$, $2\to4$, $4\to5$, $5\to7$, $7\to8$, $8\to1$, have lengths $\lambda=1,2,1,2,1,2$ and partition the nine edges. If an arc $x\to x+\lambda$ contains no boundary edge, then $G(x+\lambda)=\vartheta^\lambda G(x)$. Negation maps arcs to arcs ($1\to2$ and $7\to8$, $2\to4$ and $5\to7$ are exchanged; $4\to5$ and $8\to1$ are fixed). Each boundary edge lies in one arc, so at most two arcs contain a boundary edge and at most two arcs have a reflection containing one. For a remaining arc $x\to x+\lambda$, as before $G(x+\lambda)=\vartheta^\lambda G(x)$ and $G(-x)=\vartheta^\lambda G(-x-\lambda)$ together with \eqref{eq:Gpair} give $\vartheta^{2\lambda}=1$ with $\lambda\in\{1,2\}$. Hence $\vartheta^4=1$, and $P=4$. Then $W$ is odd, i.e. $s=0$, $W=9$, $\F=\C$ and $\vartheta=\theta=\pm i$, $L_*=12$. Each class modulo $9$ contains one or two elements of $I$, and $|G(x)|=1$ or $|1+\theta^9|=|1+\theta|=\sqrt2$ accordingly; so \eqref{eq:Gpair} forces $c_x=c_{-x}$, and then, by \eqref{eq:occupied}, $\theta^{k_x-k_{-x}}=-1$ for every unit $x$. Consider the three edges $(1,2)$, $(4,5)$, $(7,8)$ between units. For such an edge $(x,x+1)$: if $x+1\not\equiv k_0$ then $k_{x+1}=k_x+1$, and if $-x\not\equiv k_0$ then $k_{-x-1}=k_{-x}-1$. Each of the conditions $x+1\equiv k_0$ and $-x\equiv k_0$ holds for at most one of the three edges, so for some edge neither holds, and then $k_{x+1}-k_{-(x+1)}=k_x-k_{-x}+2$. Comparing $\theta^{k_x-k_{-x}}=-1$ with $\theta^{k_{x+1}-k_{-x-1}}=-1$ gives $\theta^2=1$, a contradiction.
+\end{itemize}
+In all cases we reach a contradiction, so $P\,T(W)\mid L$. This completes the proof of Theorem~\ref{thmA}.
+
+\section{Proof of Theorem~\ref{thmB}}\label{sec:B}
+
+Sufficiency is Lemma~\ref{lem:suff}(b). For necessity assume the induction hypothesis at $W$ and $\cS_1(u,b,W;I)=0$ with $I=I(k_0,L)$, $L\ge1$. Put
+\[
+m=2^s,\qquad M=m/2,\qquad \delta=D-d,
+\]
+so that $W=mn$. For $k\in\Z/W$ let $G(k)$ be the number of elements of $I$ congruent to $k$ modulo $W$, and put
+\[
+G^-(k)=G(k)-G(k+W/2),\qquad F(k)=G^-(k)-G^-(d-k).
+\]
+
+\begin{lemma}\label{lem:Fdelta}
+$G^-(k+W/2)=-G^-(k)$ and $F(k)=G^-(k)-G^-(k+\delta)$.
+\end{lemma}
+
+\begin{proof}
+The first identity holds because $G$ is $W$-periodic. Since $k\mapsto D-k$ maps $I$ onto itself, $G(D-x)=G(x)$, so $G(d-k)=G(D-(d-k))=G(k+\delta)$, and similarly $G(d-k+W/2)=G(k+\delta-W/2)=G(k+\delta+W/2)$.
+\end{proof}
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+There is an interval $I^\sharp$ with $\cS_1(u,b,W;I^\sharp)=0$ whose length is congruent to $\delta$ modulo $W$ and whose double centre $D^\sharp$ satisfies $D^\sharp-d\equiv L\pmod W$.
+\end{lemma}
+
+\begin{proof}
+Replace $d$ by $\tilde d=d-tW$ with $t\ge0$ so large that $\tilde\delta=D-\tilde d\ge1$; $\tilde d$ is still an odd centre. Let $k_1=k_0+L-1$ and $I^\sharp=\{\tilde d-k_0+1,\dots,k_1\}$, an interval of length $k_1+k_0-\tilde d=\tilde\delta$ and double centre $\tilde d+L$. The two intervals have the same right end. If $\tilde d-k_0+1\le k_0$, then $I^\sharp=X\sqcup I$ with $X=\{\tilde d-k_0+1,\dots,k_0-1\}$; otherwise $I=X\sqcup I^\sharp$ with $X=\{k_0,\dots,\tilde d-k_0\}$. In both cases $X$ is stable under $k\mapsto\tilde d-k$, without fixed points ($\tilde d$ odd), so its sum vanishes by Lemma~\ref{lem:sym}(d). Hence $\cS_1(u,b,W;I^\sharp)=0$.
+\end{proof}
+
+\subsection{\texorpdfstring{The case $n=1$}{The case n=1}}
+Here $W=m$. As $\cS=\sum_{y\bmod W}G(y)e(Q(y)/W)=0$, Lemma~\ref{lem:tworoots} (with $\gamma=1$, $c=G$; $d$ is a centre by hypothesis) gives $F\equiv0$. For a function $f$ on $\Z/W$ write $\hat f(\nu)=\sum_{k\bmod W}f(k)e(\nu k/W)$; the translate $f(\cdot+c)$ has transform $e(-\nu c/W)\hat f(\nu)$. Then
+\[
+\hat G(1)=e\Big(\frac{k_0}{W}\Big)\frac{1-e(L/W)}{1-e(1/W)},\qquad
+\hat F(1)=\hat G(1)\big(1-e(-1/2)\big)\big(1-e(-\delta/W)\big),
+\]
+and $\hat F(1)=0$ forces $W\mid L$ or $W\mid\delta$.
+
+\subsection{\texorpdfstring{Reductions for $n>1$}{Reductions for n>1}}\label{subsec:Bred}
+Assume $n>1$ and, for a contradiction, that $W\nmid L$ and $W\nmid\delta$. For each odd prime $p\mid n$, Corollary~\ref{cor:descent}(iii) gives $W/p\mid L$ or $W/p\mid\delta$. If two distinct primes gave the same alternative, the least common multiple $W$ of $W/p$ and $W/r$ would divide $L$ or $\delta$. Hence $n$ has one or two distinct prime factors, and in the second case the two primes give different alternatives. After renaming the primes, and using Lemma~\ref{lem:exchange} (which preserves the vanishing and exchanges $L$ and $\delta$ modulo $W$) if necessary, we may assume
+\[
+n=p^e\ \text{ and }\ W/p\mid L,\qquad\text{or}\qquad n=p^er^f\ (p\ne r)\ \text{ and }\ W/p\mid L,\ W/r\mid\delta .
+\]
+Removing from the end of $I$ a block of $W$ consecutive integers preserves the vanishing (by Lemma~\ref{lem:suff}(b)), changes both $L$ and $\delta$ by $-W$, and does not change $G^-$ or $F$. So we may also assume $0<L<W$.
+
+For an odd prime $p$ with $p^e\,\|\,W$ let $\sigma_p:\Z/W\to\Z/W$ be the map that is the identity on the coordinates modulo $W/p^e$ and is $k\mapsto d-k$ on the coordinate modulo $p^e$ (Chinese remainder theorem). These maps are commuting involutions. For the class of $k$ write $[z,y]$, resp. $[z,y,x]$, for its coordinates modulo $(m,p^e)$, resp. $(m,p^e,r^f)$. Since $W/2\equiv M\pmod m$ and $W/2\equiv0$ modulo every odd prime power dividing $W$, translation by $W/2$ only changes the first coordinate, by $M$.
+
+\begin{lemma}[One prime]\label{lem:oneprime}
+Let $n=p^e$. Then $F(k)+F(\sigma_pk)=0$ for every $k$ with $p\nmid 2k-d$, and for every $k$ if $e=1$.
+\end{lemma}
+
+\begin{proof}
+Here $W/p^e=m$. Let $k=[z_0,y]$ with $p\nmid 2y-d$ (any $y$ if $e=1$). By Corollary~\ref{cor:descent}, \eqref{eq:pairvanish} holds; as $Q(k)\bmod m$ depends on $k\bmod m$, it reads $\sum_{z\bmod m}c(z)e(\beta Q(z)/m)=0$ with $c(z)=\#\{k'\in I:\ k'\equiv z\ (m),\ k'\bmod p^e\in\{y,d-y\}\}$. By Lemma~\ref{lem:centre}(b), $ud+b\equiv m/2\pmod m$, and $\beta$ is odd; Lemma~\ref{lem:tworoots} gives $c(z)-c(z+M)-c(d-z)+c(d-z+M)=0$. If $y\not\equiv d-y\pmod{p^e}$, then $c(z)=G[z,y]+G[z,d-y]$ and the relation becomes
+\[
+G^-[z,y]+G^-[z,d-y]-G^-[d-z,y]-G^-[d-z,d-y]=0 .
+\]
+At $z=z_0$, since $d-[z,y]=[d-z,d-y]$, $\sigma_p[z,y]=[z,d-y]$ and $d-\sigma_p[z,y]=[d-z,y]$, the left side is $F(k)+F(\sigma_pk)$. If $e=1$ and $y\equiv d-y\pmod p$, then $\sigma_pk=k$, $c(z)=G[z,y]$, and the relation is $F(k)=0$.
+\end{proof}
+
+\begin{lemma}[Two primes]\label{lem:twoprime}
+Let $n=p^er^f$ with distinct primes $p,r$, and put $\mathcal K=F+F\circ\sigma_p+F\circ\sigma_r+F\circ\sigma_p\sigma_r$. Then $\mathcal K(k+W/r)=\mathcal K(k)$ for every $k$ such that $p\nmid 2k-d$ if $e\ge2$, and $r\nmid 2k-d$ if $f\ge2$.
+\end{lemma}
+
+\begin{proof}
+Let $k=[z_0,y,x]$ satisfy the conditions. Corollary~\ref{cor:descent} at the prime $p$ (with $W/p^e=mr^f$) gives
+\[
+\sum_{k'\in I,\ k'\bmod p^e\in\{y,d-y\}}e\Big(\frac{\beta_pQ(k')}{mr^f}\Big)=0
+\]
+for a unit $\beta_p$ modulo $mr^f$. Choose $\alpha',\beta'$ with $\alpha'm+\beta'r^f=1$, so that $e(\beta_pQ/(mr^f))=e(\alpha'\beta_pQ/r^f)e(\beta'\beta_pQ/m)$, and group by the exponent modulo $r^f$: $\sum_{\rho\bmod r^f}C'_\rho\zeta_{r^f}^\rho=0$ with $C'_\rho\in\Q(\zeta_m)$. By Lemma~\ref{lem:lift}, $C'_\rho=C'_{\rho'}$ when $\rho\equiv\rho'\pmod{r^{f-1}}$.
+
+Since $ud+b\equiv0\pmod{r^f}$ (Lemma~\ref{lem:centre}(c)), $Q(k')-Q(x')=(k'-x')\big(u(k'+x'-d)+(ud+b)\big)\equiv u(k'-x')(k'+x'-d)\pmod{r^f}$, and $r\nmid u$. If $r\nmid 2x'-d$, then $r$ cannot divide both $k'-x'$ and $k'+x'-d$, so $Q(k')\equiv Q(x')\pmod{r^f}$ if and only if $k'\equiv x'$ or $k'\equiv d-x'\pmod{r^f}$. Hence the coefficient at $\rho=\alpha'\beta_pQ(x')$ is
+\[
+C(x')=\sum_{k'\in I:\ k'\bmod p^e\in\{y,d-y\},\ k'\bmod r^f\in\{x',d-x'\}}e\Big(\frac{\beta'\beta_pQ(k')}{m}\Big).
+\]
+If $f\ge2$ and $r\nmid 2x'-d$, then $Q(x'+r^{f-1})-Q(x')$ is divisible by $r^{f-1}$, so $C(x'+r^{f-1})=C(x')$. If $f=1$, all $C'_\rho$ are equal and, as $Q\bmod r$ takes at most $(r+1)/2$ values ($4uQ(k)=(2uk+b)^2-b^2$), one of them is empty; so all $C'_\rho$ vanish, including the coefficient at $\alpha'\beta_pQ(x')$ when $2x'\equiv d\pmod r$, which is then the sum over $k'\equiv x'\pmod r$.
+
+Let $x_1=x+W/r$ (as a residue modulo $r^f$); translation by $W/r$ fixes the coordinates modulo $m$ and $p^e$ and adds to the coordinate modulo $r^f$ the residue of $W/r$, a unit multiple of $r^{f-1}$. If $f\ge2$, then $C(x_1)=C(x)$ by the previous paragraph, and $2x_1-d\equiv 2x-d\not\equiv0\pmod r$. If $f=1$, then $W/r$ is a unit modulo $r$, so $2x_1-d$ and $2x-d$ need not agree modulo $r$ (for example $W=30$, $p=3$, $r=5$, $d=1$, $x=3$, $x_1\equiv4$); but by the previous paragraph $C(x)=0$ and $C(x_1)=0$ separately. Consider the lists (with repetition) $Y=(y,d-y)$, $X=(x,d-x)$ and $X_1=(x_1,d-x_1)$, and the integer-valued function
+\[
+c(z)=\sum_{\eta\in Y}\Big(\sum_{\xi\in X}G[z,\eta,\xi]-\sum_{\xi\in X_1}G[z,\eta,\xi]\Big).
+\]
+For a list $Z\in\{X,X_1\}$ with first entry $\xi_0$, the sum $\sum_{\eta\in Y,\xi\in Z}\sum_{k'\in I,\,k'\equiv[\cdot,\eta,\xi]}e(\beta'\beta_pQ(k')/m)$ equals $\mu_Y\mu_Z\,C(\xi_0)$, where $\mu_Y\in\{1,2\}$ is $2$ exactly when the two entries of $Y$ coincide (which forces $e=1$), and likewise $\mu_Z$ (which forces $f=1$). If $f\ge2$, then $\mu_X=\mu_{X_1}=1$ and the two list sums are $\mu_YC(x)=\mu_YC(x_1)$. If $f=1$, each list sum is a multiple of $0$, whatever its multiplicities. In both cases the two list sums agree, hence $\sum_{z\bmod m}c(z)e(\beta'\beta_pQ(z)/m)=0$. Lemma~\ref{lem:tworoots} (with $\gamma=\beta'\beta_p$ odd) gives $c(z)-c(z+M)-c(d-z)+c(d-z+M)=0$, that is,
+\[
+\sum_{\eta\in Y,\xi\in X}\big(G^-[z,\eta,\xi]-G^-[d-z,\eta,\xi]\big)=\sum_{\eta\in Y,\xi\in X_1}\big(G^-[z,\eta,\xi]-G^-[d-z,\eta,\xi]\big).
+\]
+The substitution $(\eta,\xi)\mapsto(d-\eta,d-\xi)$ permutes $Y\times X$ (and $Y\times X_1$), and $[d-z,d-\eta,d-\xi]=d-[z,\eta,\xi]$. So the left side equals $\sum_{\eta\in Y,\xi\in X}F[z,\eta,\xi]$, which at $z=z_0$ is $\mathcal K(k)$ (the four points are $k,\sigma_pk,\sigma_rk,\sigma_p\sigma_rk$), and the right side is $\mathcal K(k+W/r)$.
+\end{proof}
+
+\subsection{Two odd primes}\label{subsec:Btwo}
+Let $n=p^er^f$, $W/p\mid L$, $W/r\mid\delta$, $0<L<W$. Put
+\[
+\Omega=2pr,\qquad n_0=n/(pr)=p^{e-1}r^{f-1},\qquad\kappa=W/\Omega=Mn_0 .
+\]
+Then $W/p=2r\kappa$ and $W/r=2p\kappa$, so $l:=L/\kappa$ is divisible by $2r$ and $v:=\delta/\kappa$ is divisible by $2p$; and $\Omega\nmid l$, $\Omega\nmid v$.
+
+For $0\le i<\kappa$ and $t\in\Z/\Omega$ put $P_i(t)=k_0+i+\kappa t\bmod W$; this is a bijection from $\{0,\dots,\kappa-1\}\times\Z/\Omega$ onto $\Z/W$. Every element of $I$ can be written uniquely as $k_0+i+\kappa t$ with $0\le i<\kappa$ and $0\le t<l$, and $L<W$; so $G(P_i(t))=\chi(t)$, where $\chi$ is the indicator of $\{0,\dots,l-1\}\subset\Z/\Omega$. Since $W/2=pr\kappa$ and $\delta=v\kappa$, Lemma~\ref{lem:Fdelta} gives
+\[
+G^-(P_i(t))=J(t):=\chi(t)-\chi(t+pr),\qquad F(P_i(t))=\Phi(t):=J(t)-J(t+v),
+\]
+independently of $i$. As $\chi(l-1-t)=\chi(t)$ and $\chi(t-pr)=\chi(t+pr)$, we have $J(l-1-t)=J(t)$.
+
+\emph{The reflection $\tau=\sigma_p\sigma_r$.} It is $k\mapsto k$ modulo $m$ and $k\mapsto d-k$ modulo $n$. As $2\kappa=mn_0\equiv0\pmod m$, we have $\tau(k+\kappa)=\tau(k)-\kappa$, so $\tau(P_i(t))=P_{i'}(C_i-t)$ for some $i'\in[0,\kappa)$ and $C_i\in\Z/\Omega$. Then
+\[
+F(\tau P_i(t))=J(C_i-t)-J(C_i-t+v)=J(t+z_i+v)-J(t+z_i),\qquad z_i:=l-1-C_i-v,
+\]
+using $J(x)=J(l-1-x)$; that is,
+\begin{equation}\label{eq:FtauF}
+(F+F\circ\tau)(P_i(t))=\Phi(t)-\Phi(t+z_i).
+\end{equation}
+The defining congruences of $i'$ and $C_i$ are $k_0+i'+\kappa C_i\equiv k_0+i\pmod m$ and $k_0+i'+\kappa C_i\equiv d-k_0-i\pmod n$. Since $d-2k_0=L-1-\delta=\kappa(l-v)-1$, the second reads $\kappa C_i\equiv\kappa(l-v)-1-i-i'\pmod n$; modulo $n_0$ it gives $n_0\mid i+i'+1$, and dividing by $n_0$ it gives $MC_i\equiv M(l-v)-(i+i'+1)/n_0\pmod{pr}$. As $\kappa\equiv M\pmod{2M}$, the first gives $i\equiv i'\pmod M$ and $C_i\equiv(i-i')/M\pmod2$. Consequently
+\begin{equation}\label{eq:zi}
+Mz_i\equiv\frac{i+i'+1}{n_0}-M\pmod{pr},\qquad z_i\equiv1+C_i\equiv1+\frac{i-i'}{M}\pmod2,
+\end{equation}
+using that $l$ and $v$ are even. Conversely, the conditions $i'\equiv i\pmod M$ and $i+i'+1\equiv0\pmod{n_0}$ determine $i'\in[0,\kappa)$, since $\gcd(M,n_0)=1$.
+
+\emph{The map $\sigma_p$.} Let $\varepsilon$ be an integer with $\varepsilon\equiv-1\pmod p$, $\varepsilon\equiv1\pmod r$ and $\varepsilon$ odd. Then $\varepsilon\kappa\equiv\kappa\pmod m$ (as $\varepsilon-1$ is even), $\varepsilon\kappa\equiv-\kappa\pmod{p^e}$ and $\varepsilon\kappa\equiv\kappa\pmod{r^f}$; hence $\sigma_p(k+\kappa)=\sigma_p(k)+\varepsilon\kappa$ and $\sigma_p(P_i(t))=P_j(c+\varepsilon t)$ for some $j\in[0,\kappa)$ and $c\in\Z/\Omega$. Note $\varepsilon^2\equiv1\pmod\Omega$, $\varepsilon l\equiv-l\pmod\Omega$ (as $2r\mid l$) and $\varepsilon v\equiv v\pmod\Omega$ (as $2p\mid v$).
+
+\emph{Fourier comparison.} Call $i$ \emph{allowed} if $\gcd(2(k_0+i)-d,n_0)=1$. Since $n_0\mid\kappa$ and the primes dividing $n_0$ are exactly those among $p,r$ with exponent at least $2$, every element of an allowed progression satisfies the conditions of Lemma~\ref{lem:twoprime}. Let $i$ be allowed. Since $\sigma_r=\tau\circ\sigma_p$, we have $\mathcal K=(F+F\circ\tau)+(F+F\circ\tau)\circ\sigma_p$, and by \eqref{eq:FtauF} (also at the progression $j$)
+\[
+\mathcal K(P_i(t))=\Phi(t)-\Phi(t+z_i)+\Phi(c+\varepsilon t)-\Phi(c+\varepsilon t+z_j).
+\]
+By Lemma~\ref{lem:twoprime}, this function of $t$ is invariant under $t\mapsto t+2p$ ($W/r=2p\kappa$). For $f:\Z/\Omega\to\C$ put $\hat f(\nu)=\sum_tf(t)e(\nu t/\Omega)$. For $\nu$ coprime to $\Omega$, $e(2p\nu/\Omega)=e(\nu/r)\ne1$, so the transform of $\mathcal K\circ P_i$ vanishes at $\nu$. Substituting $t'=c+\varepsilon t$ (so $t=\varepsilon(t'-c)$) we get
+\begin{equation}\label{eq:Kfourier}
+0=\hat\Phi(\nu)\big(1-e(-\nu z_i/\Omega)\big)+e(-\varepsilon\nu c/\Omega)\,\hat\Phi(\varepsilon\nu)\big(1-e(-\varepsilon\nu z_j/\Omega)\big).
+\end{equation}
+Now $|\hat\chi(\nu)|=|\sin(\pi\nu l/\Omega)|/|\sin(\pi\nu/\Omega)|$, $\hat J(\nu)=\hat\chi(\nu)(1-(-1)^\nu)=2\hat\chi(\nu)$ for odd $\nu$, and $\hat\Phi(\nu)=\hat J(\nu)(1-e(-\nu v/\Omega))$, so
+\[
+|\hat\Phi(\nu)|=4\,\frac{|\sin(\pi\nu l/\Omega)|\,|\sin(\pi\nu v/\Omega)|}{|\sin(\pi\nu/\Omega)|}\qquad(\gcd(\nu,\Omega)=1),
+\]
+and the numerator is nonzero because $\Omega\nmid l$, $\Omega\nmid v$. Since $\varepsilon l\equiv-l$ and $\varepsilon v\equiv v$, the numerators at $\nu$ and $\varepsilon\nu$ agree. Taking absolute values in \eqref{eq:Kfourier}, cancelling, and using $|1-e(x)|=2|\sin\pi x|$, we obtain for all $\nu$ coprime to $\Omega$
+\begin{equation}\label{eq:ratio}
+R_{z_i}(\nu)=R_{z_j}(\varepsilon\nu),\qquad R_z(\nu):=\frac{|\sin(\pi\nu z/\Omega)|}{|\sin(\pi\nu/\Omega)|}.
+\end{equation}
+
+\begin{lemma}\label{lem:ratiomax}
+Let $\Omega\ge3$ and $z\in\Z$. If $z\equiv0$ then $R_z\equiv0$; if $z\equiv\pm1\pmod\Omega$ then $R_z\equiv1$. Otherwise the maximum of $R_z(\nu)$ over $\nu$ coprime to $\Omega$ is attained exactly at $\nu\equiv\pm1\pmod\Omega$.
+\end{lemma}
+
+\begin{proof}
+The first two claims are clear. $R_z$ depends only on $z$ modulo $\Omega$ and on $\pm z$, so assume $2\le z\le\Omega/2$; likewise $R_z(\nu)=R_z(-\nu)$, so for $\nu\not\equiv\pm1$ coprime to $\Omega$ we may take a representative with $2\le\nu\le\Omega/2$. Put $f(x)=|\sin(zx)|/\sin x$ on $(0,\pi/2]$; then $R_z(\nu)=f(\pi\nu/\Omega)$. On $(0,\pi/z)$ we have $\sin(zx)>0$ and
+\[
+\frac{d}{dx}\log\frac{\sin zx}{\sin x}=\frac{zx\cot(zx)-x\cot x}{x}<0,
+\]
+because $t\cot t$ is strictly decreasing on $(0,\pi)$ (its derivative is $(\sin t\cos t-t)/\sin^2t<0$) and $0<x<zx<\pi$. As $\pi/\Omega\le\pi/(2z)<\pi/z$, $f(x)<f(\pi/\Omega)$ for $\pi/\Omega<x<\pi/z$. For $\pi/z\le x\le\pi/2$, $f(x)\le1/\sin x\le1/\sin(\pi/z)<1/\sin(\pi/(2z))=f(\pi/(2z))\le f(\pi/\Omega)$.
+\end{proof}
+
+Suppose some allowed $i$ has $z_i\not\equiv0,\pm1\pmod\Omega$. By Lemma~\ref{lem:ratiomax} the left side of \eqref{eq:ratio} is maximal exactly at $\nu\equiv\pm1$, and it is not constant ($\Omega\ge30$ has units other than $\pm1$). The right side is constant if $z_j\equiv0,\pm1$, and otherwise it is maximal exactly at $\varepsilon\nu\equiv\pm1$, i.e. $\nu\equiv\pm\varepsilon$; and $\pm\varepsilon\not\equiv\pm1\pmod\Omega$ because $\varepsilon\equiv-1\pmod p$ and $\varepsilon\equiv1\pmod r$. This contradicts \eqref{eq:ratio}. It remains to exhibit such an $i$. Recall $2k_0-d\equiv1\pmod{n_0}$.
+\begin{itemize}
+\item $M=1$ ($s=1$, $\kappa=n_0$). Take $i=0$; its partner is $i'=n_0-1$, and $i$ is allowed since $2k_0-d\equiv1$. By \eqref{eq:zi}, $z_0\equiv1-(n_0-1)\equiv1\pmod2$ and $z_0\equiv(n_0)/n_0-1=0\pmod{pr}$. So $z_0\equiv pr\pmod\Omega$, which is not $0,\pm1$ as $pr\ge15$.
+\item $M\ge2$. Let $s_0=1$, unless $M\equiv\pm1\pmod{pr}$, in which case $s_0=3$ (then $M\ge pr-1\ge14$, since $M>1$ is a power of two). Define $i,i'$ by
+\[
+i+i'=(M+s_0)n_0-1,\qquad i-i'=\begin{cases}0& n_0=1,\\ M& n_0>1.\end{cases}
+\]
+These are integers ($(M+s_0)n_0$ is odd). If $n_0=1$, $i=i'=(M+s_0-1)/2\le M-1$ because $s_0<M$. If $n_0>1$ (so $n_0\ge3$), $i'\ge0$ is clear and $i\le\kappa-1$ is equivalent to $M+1\le(M-s_0)n_0$, which holds since $3(M-s_0)\ge M+1$. So $i,i'\in[0,\kappa)$, $i\equiv i'\pmod M$ and $n_0\mid i+i'+1$; hence $i'$ is the partner of $i$. If $n_0>1$, then $2(k_0+i)-d\equiv2i+1=(i+i'+1)+(i-i')\equiv M\pmod{n_0}$ is a unit, so $i$ is allowed (if $n_0=1$ there is no condition). By \eqref{eq:zi}, $Mz_i\equiv s_0\pmod{pr}$. If $z_i\equiv0,\pm1\pmod\Omega$, then $s_0\equiv0$ or $s_0\equiv\pm M\pmod{pr}$; the first is impossible as $pr\ge15$, the second is excluded by the choice of $s_0$ if $s_0=1$, and if $s_0=3$ it would give $3\equiv\pm1\pmod{pr}$.
+\end{itemize}
+So the case of two odd primes is impossible.
+
+\subsection{One odd prime}\label{subsec:Bone}
+Let $n=p^e$, $W/p\mid L$, $0<L<W$, and $W\nmid\delta$; we derive a contradiction. Put $h=n/p=p^{e-1}$. As $W/p=2Mh$, $L=2Mhj$ with $1\le j<p$. Since $L$ is even, $D$ is odd, and as $d$ is odd, $\delta$ is even.
+
+For $0\le i<M$ and $t\in\Z/2n$ put $\Pi_i(t)=k_0+i+Mt\bmod W$. As before, $G(\Pi_i(t))=\chi(t)$ with $\chi$ the indicator of $\{0,\dots,l-1\}\subset\Z/2n$, $l:=L/M=2jh$, and $G^-(\Pi_i(t))=J(t):=\chi(t)-\chi(t+n)$; here $J(t+n)=-J(t)$ and $J(l-1-t)=J(t)$. Write $\delta+i=Mu_i+r_i$ with $u_i=\lfloor(\delta+i)/M\rfloor$ and $0\le r_i<M$; then $\Pi_i(t)+\delta=\Pi_{r_i}(t+u_i)$, so $F(\Pi_i(t))=J(t)-J(t+u_i)$ by Lemma~\ref{lem:Fdelta}. Let $C_i\in[0,2n)$ be even with $MC_i\equiv d-2k_0-2i\pmod n$. Then $\sigma_p(\Pi_i(t))=\Pi_i(C_i-t)$ (compare residues modulo $m$, using that $C_i$ is even, and modulo $n$). Hence, with $v_i:=l-1-C_i-u_i$,
+\[
+F(\sigma_p\Pi_i(t))=J(C_i-t)-J(C_i-t+u_i)=J(t+u_i+v_i)-J(t+v_i),
+\]
+and
+\[
+U_i(t):=F(\Pi_i(t))+F(\sigma_p\Pi_i(t))=J(t)-J(t+u_i)-J(t+v_i)+J(t+u_i+v_i).
+\]
+By Lemma~\ref{lem:oneprime}, $U_i(t)=0$ unless $p\mid 2(k_0+i+Mt)-d$, i.e. unless $t\equiv C_i/2\pmod p$; and $U_i\equiv0$ if $e=1$. Moreover
+\begin{equation}\label{eq:uv}
+u_i+v_i\ \text{is odd},\qquad Mv_i\equiv i+1+r_i-M\pmod n,
+\end{equation}
+because $l$ and $C_i$ are even, and $Mv_i=M(l-1)-MC_i-Mu_i\equiv L-M-(L-1-\delta-2i)-(\delta+i-r_i)$, using $d-2k_0=L-1-\delta$.
+
+\begin{lemma}[Signed box lemma]\label{lem:box}
+Let $n=p^e$ with $p$ an odd prime, $h=p^{e-1}$, $l=2jh$ with $1\le j<p$, and $\chi,J$ on $\Z/2n$ as above. Let $a_0$ be even, $b_0$ odd, $c\in\Z$, and $U(t)=J(t)-J(t+a_0)-J(t+b_0)+J(t+a_0+b_0)$. Suppose that $U(t)=0$ for all $t\not\equiv c\pmod p$, and that $U\equiv0$ if $e=1$. Then either $2n\mid a_0$, or $e\ge2$, $p\mid a_0$ and $b_0\equiv\pm1\pmod{2n}$.
+\end{lemma}
+
+\begin{proof}
+Since $U(t+n)=-U(t)$ and $n$ is odd, $Y(t)=(-1)^tU(t)$ is $n$-periodic; we regard $Y$ as a function on $\Z/n$. For $x\in\Z/n$ let $[x]$ denote the indicator of $\{x\}$, and put
+\[
+\Xi=[0]+[-b_0]-[-a_0]-[-a_0-b_0]\qquad\text{on }\Z/n .
+\]
+We claim $Y(t)+Y(t-1)=\Xi(t)-\Xi(t-l)$. Indeed $\chi(t)-\chi(t-1)=[0]-[l]$ on $\Z/2n$, so $J(t)-J(t-1)=[0]-[l]-[n]+[l+n]$ there. For $c'\in\Z$, the function $(-1)^t\big(J(t+c')-J(t+c'-1)\big)$ takes the value $(-1)^{c'}$ at $t=-c'$ and at $t=n-c'$, the value $-(-1)^{c'}$ at $t=l-c'$ and at $t=l+n-c'$ ($l$ is even, $n$ odd), and $0$ elsewhere; as a function on $\Z/n$ it is $(-1)^{c'}([-c']-[l-c'])$. Since $Y(t)+Y(t-1)=(-1)^t(U(t)-U(t-1))$, summing over $c'=0,a_0,b_0,a_0+b_0$ with signs $+,-,-,+$ and using that $a_0$ is even and $b_0$, $a_0+b_0$ are odd gives the claim.
+
+If $\Xi=0$, the multisets $\{0,-b_0\}$ and $\{-a_0,-a_0-b_0\}$ coincide. Either $a_0\equiv0\pmod n$, or $0\equiv-a_0-b_0$ and $-b_0\equiv-a_0$, whence $2a_0\equiv0$ and again $a_0\equiv0\pmod n$ ($n$ odd). As $a_0$ is even, $2n\mid a_0$.
+
+If $e=1$, then $Y\equiv0$, so $\Xi$ is invariant under translation by $l=2j$, which generates $\Z/p$; hence $\Xi$ is constant, and since its total is $0$, $\Xi=0$.
+
+Let $e\ge2$ and $\Xi\ne0$. The function $Y$ vanishes outside the residue class $c$ modulo $p$ (well defined on $\Z/n$ since $p\mid n$), so $\Xi(t)=\Xi(t-l)$ for $t\not\equiv c,c+1\pmod p$. The subgroup of $\Z/n$ generated by $l=2jh$ is $h\Z/n$, of order $p$, and its cosets lie in single residue classes modulo $p$. A function constant and nonzero on a coset would carry positive (or negative) mass at least $p\ge3$, while $\Xi$ has positive mass at most $2$ and negative mass at most $2$; so $\Xi=0$ outside the classes $c,c+1$. For $t\equiv c$, $Y(t-1)=Y(t+1)=0$, so $\Xi(t)-\Xi(t-l)=Y(t)=\Xi(t+1)-\Xi(t+1-l)$; thus $\Delta(t)=\Xi(t)-\Xi(t+1)$ is invariant under translation by $l$ on the class $c$, i.e. constant on each coset there. Since $\Xi$ has total $0$ and vanishes outside the classes $c,c+1$, the total of $\Delta$ on the class $c$ is $2\sum_{t\equiv c}\Xi(t)$: it is even, at most $4$ in absolute value, and a multiple of $p$ (constant on cosets of size $p$); hence it is $0$. If $\Delta\ne0$ on the class $c$, it would be positive on one coset and negative on another, so $\sum_{t\equiv c}|\Delta(t)|\ge2p\ge6$; but this sum is at most $\sum_t|\Xi(t)|\le4$. Hence $\Xi(t+1)=\Xi(t)$ for $t\equiv c$, and $\Xi=\sum_{t\equiv c}\Xi(t)([t]+[t+1])$.
+
+So the positive and the negative parts of $\Xi$ are combinations of pairs $[t]+[t+1]$ with $t\equiv c\pmod p$. As $\Xi\ne0$, has total $0$ and positive mass at most $2$, we get $\Xi=[t_1]+[t_1+1]-[t_2]-[t_2+1]$ with $t_1\ne t_2$ both $\equiv c\pmod p$, with no cancellation among the four masses of $\Xi$. Hence $\{0,-b_0\}=\{t_1,t_1+1\}$, so $b_0\equiv\pm1\pmod n$ and, $b_0$ being odd, $b_0\equiv\pm1\pmod{2n}$. Also $\{-a_0,-a_0-b_0\}=\{t_2,t_2+1\}$ is the translate of $\{t_1,t_1+1\}$ by $-a_0$, so $t_2=t_1-a_0$ and $a_0\equiv t_1-t_2\equiv0\pmod p$.
+\end{proof}
+
+\emph{End of the proof.} For each $0\le i<M$ apply Lemma~\ref{lem:box} to $U=U_i$, $c=C_i/2$, with $\{a_0,b_0\}=\{u_i,v_i\}$ ($a_0$ even, $b_0$ odd, by \eqref{eq:uv}; $U$ is symmetric in $a_0,b_0$). In every case $p\mid a_0$.
+
+If $M=1$, then $i=0$, $r_0=0$, $u_0=\delta$ is even, so $a_0=u_0$ and $b_0=v_0$, and \eqref{eq:uv} gives $v_0\equiv0\pmod n$. Then $b_0\not\equiv\pm1\pmod{2n}$, so Lemma~\ref{lem:box} gives $2n\mid\delta$, i.e. $W\mid\delta$, a contradiction.
+
+Let $M\ge2$ (so $M$ is even). Write $\delta=Mq_0+\rho$ with $0\le\rho<M$; $\rho$ is even. For $0\le i<M-\rho$ we have $u_i=q_0$ and $r_i=\rho+i$; for $M-\rho\le i<M$ we have $u_i=q_0+1$ and $r_i=\rho+i-M$. So the maximal runs of consecutive indices with constant $u_i$ have even lengths. On a run with odd value, $u_i=b_0$ and $v_i=a_0$, so $p\mid v_i$; but along a run $r_{i+1}=r_i+1$, so \eqref{eq:uv} gives $Mv_{i+1}\equiv Mv_i+2\pmod n$, and two consecutive indices of the run would give $p\mid2$. So no run has an odd value. As two runs would carry the consecutive values $q_0,q_0+1$, there is a single run: $\rho=0$, $u_i=q_0$ is even for all $i$, $r_i=i$, and $v_i$ is odd. Suppose $2n\nmid q_0$. Lemma~\ref{lem:box} gives $e\ge2$ (so $n\ge9$) and $v_i\equiv\pm1\pmod{2n}$ for all $i$, so $Mv_i\equiv\pm M\pmod n$, while \eqref{eq:uv} gives $Mv_i\equiv2i+1-M\pmod n$. If $M\ge4$, the indices $i=0,1,2$ give three residues $1-M,3-M,5-M$ that are distinct modulo $n$ but lie in $\{M,-M\}$, impossible. If $M=2$, then $2v_0\equiv-1$ and $2v_1\equiv1\pmod n$, so $v_1-v_0\equiv1\pmod n$, whereas $v_1-v_0\equiv0$ or $\pm2\pmod n$; impossible for $n\ge9$. Hence $2n\mid q_0$ and $W=2Mn\mid Mq_0=\delta$, a contradiction.
+
+This completes the proof of Theorem~\ref{thmB}.
+
+\section{Proofs of Theorems~\ref{thmC} and~\ref{thmD}}\label{sec:CD}
+
+\subsection{The vanishing criterion and the main lemma}
+For $P\ge1$, a subfield $K\subseteq\C$ and $c:\Z/P\to K$ put $\hat c(t)=\sum_{x\bmod P}c(x)\zeta_P^{tx}$ and, for a prime $p\mid P$, $(E_pc)(x)=\frac1p\sum_{i=0}^{p-1}c(x+iP/p)$. The operators $E_p$ commute, and a direct computation gives $\widehat{E_pc}(t)=\mathbf 1_{p\mid t}\,\hat c(t)$.
+
+\begin{lemma}[Vanishing criterion]\label{lem:criterion}
+Let $P,w\ge1$ be coprime and $c:\Z/P\to\Q(\zeta_w)$. Then
+\[
+\sum_{x\bmod P}c(x)\zeta_P^x=0\iff\hat c(t)=0\ \text{for all }t\in(\Z/P)^\times\iff\prod_{p\mid P}(1-E_p)\,c=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $t$ coprime to $P$, Lemma~\ref{lem:multipliers} gives an automorphism fixing $\Q(\zeta_w)$ and sending $\zeta_P$ to $\zeta_P^t$; it maps $\hat c(1)$ to $\hat c(t)$. This proves the first equivalence. By the formula for $\widehat{E_pc}$, the transform of $\prod_p(1-E_p)c$ is $\mathbf 1_{\gcd(t,P)=1}\hat c(t)$, and the transform is injective.
+\end{proof}
+
+\begin{lemma}[{Main lemma, \cite[Lemma~4.1]{PI}}]\label{lem:main}
+Let $a,q$ be coprime positive integers, $u\in\Z$, $v\ge1$ with $\gcd(u,v)=1$, and $f(k)=avk^2+uk$. Let $P=\prod_{p\mid v}p^{v_p(vq)}$ and $w=vq/P$ (the part of $q$ coprime with $v$), and choose integers $g_1,g_2$ with $g_1P+g_2w=1$. Then for every interval $I$,
+\[
+\sum_{k\in I}e\Big(\frac{ak^2+(u/v)k}{q}\Big)=0\iff\sum_{k\in I}\zeta_P^k\,e\Big(\frac{g_1f(k)}{w}\Big)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The left sum is $S=\sum_{k\in I}e(f(k)/(vq))$, and $1/(vq)=g_1/w+g_2/P$, so $e(f(k)/(vq))=e(g_1f(k)/w)\,\zeta_P^{g_2f(k)}$. If $P=1$ the two sums coincide, so let $P>1$. Let $\mathfrak g(x)=g_2f(x)\bmod P$; note that $f(x)\bmod P$ depends only on $x\bmod P$, and that $g_2$ is a unit modulo $P$.
+(a) $\mathfrak g$ is a bijection of $\Z/P$: $f(x)-f(y)=(x-y)(av(x+y)+u)$, and for every prime $p\mid P$ we have $p\mid v$ and $p\nmid u$, so the second factor is a unit modulo $P$.
+(b) For $p\mid P$ and $t\in\Z$: $f(x+tP/p)-f(x)=(tP/p)\big(av(2x+tP/p)+u\big)\equiv tuP/p\pmod P$, since $P\mid(P/p)v$. So $\mathfrak g(x+tP/p)=\mathfrak g(x)+tg_2uP/p$, and as $g_2u$ is a unit modulo $p$, $\mathfrak g$ maps each coset of $(P/p)\Z/P$ onto a coset.
+Let $A(r)=\sum_{k\in I,\ \mathfrak g(k)=r}\zeta_w^{g_1f(k)}\in\Q(\zeta_w)$ and $F(x)=A(\mathfrak g(x))=\sum_{k\in I,\ k\equiv x\ (P)}\zeta_w^{g_1f(k)}$. Then $S=\sum_rA(r)\zeta_P^r$ and the right sum is $\sum_xF(x)\zeta_P^x$. By (b), $E_p(A\circ\mathfrak g)=(E_pA)\circ\mathfrak g$ for every $p\mid P$, hence $\prod_p(1-E_p)F=\big(\prod_p(1-E_p)A\big)\circ\mathfrak g$, and by (a) one side vanishes if and only if the other does. Lemma~\ref{lem:criterion} concludes.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thmC}}
+The $w$ of Theorem~\ref{thmC} is $\prod_{p\nmid v}p^{v_p(q)}$, which is $vq/P$ in Lemma~\ref{lem:main}. By that lemma the sum vanishes if and only if
+\[
+\cS_{\zeta_P}(g_1av,\,g_1u,\,w;I)=0 .
+\]
+Here $\gcd(g_1av,w)=1$ ($g_1P\equiv1\pmod w$, $\gcd(a,q)=1$, $\gcd(v,w)=1$), $\zeta_P$ has order $P$ and $\gcd(P,w)=1$. Since $v_p(vq)\ge v_p(v)$, $v\mid P$, so $P\ge v\ge2$; and $P=2$ only if $v=2$ and $v_2(2q)=1$, i.e. $q$ odd, which is excluded. So $P\ge3$. As $w$ is odd, $T(w)=w$, and Theorem~\ref{thmA} gives: the sum vanishes if and only if $Pw=vq$ divides $L$.
+
+\subsection{Proof of Theorem~\ref{thmD}}
+Apply Theorem~\ref{thmB} with $W=2w$ ($s=1$, $n=w$), quadratic coefficient $2a$ (even, $\gcd(2a,w)=1$), linear coefficient $b=w$ (odd) and $d=w$, which is odd and satisfies $2a\cdot w+w\equiv w=W/2\pmod{2w}$. Since $e((2ak^2+wk)/(2w))=e(ak^2/w)(-1)^k$, the sum vanishes if and only if $2w\mid L$ or $2w\mid D-w$. As $w$ is odd, $2w\mid L$ means that $L$ is even and $w\mid L$. Since $D=2k_0+L-1$ has the parity opposite to $L$, $2w\mid D-w$ means that $D$ is odd and $w\mid D$, i.e. that $L$ is even and $w\mid D$.
+
+\section{Conditional section: the conjecture of Chamizo, Raboso and Santill\'an}\label{sec:crs}
+
+\emph{This section is conditional. Besides Theorems~\ref{thmA}--\ref{thmC} and Lemma~\ref{lem:main} of this paper, it uses exactly the external inputs \textup{(E0)}--\textup{(E6)} listed below, which are not proved here.}
+
+\subsection{Setting}
+We recall the setting of \cite{CRS} as restated in \cite[Section~8.1]{PI}. Let $\Lambda\in\Q$ with $\Lambda>1$, let $N_0\ge1$ be an integer and $a/q$ a reduced fraction with $q\ge1$. Put $h=q/(2\Lambda)$ and $I(x)=[xq-h,\,xq+h]$ for $x\in(0,\frac12)$. Let $\bar a$ and $\tilde a$ denote inverses of $a$ and of $4a$ modulo $q$ (when they exist; $\tilde a$ only for odd $q$). We fix positive representatives once and for all, and use the same ones in the definition of $S_\pm$ in \cite[Section~8.1]{PI} and in (E3) below. For odd $q$ the value of $S_\pm(x)$ does not depend on the representative. For even $q$ it can depend on the representative: replacing $\bar a$ by $\bar a+q$ multiplies every nonzero coefficient $c_{a/q}(k)$, $k=q/2+2j$, and hence $S_\pm(x)$, by the constant $e(q^2/16)$, which is $1$ when $4\mid q$ and $i$ when $q\equiv2\pmod4$. Only whether $S_\pm(x)$ vanishes is used below, and this does not depend on the choice. The sums $S_\pm(x)$ are those of \cite[Section~8.1]{PI}. A point $x$ is \emph{nonsingular} if the endpoints of $I(x)$ are not integers ($q$ odd), resp. if the endpoints of $I(x)$ plus $q/2$ are not even integers ($q$ even). There is \emph{fragmentation} if $\Lambda>q$ ($q$ odd), resp. $\Lambda>q/2$ ($q$ even). Let $\varrho$ be the probability density of \cite[Section~3]{CRS}, a function on $[0,\frac12]$, and call \emph{plateau} a maximal subinterval of $[0,\frac12]$ of positive length on which $\varrho$ is constant. The singular points in $(0,\frac12)$ are finitely many.
+
+\subsection{External inputs}
+\begin{enumerate}
+\item[(E0)] $\varrho$ is continuous on $[0,\frac12]$ \cite[Section~3]{CRS} (as recalled in \cite[Section~8.1]{PI}).
+\item[(E1)] \cite[Proposition~3.2]{CRS}: if $x$ is nonsingular, $\varrho$ is constant in a neighbourhood of $x$ if and only if $S_+(x)=0$ or $S_-(x)=0$.
+\item[(E2)] \cite[Theorem~6.1]{CRS}: if there is no fragmentation and $2N_0\Lambda$ is an odd integer, there exists a plateau.
+\item[(E3)] \cite[Lemma~8.2]{PI}: assume no fragmentation. (a) If $q$ is odd, $S_\pm(x)=\sum_{k\in I(x)}e\big((\tilde ak^2\pm N_0\Lambda k)/q\big)$. (b) If $q$ is even, $J(x)=\{j\in\Z:\ q/2+2j\in I(x)\}$ is the set of integers of an interval, and $S_\pm(x)=\sqrt2\,e\big(\bar aq/16\pm N_0\Lambda/2\big)\sum_{j\in J(x)}e\big((\bar aj^2+b_\pm j)/q\big)$ with $b_\pm=q/2\pm2N_0\Lambda$.
+\item[(E4)] \cite[Theorem~3.3]{PI}: if $\gcd(a',q)=1$, $q$ is odd and $\Lambda'\in\Z$, then $\sum_{k\in I}e((a'k^2\pm\Lambda'k)/q)\ne0$ for every interval $I$ of length at least $1$.
+\item[(E5)] \cite[Corollary~3.4]{PI}: the same conclusion if $\gcd(a',q)=1$, $q\equiv2\pmod4$ and $\Lambda'$ is an odd integer.
+\item[(E6)] \cite[Theorem~3.6]{PI}: the same conclusion if $\gcd(a',q)=1$, $4\mid q$ and $\Lambda'$ is an even integer.
+\end{enumerate}
+
+\begin{maintheorem}[Conditional on (E0)--(E6)]\label{thmE}
+Assume that there is no fragmentation. Then there is a plateau if and only if $2N_0\Lambda$ is an odd integer, and in that case there is exactly one plateau.
+\end{maintheorem}
+
+\subsection{Counting}
+Let $x$ be nonsingular. If $q$ is odd, $I(x)$ has length $q/\Lambda$ and non-integral endpoints, so the number $L(x)$ of its integers is $\lfloor q/\Lambda\rfloor$ or $\lceil q/\Lambda\rceil$; as $1\le q/\Lambda<q$ (no fragmentation, $\Lambda>1$), $1\le L(x)\le q$. If $q$ is even, $J(x)$ consists of the integers of $[(xq-h-q/2)/2,\,(xq+h-q/2)/2]$, an interval of length $q/(2\Lambda)\in[1,q/2)$ whose endpoints are not integers; so its number $L'(x)$ of elements satisfies $1\le L'(x)\le q/2$.
+
+\subsection{Non-existence}
+Assume that $2N_0\Lambda$ is not an odd integer. We show that $S_+(x)\ne0$ and $S_-(x)\ne0$ for every nonsingular $x$. Then, by (E1), $\varrho$ is not constant near any nonsingular point; since a plateau has positive length and the singular points are finite in number, there is no plateau.
+
+\emph{$q$ odd.} Write $N_0\Lambda=u/v$ in lowest terms. If $v=1$, (E3a) and (E4) give $S_\pm(x)\ne0$. The case $v=2$ is excluded ($2N_0\Lambda=u$ would be odd). If $v\ge3$, then $w$ (the part of $q$ coprime with $v$) is odd and Theorem~\ref{thmC} (with $a=\tilde a$ and $\pm u$) says that $S_\pm(x)=0$ would require $vq\mid L(x)$, impossible as $1\le L(x)\le q<vq$.
+
+\emph{$q$ even.} By (E3b), $S_\pm(x)$ is a nonzero multiple of $\Sigma_\pm=\sum_{j\in J(x)}e((\bar aj^2+b_\pm j)/q)$. Write $2N_0\Lambda=u'/v'$ in lowest terms. If $v'=1$, then $2N_0\Lambda$ is an even integer, $b_\pm\in\Z$ and $b_\pm\equiv q/2\pmod2$; by (E5) if $q\equiv2\pmod4$, and by (E6) if $4\mid q$, $\Sigma_\pm\ne0$. If $v'\ge2$, then $b_\pm=(v'q/2\pm u')/v'$ in lowest terms (a prime dividing $v'$ divides $v'q/2$ but not $u'$). Apply Lemma~\ref{lem:main} with $(a,q,u,v)=(\bar a,q,v'q/2\pm u',v')$ and let $P$, $w$ be as there. If $v'\ge3$ then $P\ge v'\ge3$; if $v'=2$ then $4\mid P$ because $q$ is even. Theorem~\ref{thmA} (with modulus $w$, which may be even) shows that $\Sigma_\pm=0$ would require $P\,T(w)\mid L'(x)$; but $P\,T(w)\ge Pw/2=v'q/2\ge q>q/2\ge L'(x)\ge1$.
+
+\subsection{Uniqueness}
+Assume that $z=2N_0\Lambda$ is an odd integer; a plateau exists by (E2).
+
+\emph{$q$ odd.} By (E3a), $S_\pm(x)=\sum_{k\in I(x)}e((2\tilde ak^2\pm zk)/(2q))=\cS_1(2\tilde a,\pm z,2q;I(x)\cap\Z)$. Theorem~\ref{thmB} applies with $W=2q$, $s=1$, $u=2\tilde a$ (even, coprime to $q$) and $b=\pm z$ (odd); let $d_\pm$ be odd with $2\tilde ad_\pm\pm z\equiv q\pmod{2q}$, so that $d_-\equiv-d_+\pmod q$. As $1\le L(x)\le q<2q$, $S_\pm(x)=0$ if and only if $2q\mid D(x)-d_\pm$, where $D(x)=\lceil xq-h\rceil+\lfloor xq+h\rfloor$ is the double centre of $I(x)\cap\Z$. Since $|D(x)-2xq|<1$ and $0<2xq<q$, $D(x)\in\{0,\dots,q\}$, and $2q\mid D-d_\pm$ means that $D$ is odd and $D\equiv d_\pm\pmod q$. Let $\rho\in[0,q)$ be the residue of $d_+$ modulo $q$. If $\rho=0$, the only odd candidate in $\{0,\dots,q\}$ is $q$; otherwise the candidates are $\rho$ and $q-\rho$, of which exactly one is odd. So there is exactly one value $D^*$ such that, for nonsingular $x$, $S_+(x)S_-(x)=0$ if and only if $D(x)=D^*$.
+
+\emph{$q$ even.} By (E3b) it suffices to study $\Sigma_\pm$, where now $b_\pm=q/2\pm z$. If $4\mid q$, $b_\pm$ is odd, $\bar a$ is a unit modulo $q$, and Theorem~\ref{thmB} applies with $W=q$, $s\ge2$, $u=\bar a$, $b=b_\pm$. If $q\equiv2\pmod4$, then $\bar a$ and $q/2$ are odd, $\bar a+q/2$ is even, and since $j^2-j$ is even, $(\bar aj^2+b_\pm j)-((\bar a+q/2)j^2\pm zj)=-(q/2)(j^2-j)\in q\Z$; so $\Sigma_\pm=\cS_1(\bar a+q/2,\pm z,q;J(x))$, and Theorem~\ref{thmB} applies with $W=q$, $s=1$, $u=\bar a+q/2$ (even, $\gcd(\bar a+q/2,q/2)=1$), $b=\pm z$. In both cases the odd centres $d_\pm$ satisfy $\bar ad_\pm\equiv\mp z\pmod q$ (when $q\equiv2\pmod4$ use $(q/2)d_\pm\equiv q/2\pmod q$), so $d_-\equiv-d_+\pmod q$. As $L'(x)\le q/2<q$, $\Sigma_\pm=0$ if and only if $q\mid D_J(x)-d_\pm$, where
+\[
+D_J(x)=\Big\lceil\frac{xq-h-q/2}{2}\Big\rceil+\Big\lfloor\frac{xq+h-q/2}{2}\Big\rfloor
+\]
+is the double centre of $J(x)$. Since $|D_J(x)-(xq-q/2)|<1$ and $-q/2<xq-q/2<0$, $D_J(x)\in\{-q/2,\dots,0\}$, a set of $q/2+1$ integers that are pairwise incongruent modulo $q$. Let $\rho\in(0,q)$ be the residue of $d_+$ (odd, hence nonzero). If $\rho\ne q/2$, exactly one of $\rho-q$ (when $\rho\ge q/2$) and $-\rho$ (when $\rho\le q/2$) lies in $[-q/2,0]$; if $\rho=q/2$ both residues are represented by $-q/2$. So again there is exactly one value $D_J^*$ such that, for nonsingular $x$, $S_+(x)S_-(x)=0$ if and only if $D_J(x)=D_J^*$.
+
+\emph{Conclusion.} In both cases the function $D$ (resp. $D_J$) is nondecreasing in $x$, so $I^*=\{x\in(0,\frac12):\ D(x)=D^*\}$ (resp. with $D_J$) is an interval, and the nonsingular points where $S_+S_-=0$ are exactly the nonsingular points of $I^*$. Let $\mathcal P$ be a plateau. By (E1) every nonsingular interior point of $\mathcal P$ lies in $I^*$, and these points are dense in $\mathcal P$; so $\mathcal P\subseteq\overline{I^*}$, and $I^*$ has positive length. The interior of $I^*$ minus the finitely many singular points is a finite union of open intervals; by (E1) $\varrho$ is locally constant, hence constant, on each of them, and by (E0) these constants agree, so $\varrho$ is constant on $\overline{I^*}$. By maximality $\mathcal P=\overline{I^*}$. Since $I^*$ does not depend on $\mathcal P$, the plateau is unique. This proves Theorem~\ref{thmE}.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thmA}, \ref{thmB}, \ref{thmC} and~\ref{thmD} have been proved in the Lean~4 proof assistant \cite{Lean4} (version~4.35.0) with the Mathlib library \cite{Mathlib} at commit
+\begin{center}\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.\end{center}
+The source files are available at
+\begin{center}\url{https://github.com/Shree-git/lean-verified-open-questions}\end{center}
+(folder \texttt{lean\_verified/gauss\_30581}; the written proof is in \texttt{more\_results/gauss\_30581}).
+
+\subsection{Statements}
+The statements were written in a separate file before the proofs and then kept fixed. They are, in the namespace \texttt{GaussVanishing}:
+\begin{itemize}
+\item \texttt{assertion\_A}: Theorem~\ref{thmA};
+\item \texttt{assertion\_B}: Theorem~\ref{thmB};
+\item \texttt{conjecture\_9\_1}: Theorem~\ref{thmC};
+\item \texttt{conjecture\_9\_2}: Theorem~\ref{thmD}.
+\end{itemize}
+In the formal statements, $e(x)$ is $\exp(2\pi i x)$ for real $x$; an interval is given by a start parameter $k_0\in\Z$ (its smallest element when $L\ge1$) and its length $L\in\mathbb N$, its integers being those of $[k_0,k_0+L)$; and the double centre is $2k_0+L-1$ for every $L$ (for $L=0$ both sides of each equivalence are true). In Theorem~\ref{thmA} the twist is a complex number $\theta$ whose multiplicative order is $P\ge3$, and $W$, $s$, $n$ are natural numbers with $W=2^sn$ and $n$ odd. In Theorem~\ref{thmB}, $d$ is any odd integer with $W\mid ud+b-W/2$. In Theorem~\ref{thmC}, $w$ is given as a natural number with $w\mid q$, $\gcd(w,v)=1$ and every prime factor of $q/w$ dividing $v$, and the rational linear coefficient is $u/v$ with $u\in\Z$, so that the sign $\pm$ of \cite{PI} is the sign of $u$. In Theorem~\ref{thmD}, $a$ is any integer coprime to $w$. These are the statements given in Section~\ref{sec:intro}.
+
+\subsection{Checks}
+The formal proof consists of about seventy modules and about $6\,100$ lines of Lean. For each of the four theorems the command \texttt{\#print axioms} reports only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The proof was rebuilt from scratch in a separate environment, and the resulting declarations were checked by the Lean kernel and by several independent re-implementations of the Lean type checker, all of which accepted them; the four exported statements were compared with the fixed statement file.
+
+\subsection{What is not in Lean}
+\begin{itemize}
+\item Theorem~\ref{thmE} and the inputs (E0)--(E6) of Section~\ref{sec:crs} are not formalized.
+\item That the formal statements express Conjectures~9.1 and~9.2 of \cite{PI} is a matter of reading the two texts side by side; it was checked by AI reviews, not by a human.
+\item The formal proof does not follow the text of this paper line by line. Among the differences: it moves relations between primitive roots of unity through minimal polynomials rather than through explicit field automorphisms; it replaces the norm argument of Lemma~\ref{lem:short} by the fact that a nonzero algebraic integer all of whose conjugates have absolute value at most $1$ is a root of unity; in Theorem~\ref{thmB} it shows the vanishing of all fibres of the aligned interval, not only of the units; and in the two-prime case it compares only the frequencies $1$ and $\varepsilon$.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+
+The proofs in this paper, the Lean formalization described in Section~\ref{sec:lean}, and the text of this paper were produced by an AI system operated by the author. The checks consisted of reviews by AI systems (which re-derived the steps of the written proof and ran their own exact computer tests of the statements for small moduli) and of the Lean kernel check of Section~\ref{sec:lean}. Finite computations served as regression tests only and are not part of any proof. No human specialist has read the proofs. The conditional Section~\ref{sec:crs} has no formal counterpart, and its external inputs were checked only for the way in which they are used.
+
+\begin{thebibliography}{99}
+
+\bibitem{CRS}
+F.~Chamizo, D.~Raboso and O.~P.~Santill\'an,
+\emph{Plateaux of probability for the expanded quantum infinite well},
+Phys.\ Scripta \textbf{100} (2025), no.~4. Preprint: arXiv:2409.06058.
+
+\bibitem{DF}
+D.~S.~Dummit and R.~M.~Foote,
+\emph{Abstract Algebra}, 3rd ed., John Wiley \& Sons, Hoboken, NJ, 2003.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{PI}
+A.~Pulido Iniesta,
+\emph{On the vanishing of incomplete quadratic Gauss sums with a rational linear term},
+preprint, arXiv:2612.30581v1.
+
+\end{thebibliography}
+
+\end{document}
